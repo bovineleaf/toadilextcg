@@ -817,6 +817,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .sbf{display:grid;gap:10px;margin:6px 0}.sbf input{width:100%;box-sizing:border-box;min-height:44px}
 .sbm{padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.4);margin:8px 0}
 .pls .pcd{min-width:min(100%,260px)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;margin:4px 0 10px;background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0}
+.sbor{display:flex;align-items:center;gap:10px;margin:12px 0 4px;color:var(--mut);font-size:12.5px}.sbor:before,.sbor:after{content:'';flex:1;height:1px;background:var(--ln)}
 .lk2{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;min-height:36px}
 </style>
 </head>
@@ -1957,9 +1959,9 @@ async function socProf(ids){ids=ids.filter(i=>i&&!SO.pf[i]);if(SB.on)return sbPr
 async function socDisc(){if(SB.on)return sbDisc();try{const q=await SO.db.collection('profiles').limit(40).get();SO.pubs=[];q.docs.forEach(x=>{if(x.id!=SO.me){SO.pf[x.id]=x.data();SO.pubs.push(x.id)}});const m=await SO.usr.profiles(SO.pubs);for(const k in m)SO.nm[k]=m[k].name||''}catch(e){}}
 
 /* ===== Cuentas, perfiles y amigos (Supabase) ===== */
-const SB_CFG={url:'',key:''};
+const SB_CFG={url:'',key:'',google:false};
 const SB=(()=>{let c=SB_CFG;try{const o=JSON.parse(localStorage.getItem('cardshelf.sb')||'null');if(o&&o.url&&o.key)c=o}catch(e){}
- return{on:!!(c.url&&c.key),url:String(c.url||'').replace(/\/+$/,''),key:c.key||'',ses:null,prof:null,msg:'',busy:0,mode:'in',f:{em:'',un:'',nm:''},ask:null}})();
+ return{google:!!c.google,on:!!(c.url&&c.key),url:String(c.url||'').replace(/\/+$/,''),key:c.key||'',ses:null,prof:null,msg:'',busy:0,mode:'in',f:{em:'',un:'',nm:''},ask:null}})();
 const sbLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
 const sbErr=(j,st)=>{const m=String((j&&(j.msg||j.message||j.error_description||j.error))||'').toLowerCase();
  if(m.includes('invalid login'))return'Email o contraseña incorrectos.';if(m.includes('already registered')||m.includes('already been registered'))return'Ese email ya tiene una cuenta.';
@@ -1984,7 +1986,7 @@ async function sbBoot(){
  const h=location.hash||'';
  if(/access_token=/.test(h)){const q=new URLSearchParams(h.replace(/^#/,''));if(q.get('access_token')){const tp=q.get('type');
    sbSet({access_token:q.get('access_token'),refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600,user:{}});
-   try{const u=await sbAuth('user',null,'GET');SB.ses.uid=u.id;SB.ses.em=u.email;SB.ses.un=(u.user_metadata||{}).username||'';SB.ses.nm=(u.user_metadata||{}).name||'';sbLS('cardshelf.ses',JSON.stringify(SB.ses))}catch(e){}
+   try{const u=await sbAuth('user',null,'GET');const mt=u.user_metadata||{},nm0=mt.name||mt.full_name||'',base=String(mt.username||nm0||(u.email||'').split('@')[0]||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9_]+/g,'_').replace(/^_+|_+$/g,'').slice(0,20);SB.ses.uid=u.id;SB.ses.em=u.email;SB.ses.un=base;SB.ses.nm=nm0;sbLS('cardshelf.ses',JSON.stringify(SB.ses))}catch(e){}
    if(tp=='recovery')SB.mode='new';try{history.replaceState(null,'',location.pathname+'#dat');location.hash='dat'}catch(e){}}}
  else{try{SB.ses=JSON.parse(sbLS('cardshelf.ses')||'null')}catch(e){SB.ses=null}}
  if(!SB.ses||!SB.ses.uid){hdr();return}
@@ -2066,6 +2068,7 @@ function sbAcc(){const on=!!CL.uid,p=SB.prof||{},un=p.username||'';
  const up=SB.mode=='up';
  return`<div class="accc"><h2>${up?'Crear cuenta':'Iniciar sesión'}</h2><p class="mut">Guarda tu progreso, entra desde cualquier dispositivo y sigue a otros coleccionistas.</p>
  <div class="seg sm" style="margin-bottom:12px"><button class="${up?'':'on'}" data-a="y-abmode" data-v="in">Entrar</button><button class="${up?'on':''}" data-a="y-abmode" data-v="up">Crear cuenta</button></div>${msg}
+ ${SB.google?`<div class="sbor"><span>o</span></div><button type="button" class="btn gbtn" data-a="y-abgoogle"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 010-9.4l-7.9-6.1a24 24 0 000 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continuar con Google</button>`:''}
  <form class="sbf" onsubmit="return false">${up?`<input id="sb-un" data-sbf="un" value="${esc(SB.f.un)}" autocomplete="username" autocapitalize="none" maxlength="20" placeholder="Usuario (ej. ash_ketchum)" aria-label="Usuario"><input id="sb-nm" data-sbf="nm" value="${esc(SB.f.nm)}" autocomplete="nickname" maxlength="40" placeholder="Tu nombre (opcional)" aria-label="Nombre">`:''}
  <input id="sb-em" data-sbf="em" type="email" value="${esc(SB.f.em)}" autocomplete="email" placeholder="Email" aria-label="Email"><input id="sb-pw" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="Contraseña${up?' (mín. 6)':''}" aria-label="Contraseña">
  <button class="btn p" data-a="${up?'y-abup':'y-abin'}"${SB.busy?' disabled':''}>${SB.busy?'Un momento…':up?'Crear cuenta':'Entrar'}</button>${up?'':'<button type="button" class="btn lk2" data-a="y-abrec">He olvidado mi contraseña</button>'}</form>
@@ -2143,6 +2146,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a^="y-s"]'
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a^="y-"]');if(!t)return;const d=t.dataset,a=d.a;
  switch(a){
   case 'y-one':ui.one=!ui.one;break;
+  case 'y-abgoogle':location.href=SB.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname);return;
   case 'y-abin':sbIn();return;
   case 'y-abup':sbReg();return;
   case 'y-abrec':sbRec();return;
