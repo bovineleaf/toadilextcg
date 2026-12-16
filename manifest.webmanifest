@@ -1,6 +1,6 @@
 {
- "name": "toadex",
- "short_name": "toadex",
+ "name": "toadilextcg",
+ "short_name": "toadilextcg",
  "description": "Tu colección de cartas Pokémon TCG",
  "start_url": "./",
  "scope": "./",
