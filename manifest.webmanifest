@@ -1,6 +1,6 @@
 {
- "name": "HoloNook",
- "short_name": "HoloNook",
+ "name": "Toadex",
+ "short_name": "Toadex",
  "description": "Tu colección de cartas Pokémon TCG",
  "start_url": "./",
  "scope": "./",

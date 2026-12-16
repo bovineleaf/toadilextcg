@@ -1,4 +1,4 @@
--- HoloNook: tablas, reglas de seguridad, notificaciones y binders públicos.
+-- Toadex: tablas, reglas de seguridad, notificaciones y binders públicos.
 -- Pégalo ENTERO en Supabase > SQL Editor > Run. Se puede ejecutar varias veces sin problema.
 
 create extension if not exists pgcrypto;
