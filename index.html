@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>window.__ht=document.documentElement.getAttribute("data-theme");try{var t=localStorage.getItem("cardshelf.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else if(t!=="auto")document.documentElement.setAttribute("data-theme","dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <title>toadil’s vault</title>
+<meta name="theme-color" content="#0a0f22"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="toadil’s vault"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="claude:search" content="Biblioteca con estado de carta (perfecta, usada…), binders, listas, Pokédex, logros, amigos y sesión para guardar progreso. toadil’s vault es un gestor de colección de cartas Pokémon TCG: catálogo completo, marcar cartas que tienes o deseas, listas, binder amplio con sugerencias, Pokédex con renders 3D, perfil con logros y avatares, y una sección de amigos para seguir a otras personas y ver lo que guardan. Parecido a un álbum virtual o a un gestor de colección con simulador de binder.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
@@ -733,6 +735,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .scb{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:12px;padding:12px;overflow:hidden}.scv{position:relative;border-radius:16px;overflow:hidden;background:#000;min-height:260px}.scv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scg{position:absolute;border:2px solid #f5c453;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);pointer-events:none}.scg::after{content:'Encaja la carta aquí';position:absolute;left:0;right:0;top:8px;text-align:center;font-size:12px;color:#f5c453}.scst{position:absolute;left:8px;right:8px;bottom:8px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.65);font-size:13px}
 .scp{overflow:auto;display:grid;gap:10px;align-content:start}.scp .f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.scp input[type=text],.scp select{flex:1;min-width:120px;font:inherit}.scc{display:flex;gap:10px;padding:8px;border:1px solid rgba(255,255,255,.14);border-radius:14px;align-items:center}.scc img{width:54px;aspect-ratio:5/7;object-fit:cover;border-radius:6px;background:#1a2040;flex:none}.scc>div{flex:1;min-width:0}.scc b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scl{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 @media(max-width:760px){.scb{grid-template-columns:1fr;grid-template-rows:minmax(220px,42vh) 1fr}}
+@media(max-width:760px),(pointer:coarse){html{-webkit-text-size-adjust:100%}button,.btn,[data-a],select,summary,label,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea{font-size:16px!important}
+.btn,.seg button,.tools button,.rch,.lbar button,header button,.xc button,.set,.sr{min-height:40px}.btn.sm{min-height:38px}select,input[type=search],input[type=text],input:not([type]),input[type=email],input[type=password]{min-height:44px}
+.ym,.ct small,.dxn,small{font-size:12px}.rch{padding:7px 12px}.pgr{gap:8px}#toast{bottom:92px}.cmf button,.lk2{padding:8px 4px}.bdsc textarea,.cmf0 textarea{min-height:84px}.qt .t{min-width:38px;min-height:38px;flex:0 0 38px}.qt .qn{min-height:38px}[data-a=y-dxn]{min-height:42px;min-width:42px}.btn.sm{padding:7px 12px}}
+.mvmore{grid-column:1/-1;display:flex;justify-content:center;padding:6px 0 14px}
 .sosr{margin:12px 0 4px}.sosr input{width:100%}.pls[hidden]{display:none}.pubbox .seg{flex:none}.evo{scroll-margin-top:150px;margin-top:20px;padding-top:16px;border-top:1px solid var(--ln)}.evo h3{margin:0 0 4px}.evt{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:12px}.evc{display:flex;flex-direction:column;gap:8px}.evl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.evl>.ar{opacity:.5;font-size:18px}.evb.lf{flex-direction:row;flex-wrap:wrap;max-width:420px;border-left:0;padding-left:0}.evb{display:flex;flex-direction:column;gap:8px;padding-left:10px;border-left:2px solid var(--ln)}.evn{display:flex;flex-direction:column;align-items:center;gap:2px;width:92px;padding:8px 4px;border:1px solid var(--ln);border-radius:14px;background:var(--bg2,transparent);cursor:pointer;color:inherit;font:inherit}.evn img{width:64px;height:64px;object-fit:contain}.evn b{font-size:12.5px;text-align:center;line-height:1.15}.evn small{font-size:11px;opacity:.7}.evn.cur{border-color:var(--ac,#e8b84a);box-shadow:0 0 0 2px var(--ac,#e8b84a) inset}.evn:disabled{cursor:default}
 .pubbox{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border-radius:16px;border:1px solid var(--ln);background:linear-gradient(135deg,rgba(155,140,255,.14),rgba(245,196,83,.07))}
 .pubbox>div{min-width:220px;flex:1}
@@ -963,7 +970,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 (()=>{
 const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let paused=ls.get('cs.menu.paused',reduce?'1':'0')==='1',foil=ls.get('cs.menu.foil','1')==='1';
+let paused=ls.get('cs.menu.paused',(reduce||(matchMedia('(pointer:coarse)').matches&&innerWidth<900))?'1':'0')==='1',foil=ls.get('cs.menu.foil','1')==='1';
 
 /* ---- cartas de fondo ---- */
 const bg=$('#bg'),cards=[];let W=innerWidth,H=innerHeight,tier=-1,mx=0,my=0,tx=0,ty=0,time=0,last=0,raf=0;
@@ -1130,7 +1137,8 @@ const tile=(s,c,g)=>{const n=inLists(s.id+'|'+c.id),q=c.q||1,a=`data-s="${esc(s.
 function cardsHTML(s){
  const q=ui.q.toLowerCase();
  const l=s.cards.filter(c=>(PR.mst||isMain(s,c)||c.st)&&mt(c,{...ui.x,q:ui.q,st:ui.f=='all'?'':ui.f}));
- return l.length?l.slice(0,400).map(c=>tile(s,c)).join(''):'<div class="empty-s">No hay cartas con este filtro.</div>'}
+ const key=ui.set+'|'+ui.f+'|'+ui.q+'|'+JSON.stringify(ui.x)+'|'+PR.mst;if(ui._lk!==key){ui._lk=key;ui.lim=0}const lim=ui.lim||(innerWidth<760?60:400),more=l.length-lim;
+ return l.length?l.slice(0,lim).map(c=>tile(s,c)).join('')+(more>0?`<div class="mvmore"><button class="btn p" data-a="z-more">Ver más cartas (${more} restantes)</button></div>`:''):'<div class="empty-s">No hay cartas con este filtro.</div>'}
 const headText=s=>{const g=prog(s),w=s.cards.filter(c=>c.st=='want').length,cp=s.cards.reduce((a,c)=>a+(c.st=='own'?(c.q||1):0),0);return`${s.date?'Salida '+s.date.replace(/\//g,'-')+'. ':''}${g.p}% completado: ${g.o} de ${g.t} cartas (${PR.mst?'Master Set':'set numerado'})${cp>g.o?', '+cp+' copias':''}. Deseadas: ${w}`};
 const headStats=s=>{const g=prog(s),w=s.cards.filter(c=>c.st=='want').length,cp=s.cards.reduce((a,c)=>a+(c.st=='own'?(c.q||1):0),0);
  return`<div class="ring" style="--p:${g.p}" role="img" aria-label="${g.p}% completado"><b>${g.p}<small>%</small></b></div><div class="chips"><span><b>${g.o}</b> de ${g.t}</span><span class="wn"><b>${w}</b> deseadas</span>${cp>g.o?`<span><b>${cp}</b> copias</span>`:''}</div>`};
@@ -1199,7 +1207,7 @@ function put(k,s,c){if(k){const cc=(setBy(s)||{cards:[]}).cards.find(x=>x.id==c)
 const CL={db:null,uid:null,name:'',state:'local'},T={};
 const inLists=k=>U.lists.filter(l=>l.cards.includes(k)).length;
 const lbl=n=>'+ Lista'+(n?' ('+n+')':'');
-const stTxt=()=>({sync:'Guardado en tu cuenta',saving:'Guardando…',error:'No se pudo guardar en la nube; sigue guardado en este navegador',local:''}[CL.state]);
+const stTxt=()=>({sync:'Guardado en tu cuenta'+(CL.at?' · '+ago(new Date(CL.at).toISOString()):''),saving:'Guardando…',error:'No se pudo guardar en la nube; sigue guardado en este navegador',local:''}[CL.state]);
 function hdr(){try{bellUp()}catch(e){}const a=$('acc');if(a)a.innerHTML=`<i class="dot${CL.uid?' on':''}"></i>`+esc(CL.uid?(CL.name||'Cuenta')+' · '+(stTxt()||'Guardado'):'Iniciar sesión para guardar tu progreso')}
 function wr(key,fn){if(!CL.uid)return;if(SB.on){clearTimeout(T.sb);CL.state='saving';hdr();T.sb=setTimeout(sbUp,2500);return}clearTimeout(T[key]);CL.state='saving';hdr();T[key]=setTimeout(async()=>{try{await fn();CL.state='sync'}catch(e){CL.state='error'}hdr()},700)}
 const col=p=>CL.db.collection('data/users/'+CL.uid+p);
@@ -1280,7 +1288,7 @@ function rLis(){
  return`<div class="g"><div><div class="newl"><input id="nl2" placeholder="Nombre de la nueva lista" aria-label="Nombre de la nueva lista"><button class="btn p" data-a="lnew">＋ Crear</button></div><div class="sets">${side}</div>${smartForm()}${quickLists()}</div><div class="box">${main}</div></div>`}
 const accHTML0=()=>{const on=!!CL.uid,code=(typeof SO!='undefined'&&SO.me)||CL.uid||'';
  return`<div class="accc"><div class="accl">${avtHTML({photo:U.profile.thumb||U.profile.photo,name:CL.name||U.profile.name})}<div><h2>${on?esc(CL.name||'Tu cuenta'):'Sin sesión iniciada'}</h2><div class="mut"><i class="dot${on?' on':''}"></i> ${on?esc(stTxt()||'Guardado en tu cuenta'):'Tu progreso se guarda solo en este dispositivo'}</div></div></div>
- ${on?`<div class="yrow"><b>Tu código de amigo</b><p class="mut">Pásaselo a quien quiera seguirte: lo escribe en la pestaña Amigos.</p><div class="f"><input readonly id="mycode" value="${esc(code)}" onclick="this.select()" aria-label="Tu código de amigo"><button class="btn" data-a="y-copycode">Copiar</button></div></div><div class="f"><button class="btn p" data-a="y-sync">Guardar ahora</button><button class="btn" data-a="tab" data-v="soc">Ir a Amigos</button></div>`:`<div class="yrow"><b>Para iniciar sesión y guardar tu progreso</b><ol class="steps"><li>Abre toadil’s vault desde claude.ai con tu cuenta, usando el enlace de la página publicada.</li><li>Pide a quien la publicó que te dé acceso de colaborador, para poder guardar y seguir a gente.</li><li>La primera vez, tu colección de este dispositivo se sube sola a tu cuenta.</li></ol><p class="mut">Mientras tanto no pierdes nada: todo se guarda aquí, y puedes hacer una copia más abajo.</p></div>`}</div>`};
+ ${on?`<div class="yrow"><b>Tu código de amigo</b><p class="mut">Pásaselo a quien quiera seguirte: lo escribe en la pestaña Amigos.</p><div class="f"><input readonly id="mycode" value="${esc(code)}" onclick="this.select()" aria-label="Tu código de amigo"><button class="btn" data-a="y-copycode">Copiar</button></div></div><div class="f"><button class="btn p" data-a="y-sync">Sincronizar ahora</button><button class="btn" data-a="tab" data-v="soc">Ir a Amigos</button></div>`:`<div class="yrow"><b>Para iniciar sesión y guardar tu progreso</b><ol class="steps"><li>Abre toadil’s vault desde claude.ai con tu cuenta, usando el enlace de la página publicada.</li><li>Pide a quien la publicó que te dé acceso de colaborador, para poder guardar y seguir a gente.</li><li>La primera vez, tu colección de este dispositivo se sube sola a tu cuenta.</li></ol><p class="mut">Mientras tanto no pierdes nada: todo se guarda aquí, y puedes hacer una copia más abajo.</p></div>`}</div>`};
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t)return;const d=t.dataset,a=d.a,s=setBy(d.s||ui.set);
  if(a=='home'){if(window.csGo)csGo('menu');return}
@@ -2084,17 +2092,55 @@ async function sbStart(){const uid=SB.ses.uid;CL.uid=uid;CL.state='saving';SO.me
 async function sbSync(){const uid=SB.ses.uid;let cloud=null;
  try{const r=await sbq('backups?user_id=eq.'+uid+'&select=data,updated_at');cloud=r&&r[0]}catch(e){CL.state='error';return}
  const lastU=sbLS('cardshelf.sbuid'),lastC=sbLS('cardshelf.sbc'),has=localHas();
- if(!cloud){if(has)await sbUp();else sbLS('cardshelf.sbuid',uid);return}
- if(lastU==uid){if(cloud.updated_at!==lastC)sbApply(cloud);else await sbUp();return}
+ if(!cloud){if(has)await sbForceUp();else sbLS('cardshelf.sbuid',uid);return}
+ if(lastU==uid){await sbSyncNow('boot');return}
  if(!has){sbApply(cloud);return}
  SB.ask=cloud}
-function sbApply(c){try{setData(c.data);try{localStorage.setItem(K,JSON.stringify(getData()))}catch(e){}}catch(e){}sbLS('cardshelf.sbuid',SB.ses.uid);sbLS('cardshelf.sbc',c.updated_at);SB.ask=null;if(!U.profile.name&&CL.name)U.profile.name=CL.name}
+function sbApply(c){try{setData(c.data);try{localStorage.setItem(K,JSON.stringify(getData()))}catch(e){}}catch(e){}sbLS('cardshelf.sbuid',SB.ses.uid);sbLS('cardshelf.sbc',c.updated_at);try{sbLS('cardshelf.base',stab(getData()))}catch(e){}SB.ask=null;if(!U.profile.name&&CL.name)U.profile.name=CL.name}
 function sbMerge(c){const j=getData(),d=c.data||{},byId=(a,b)=>{const m=new Map();(a||[]).forEach(x=>m.set(x.id,x));(b||[]).forEach(x=>m.set(x.id,x));return[...m.values()]};
  setData({marks:Object.assign({},j.marks,d.marks||{}),custom:byId(j.custom,d.custom),lists:byId(j.lists,d.lists),binders:byId(j.binders,d.binders),profile:Object.assign({},d.profile||{},j.profile&&j.profile.name?j.profile:{}),friends:j.friends||[]});
  try{localStorage.setItem(K,JSON.stringify(getData()))}catch(e){}SB.ask=null}
-async function sbUp(){if(!SB.ses||!CL.uid)return;try{const t=new Date().toISOString();
+async function sbUpOld(){if(!SB.ses||!CL.uid)return;try{const t=new Date().toISOString();
  await sbq('backups',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:CL.uid,data:getData(),updated_at:t}});
  sbLS('cardshelf.sbuid',CL.uid);sbLS('cardshelf.sbc',t);CL.state='sync';sbEvents()}catch(e){CL.state='error'}hdr()}
+const sbUp=()=>sbSyncNow('save');
+
+/* --- v4: sincronización entre dispositivos (fusión de cambios) --- */
+const stab=x=>JSON.stringify(x,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,k)=>(o[k]=v[k],o),{}):v);
+function sbMerge3(base,loc,cl){base=base||{};const J=stab,cp=x=>JSON.parse(JSON.stringify(x===undefined?null:x)),out=cp(cl||{});
+ const dmap=f=>{const bm=base[f]||{},lm=loc[f]||{};out[f]=out[f]||{};new Set([...Object.keys(bm),...Object.keys(lm)]).forEach(k=>{if(J(bm[k])!==J(lm[k])){if(lm[k]===undefined)delete out[f][k];else out[f][k]=lm[k]}})};
+ dmap('marks');dmap('shiny');
+ const mergeItem=(b,l,c)=>{if(!c)return l;const o=cp(c);for(const k of Object.keys(l)){if(k=='slots'||k=='cards')continue;if(!b||J(b[k])!==J(l[k]))o[k]=l[k]}
+  if(b)for(const k of Object.keys(b))if(!(k in l)&&k!='slots'&&k!='cards')delete o[k];
+  if(l.slots||(b&&b.slots)){const bs=(b&&b.slots)||{},ls=l.slots||{};o.slots=o.slots||{};new Set([...Object.keys(bs),...Object.keys(ls)]).forEach(k=>{if(J(bs[k])!==J(ls[k])){if(ls[k]===undefined)delete o.slots[k];else o.slots[k]=ls[k]}})}
+  if(Array.isArray(l.cards)){if(!l.cards.length||typeof l.cards[0]=='string'){const bc=(b&&b.cards)||[],rem=new Set(bc.filter(x=>!l.cards.includes(x))),add=l.cards.filter(x=>!bc.includes(x));o.cards=(o.cards||[]).filter(x=>!rem.has(x));add.forEach(x=>{if(!o.cards.includes(x))o.cards.push(x)})}else if(!b||J(b.cards)!==J(l.cards))o.cards=l.cards}
+  return o};
+ for(const f of['lists','binders','custom']){const bi=new Map((base[f]||[]).map(x=>[x.id,x])),li=new Map((loc[f]||[]).map(x=>[x.id,x])),oi=new Map((out[f]||[]).map(x=>[x.id,x]));
+  new Set([...bi.keys(),...li.keys()]).forEach(id=>{const b=bi.get(id),l=li.get(id),c=oi.get(id);if(!l)oi.delete(id);else if(!b||J(b)!==J(l))oi.set(id,mergeItem(b,l,c))});out[f]=[...oi.values()]}
+ if(!out.binders||!out.binders.length)out.binders=cp(loc.binders||[]);
+ const bp=base.profile||{},lp=loc.profile||{};out.profile=out.profile||{};new Set([...Object.keys(bp),...Object.keys(lp)]).forEach(k=>{if(J(bp[k])!==J(lp[k])){if(lp[k]===undefined)delete out.profile[k];else out.profile[k]=lp[k]}});
+ out.friends=cp((loc.friends&&loc.friends.length)?loc.friends:(out.friends||[]));return out}
+function sbApplyLive(d){const k={set:ui.set,pg:ui.pg,li:ui.li,bid:S.b&&S.b.id};setData(d);ui.set=k.set;ui.pg=k.pg;ui.li=k.li;const b=U.binders.find(x=>x.id==k.bid);if(b)S.b=b;try{localStorage.setItem(K,JSON.stringify(getData()))}catch(e){}
+ try{DXI=null;SC.ix=null}catch(e){}const a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))render()}
+async function sbUpload(str,prevAt){const t=new Date().toISOString(),data=JSON.parse(str);
+ if(prevAt){const r=await sbq('backups?user_id=eq.'+CL.uid+'&updated_at=eq.'+encodeURIComponent(prevAt),{method:'PATCH',prefer:'return=representation',body:{data,updated_at:t}});if(!r||!r.length)return false}
+ else await sbq('backups',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:CL.uid,data,updated_at:t}});
+ sbLS('cardshelf.sbuid',CL.uid);sbLS('cardshelf.sbc',t);sbLS('cardshelf.base',str);CL.state='sync';CL.at=Date.now();try{sbEvents()}catch(e){}return true}
+async function sbSyncNow(why){if(!SB.ses||!CL.uid||SB.ask)return;
+ if(why!='save'&&why!='manual'&&Date.now()-(SB.lastSync||0)<4000)return;
+ if(SB.syncing){SB.again=1;return}SB.syncing=1;SB.lastSync=Date.now();
+ try{for(let i=0;i<3;i++){
+  const r=await sbq('backups?user_id=eq.'+CL.uid+'&select=data,updated_at'),cl=r&&r[0],locS=stab(getData()),baseS=sbLS('cardshelf.base'),lastC=sbLS('cardshelf.sbc');
+  if(!cl){if(await sbUpload(locS,null))break;continue}
+  let send;
+  if(lastC&&Date.parse(cl.updated_at)===Date.parse(lastC)){if(locS===baseS){CL.state='sync';if(!CL.at)CL.at=Date.now();break}send=locS}
+  else{let base=null;try{base=baseS?JSON.parse(baseS):null}catch(e){}const m=sbMerge3(base,JSON.parse(locS),cl.data);if(stab(m)!==locS)sbApplyLive(m);send=stab(getData())}
+  if(await sbUpload(send,cl.updated_at))break}
+ }catch(e){CL.state='error'}
+ SB.syncing=0;hdr();if(SB.again){SB.again=0;setTimeout(()=>sbSyncNow('save'),400)}}
+async function sbForceUp(){if(!SB.ses||!CL.uid)return;try{await sbUpload(stab(getData()),null)}catch(e){CL.state='error'}hdr()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sbSyncNow('vis')});addEventListener('online',()=>sbSyncNow('online'));addEventListener('focus',()=>sbSyncNow('focus'));
+setInterval(()=>{if(!document.hidden&&SB.ses&&CL.uid)sbSyncNow('tick')},45000);
 async function sbPush(quiet){if(!SB.ses||!SB.prof)return;const P=U.profile,pub=!!P.pub;
  try{const name=(P.name||'').trim()||SB.prof.username;
   await sbq('profiles',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{id:SB.ses.uid,username:SB.prof.username,display_name:name.slice(0,40),photo:sbImg(P.thumb)||null,public:pub,updated_at:new Date().toISOString()}});
@@ -2142,9 +2188,10 @@ function sbAcc(){const on=!!CL.uid,p=SB.prof||{},un=p.username||'';
  if(on&&SB.mode=='new')return`<div class="accc"><h2>Nueva contraseña</h2>${msg}<div class="sbf"><input id="sb-pw" type="password" autocomplete="new-password" placeholder="Nueva contraseña (mín. 6)"><button class="btn p" data-a="y-abnew"${SB.busy?' disabled':''}>Guardar contraseña</button></div></div>`;
  if(on){const ask=SB.ask?`<div class="yrow"><b>Hay datos en tu cuenta y en este dispositivo</b><p class="mut">¿Qué quieres hacer? Puedes combinarlos sin perder nada.</p><div class="f"><button class="btn p" data-a="y-abask" data-v="merge">Combinar</button><button class="btn" data-a="y-abask" data-v="cloud">Usar los de mi cuenta</button><button class="btn" data-a="y-abask" data-v="local">Subir los de este dispositivo</button></div></div>`:'';
   return`<div class="accc"><div class="accl">${avtHTML({photo:U.profile.thumb||U.profile.photo,name:CL.name||un})}<div><h2>${esc(CL.name||un||'Tu cuenta')}</h2><div class="mut">@${esc(un)} · <i class="dot${CL.state=='error'?'':' on'}"></i>${esc(stTxt()||'Guardado en tu cuenta')}</div></div></div>${msg}${ask}
+  <div class="yrow"><b>Tus datos en varios dispositivos</b><p class="mut">Entra con este mismo correo en tu móvil, tablet u ordenador y verás tu colección, listas y binders. Los cambios se guardan solos y, si editas en dos dispositivos, se combinan sin perder nada.</p></div>
   <div class="yrow"><b>Privacidad del perfil</b><p class="mut">${U.profile.pub?'Público: quien te siga ve tu colección y logros.':'Privado: nadie ve tu colección.'}</p><div class="seg sm"><button class="${U.profile.pub?'':'on'}" data-a="y-spub" data-v="priv">🔒 Privado</button><button class="${U.profile.pub?'on':''}" data-a="y-spub" data-v="pub">🌍 Público</button></div></div>
   <div class="yrow"><b>Tu usuario</b><p class="mut">Otras personas te encuentran buscando @${esc(un)} en la pestaña Amigos. Solo ven tu colección si publicas tu perfil.</p><div class="f"><input readonly id="mycode" value="${esc(un)}" onclick="this.select()" aria-label="Tu usuario"><button class="btn" data-a="y-copycode">Copiar</button><button class="btn" data-a="y-lnk" data-k="u" data-v="${esc(un)}">🔗 Enlace de mi perfil</button></div><p class="mut" style="font-size:12.5px">Con el enlace cualquiera puede ver tu perfil sin tener cuenta, siempre que sea público.</p></div>
-  <div class="f"><button class="btn p" data-a="y-sync">Guardar ahora</button><button class="btn" data-a="tab" data-v="soc">Ir a Amigos</button><button class="btn" data-a="y-about">${ui.arm=='SBO'?'Pulsa otra vez para salir':'Cerrar sesión'}</button></div>
+  <div class="f"><button class="btn p" data-a="y-sync">Sincronizar ahora</button><button class="btn" data-a="tab" data-v="soc">Ir a Amigos</button><button class="btn" data-a="y-about">${ui.arm=='SBO'?'Pulsa otra vez para salir':'Cerrar sesión'}</button></div>
   ${adHTML()}
   <details class="lmore"><summary>Privacidad y datos</summary><p class="mut">Tu progreso se guarda en tu cuenta y en este navegador. Puedes borrar tus datos online cuando quieras; en este dispositivo se conservan.</p><button class="btn" data-a="y-abdel">${ui.arm=='SBX'?'Pulsa otra vez para borrar':'Borrar mis datos online'}</button></details></div>`}
  const up=SB.mode=='up';
@@ -2394,7 +2441,8 @@ async function scOpen(){SC.ix=null;SC.cands=[];let o=$('scan');if(!o){o=document
  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('sin cámara');SC.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});const v=$('sc-v');v.srcObject=SC.stream;await v.play().catch(()=>{});v.addEventListener('loadedmetadata',scGuide)}
  catch(e){scSt('No se pudo abrir la cámara (permiso denegado o no disponible). Puedes hacer una foto con el botón 📁 o escribir el número.')}}
 function scClose(){const o=$('scan');if(o)o.hidden=true;document.body.style.overflow='';removeEventListener('resize',scGuide);if(SC.stream){SC.stream.getTracks().forEach(t=>t.stop());SC.stream=null}if(SC.added.length)render()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a^="z-sc"]');if(!t)return;const a=t.dataset.a;e.stopPropagation();
+document.addEventListener('click',e=>{if(e.target.closest('[data-a="z-more"]')){ui.lim=(ui.lim||(innerWidth<760?60:400))+(innerWidth<760?60:200);const s=setBy(ui.set),cl=$('cl');if(s&&cl)cl.innerHTML=cardsHTML(s);return}
+ const t=e.target.closest('[data-a^="z-sc"]');if(!t)return;const a=t.dataset.a;e.stopPropagation();
  if(a=='z-scan')scOpen();else if(a=='z-scx')scClose();else if(a=='z-sccap')scCapture();else if(a=='z-scadd')scAdd(+t.dataset.v);else if(a=='z-scun')scUndo();
  else if(a=='z-scq'){const q=($('sc-q')||{}).value||'';if(!q.trim())return;const p=scParse(q,q.replace(/\d+\s*\/?\s*\d*/g,' '));if(!p.num){const m=q.match(/\b(\d{1,3})\b/);if(m)p.num=m[1]}if(!p.name)p.name=q.replace(/[^A-Za-zÀ-ÿ' ]/g,' ').trim();scCands(scMatch(p),'No encontré nada con «'+q+'».')}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id=='sc-dl')SC.dl=t.value;else if(t.id=='sc-db')SC.db=t.value;else if(t.id=='sc-f'){const f=t.files&&t.files[0];t.value='';if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,1800/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);scRead(c,true)};im.onerror=()=>scSt('No se pudo abrir esa imagen.');im.src=URL.createObjectURL(f)}});
@@ -2496,8 +2544,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a^="y-"]')
   case 'y-abmode':SB.mode=d.v;SB.msg='';break;
   case 'y-about':if(ui.arm=='SBO'){sbOut();return}ui.arm='SBO';break;
   case 'y-abdel':sbDel();return;
-  case 'y-abask':{const c=SB.ask;if(!c)break;if(d.v=='cloud')sbApply(c);else if(d.v=='merge'){sbMerge(c);sbUp()}else{sbUp();SB.ask=null}render();return}
-  case 'y-sync':if(CL.uid){if(SB.on){clearTimeout(T.sb);sbUp()}else if(typeof pushAll=='function')pushAll();ui.msg='Guardando en tu cuenta…'}break;
+  case 'y-abask':{const c=SB.ask;if(!c)break;if(d.v=='cloud')sbApply(c);else if(d.v=='merge'){sbMerge(c);SB.ask=null;sbForceUp()}else{SB.ask=null;sbForceUp()}render();return}
+  case 'y-sync':if(CL.uid){if(SB.on){clearTimeout(T.sb);SB.syncing=0;toast('Sincronizando…');sbSyncNow('manual').then(()=>setTimeout(()=>toast(CL.state=='error'?'No se pudo sincronizar. Revisa tu conexión.':'Sincronizado ✓'),300))}else if(typeof pushAll=='function')pushAll();ui.msg='Guardando en tu cuenta…'}break;
   case 'y-fs':try{localStorage.setItem('cardshelf.fs',d.v)}catch(x){}fsApply();break;
   case 'y-bkt':try{localStorage.setItem('cardshelf.bkoff',localStorage.getItem('cardshelf.bkoff')=='1'?'0':'1')}catch(x){}break;
   case 'y-bknow':bkAuto(true).then(()=>toast('Copia guardada en este dispositivo'));return;
