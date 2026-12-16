@@ -813,6 +813,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .tools:not(.lbar)::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;background:var(--bg,#0b0d1c)}
 .tools:not(.lbar)::after{content:"";position:absolute;left:8px;right:8px;bottom:-14px;height:14px;pointer-events:none;background:linear-gradient(var(--bg,#0b0d1c),transparent);opacity:.9}
 .g>div:first-child,.g>.gs{top:calc(var(--lbh,0px) + 8px)!important}
+
+.sbf{display:grid;gap:10px;margin:6px 0}.sbf input{width:100%;box-sizing:border-box;min-height:44px}
+.sbm{padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.4);margin:8px 0}
+.pls .pcd{min-width:min(100%,260px)}
+.lk2{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;min-height:36px}
 </style>
 </head>
 <body>
@@ -1142,7 +1147,7 @@ const inLists=k=>U.lists.filter(l=>l.cards.includes(k)).length;
 const lbl=n=>'+ Lista'+(n?' ('+n+')':'');
 const stTxt=()=>({sync:'Guardado en tu cuenta',saving:'Guardando…',error:'No se pudo guardar en la nube; sigue guardado en este navegador',local:''}[CL.state]);
 function hdr(){const a=$('acc');if(a)a.innerHTML=`<i class="dot${CL.uid?' on':''}"></i>`+esc(CL.uid?(CL.name||'Cuenta')+' · '+(stTxt()||'Guardado'):'Iniciar sesión para guardar tu progreso')}
-function wr(key,fn){if(!CL.uid)return;clearTimeout(T[key]);CL.state='saving';hdr();T[key]=setTimeout(async()=>{try{await fn();CL.state='sync'}catch(e){CL.state='error'}hdr()},700)}
+function wr(key,fn){if(!CL.uid)return;if(SB.on){clearTimeout(T.sb);CL.state='saving';hdr();T.sb=setTimeout(sbUp,2500);return}clearTimeout(T[key]);CL.state='saving';hdr();T[key]=setTimeout(async()=>{try{await fn();CL.state='sync'}catch(e){CL.state='error'}hdr()},700)}
 const col=p=>CL.db.collection('data/users/'+CL.uid+p);
 const wMarks=sid=>wr('m'+sid,()=>{const s=setBy(sid),m={};if(s)s.cards.forEach(c=>{if(c.st)m[c.id]=mv(c)});const d=col('/marks/s').doc(sid);return Object.keys(m).length?d.set({j:JSON.stringify(m)}):d.delete()});
 const wBin=id=>{id=id||S.b.id;wr('b'+id,()=>{const b=U.binders.find(x=>x.id==id),d=col('/binders/b').doc(id);return b?d.set({j:JSON.stringify(b)}):d.delete()})};
@@ -1165,11 +1170,12 @@ async function pull(u,d){
   bd.docs.forEach(x=>{try{j.binders.push(JSON.parse(x.data().j))}catch(e){}});if(!j.binders.length)delete j.binders;
   setData(j);save();CL.state='sync'}
  render()}
-function remoteInit(){const c=window.claude;if(!c||!c.use)return;
+function remoteInit(){if(SB.on){sbBoot();return}const c=window.claude;if(!c||!c.use)return;
  Promise.race([Promise.all([c.use('user'),c.use('db')]).then(([u,d])=>u&&d?pull(u,d):0),new Promise((_,r)=>setTimeout(r,10000))]).catch(()=>{}).then(hdr);
  Promise.all([c.use('user'),c.use('db')]).then(([u,d])=>{if(u&&d)socInit(u,d)}).catch(()=>{})}
 function popHTML(){const s=setBy(ui.lp.s),c=s&&s.cards.find(x=>x.id==ui.lp.id);if(!c)return'';const k=s.id+'|'+c.id;
  return`<div class="pw" data-a="lbg"><div class="pb"><h3>Añadir a lista</h3><div class="mut" style="margin-bottom:8px">${esc(c.name)} (${esc(s.code)} #${esc(c.n)})</div>${U.lists.filter(l=>!l.f).map(l=>`<button class="pl" data-a="lt" data-l="${esc(l.id)}"><span>${l.cards.includes(k)?'✓':'○'}</span> ${esc(l.name)}</button>`).join('')||'<p class="mut">Aún no tienes listas.</p>'}<div class="f" style="margin-top:10px"><input id="nl" placeholder="Nueva lista, ej. Cartas de agua"><button class="btn p" data-a="ln">Crear y añadir</button></div><button class="btn" data-a="lc">Cerrar</button></div></div>`}
+const accHTML=()=>SB.on?sbAcc():accHTML0();
 const FIN={N:'Normal',H:'Holo',R:'Reverse Holo',E:'1.ª edición',F:'Full Art',A:'Alt Art',O:'Otro'},CON={M:'Mint',NM:'Near Mint',LP:'Lightly Played',MP:'Moderately Played',HP:'Heavily Played',D:'Damaged'};
 function detHTML(){const s=setBy(ui.dp.s),c=s&&s.cards.find(x=>x.id==ui.dp.id);if(!c)return'';const n=Math.min(c.q||1,40);c.dt=c.dt||[];
  const op=ui.allfin?Object.keys(FIN):fins(s,c),multi=op.length>1||ui.allfin;
@@ -1218,7 +1224,7 @@ function rLis(){
  if(cur){let sc=null;const arr=cur.f?(sc=smartCards(cur.f)).slice(0,300).map(x=>tile(x.s,x.c,1)):cur.cards.map(k=>{const[a,b]=k.split('|'),s=setBy(a),c=s&&s.cards.find(x=>x.id==b);return c?tile(s,c,1):''});const cs=arr.join('');const info=sc?`${sc.length} cartas, tienes ${sc.filter(x=>x.c.st=='own').length}, quieres ${sc.filter(x=>x.c.st=='want').length}${sc.length>300?'. Se muestran las 300 primeras':''}${cur.f.uniq?'. Una por especie':''}`:cur.cards.length+' cartas';
   main=`<div class="lh">${coverHTML(cur,'cvl')}<div><h2>${esc(cur.name)}</h2><div class="mut">${info}</div><div class="f" style="margin-top:8px"><button class="btn" data-a="cvo">Portada</button><button class="btn" data-a="lxi">Exportar imagen</button><button class="btn" data-a="lxc">Exportar CSV</button><button class="btn" data-a="lxt">Exportar TXT</button><button class="btn p" data-a="lxp">Copiar lista</button></div>${ui.lmsg?`<div class="toast" role="status">${esc(ui.lmsg)}</div>`:''}</div></div><details class="lmore"><summary>Editar lista</summary><div class="f"><input id="rn" value="${esc(cur.name)}" aria-label="Nombre de la lista"><button class="btn" data-a="lren">Renombrar</button><button class="btn" data-a="ldel">${ui.arm=='L'+cur.id?'Pulsa otra vez para borrar':'Borrar lista'}</button></div></details><div class="gr">${cs||'<div class="empty-s">Lista vacía. Añade cartas con el botón + Lista.</div>'}</div>`}
  return`<div class="g"><div><div class="newl"><input id="nl2" placeholder="Nombre de la nueva lista" aria-label="Nombre de la nueva lista"><button class="btn p" data-a="lnew">＋ Crear</button></div><div class="sets">${side}</div>${smartForm()}${quickLists()}</div><div class="box">${main}</div></div>`}
-const accHTML=()=>{const on=!!CL.uid,code=(typeof SO!='undefined'&&SO.me)||CL.uid||'';
+const accHTML0=()=>{const on=!!CL.uid,code=(typeof SO!='undefined'&&SO.me)||CL.uid||'';
  return`<div class="accc"><div class="accl">${avtHTML({photo:U.profile.thumb||U.profile.photo,name:CL.name||U.profile.name})}<div><h2>${on?esc(CL.name||'Tu cuenta'):'Sin sesión iniciada'}</h2><div class="mut"><i class="dot${on?' on':''}"></i> ${on?esc(stTxt()||'Guardado en tu cuenta'):'Tu progreso se guarda solo en este dispositivo'}</div></div></div>
  ${on?`<div class="yrow"><b>Tu código de amigo</b><p class="mut">Pásaselo a quien quiera seguirte: lo escribe en la pestaña Amigos.</p><div class="f"><input readonly id="mycode" value="${esc(code)}" onclick="this.select()" aria-label="Tu código de amigo"><button class="btn" data-a="y-copycode">Copiar</button></div></div><div class="f"><button class="btn p" data-a="y-sync">Guardar ahora</button><button class="btn" data-a="tab" data-v="soc">Ir a Amigos</button></div>`:`<div class="yrow"><b>Para iniciar sesión y guardar tu progreso</b><ol class="steps"><li>Abre CardShelf desde claude.ai con tu cuenta, usando el enlace de la página publicada.</li><li>Pide a quien la publicó que te dé acceso de colaborador, para poder guardar y seguir a gente.</li><li>La primera vez, tu colección de este dispositivo se sube sola a tu cuenta.</li></ol><p class="mut">Mientras tanto no pierdes nada: todo se guarda aquí, y puedes hacer una copia más abajo.</p></div>`}</div>`};
 document.addEventListener('click',e=>{
@@ -1936,19 +1942,137 @@ async function socInit(u,d){SO.usr=u;SO.db=d;try{SO.me=await u.id()}catch(e){}
  if(!SO.me)return;SO.ok=true;
  try{const s=await d.doc('following/'+SO.me).get();SO.fol=((s.exists&&s.data().ids)||[]).filter(x=>x!=SO.me)}catch(e){}
  await socFans();if(U.profile.pub)socPush();if(ui.tab=='soc'||ui.tab=='pro')render()}
-async function socFans(){if(!SO.ok)return;try{const q=await SO.db.collection('following').where('ids','array-contains',SO.me).get();SO.fan=q.docs.map(x=>x.id).filter(x=>x!=SO.me)}catch(e){}}
+async function socFans(){if(SB.on)return sbFans();if(!SO.ok)return;try{const q=await SO.db.collection('following').where('ids','array-contains',SO.me).get();SO.fan=q.docs.map(x=>x.id).filter(x=>x!=SO.me)}catch(e){}}
 function socDoc(){const P=U.profile,st=yStats(),A=ach(st),own={};
  S.sets.forEach(s=>{if(s.custom)return;s.cards.forEach(c=>{if(c.st=='own')(own[s.id]=own[s.id]||[]).push(c.id)})});
  const bn=U.binders.filter(b=>b.pub).slice(0,6).map(b=>({n:b.name,c:b.cols,r:b.rows,p:b.pages,s:Object.fromEntries(Object.entries(b.slots).filter(([k,v])=>v)),th:b.th||{},pc:b.col||''}));
  const d={v:1,n:P.name||'',e:P.emoji||'🎴',ph:P.thumb||'',b:P.bio||'',f:(P.feat||[]).slice(0,6),st:{own:st.own,dex:st.dex,done:st.done,want:st.want,cp:st.cp},a:A.filter(a=>a[4]>=a[5]).map(a=>a[0]),bn,o:own,t:Date.now()};
  if(JSON.stringify(d).length>235000)d.bn=d.bn.slice(0,2);if(JSON.stringify(d).length>235000)d.bn=[];if(JSON.stringify(d).length>235000)d.o={};return d}
 function socDirty(){if(!SO.ok||!U.profile.pub)return;clearTimeout(SO.tm);SO.tm=setTimeout(socPush,4000)}
-async function socPush(){if(!SO.ok||!U.profile.pub)return;try{await SO.db.doc('profiles/'+SO.me).set(socDoc());SO.st='Tu perfil público está al día.'}catch(e){SO.st='No he podido publicar tu perfil: '+((e&&e.message)||'necesitas permiso de colaborador')}if(ui.tab=='soc')render()}
-async function socSetFol(){try{await SO.db.doc('following/'+SO.me).set({ids:SO.fol})}catch(e){SO.st='No he podido guardar a quién sigues: '+((e&&e.message)||'sin permiso')}}
-async function socProf(ids){ids=ids.filter(i=>i&&!SO.pf[i]);
+async function socPush(){if(SB.on)return sbPush();if(!SO.ok||!U.profile.pub)return;try{await SO.db.doc('profiles/'+SO.me).set(socDoc());SO.st='Tu perfil público está al día.'}catch(e){SO.st='No he podido publicar tu perfil: '+((e&&e.message)||'necesitas permiso de colaborador')}if(ui.tab=='soc')render()}
+async function socSetFol(){if(SB.on)return sbFol();try{await SO.db.doc('following/'+SO.me).set({ids:SO.fol})}catch(e){SO.st='No he podido guardar a quién sigues: '+((e&&e.message)||'sin permiso')}}
+async function socProf(ids){ids=ids.filter(i=>i&&!SO.pf[i]);if(SB.on)return sbProf(ids);
  await Promise.all(ids.map(async i=>{try{const s=await SO.db.doc('profiles/'+i).get();SO.pf[i]=s.exists?s.data():{none:1}}catch(e){SO.pf[i]={none:1}}}));
  try{const m=await SO.usr.profiles(ids);for(const k in m)SO.nm[k]=m[k].name||''}catch(e){}}
-async function socDisc(){try{const q=await SO.db.collection('profiles').limit(40).get();SO.pubs=[];q.docs.forEach(x=>{if(x.id!=SO.me){SO.pf[x.id]=x.data();SO.pubs.push(x.id)}});const m=await SO.usr.profiles(SO.pubs);for(const k in m)SO.nm[k]=m[k].name||''}catch(e){}}
+async function socDisc(){if(SB.on)return sbDisc();try{const q=await SO.db.collection('profiles').limit(40).get();SO.pubs=[];q.docs.forEach(x=>{if(x.id!=SO.me){SO.pf[x.id]=x.data();SO.pubs.push(x.id)}});const m=await SO.usr.profiles(SO.pubs);for(const k in m)SO.nm[k]=m[k].name||''}catch(e){}}
+
+/* ===== Cuentas, perfiles y amigos (Supabase) ===== */
+const SB_CFG={url:'',key:''};
+const SB=(()=>{let c=SB_CFG;try{const o=JSON.parse(localStorage.getItem('cardshelf.sb')||'null');if(o&&o.url&&o.key)c=o}catch(e){}
+ return{on:!!(c.url&&c.key),url:String(c.url||'').replace(/\/+$/,''),key:c.key||'',ses:null,prof:null,msg:'',busy:0,mode:'in',f:{em:'',un:'',nm:''},ask:null}})();
+const sbLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
+const sbErr=(j,st)=>{const m=String((j&&(j.msg||j.message||j.error_description||j.error))||'').toLowerCase();
+ if(m.includes('invalid login'))return'Email o contraseña incorrectos.';if(m.includes('already registered')||m.includes('already been registered'))return'Ese email ya tiene una cuenta.';
+ if(m.includes('not confirmed'))return'Confirma tu email: te enviamos un enlace al registrarte.';if(m.includes('password')&&(m.includes('6')||m.includes('short')||m.includes('weak')))return'La contraseña debe tener al menos 6 caracteres.';
+ if(st==429||m.includes('rate limit'))return'Demasiados intentos. Espera un momento y vuelve a probar.';if(m.includes('duplicate')||m.includes('unique'))return'Ese usuario ya existe.';
+ if(st==401||st==403)return'Tu sesión ha caducado. Vuelve a iniciar sesión.';return(j&&(j.msg||j.message))||'No se pudo completar la acción. Inténtalo de nuevo.'};
+function sbSet(j){const u=j.user||{};SB.ses={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:u.id||(SB.ses&&SB.ses.uid),un:(u.user_metadata&&u.user_metadata.username)||(SB.ses&&SB.ses.un)||'',nm:(u.user_metadata&&u.user_metadata.name)||(SB.ses&&SB.ses.nm)||'',em:u.email||(SB.ses&&SB.ses.em)||''};sbLS('cardshelf.ses',JSON.stringify(SB.ses))}
+function sbClear(){SB.ses=null;SB.prof=null;sbLS('cardshelf.ses',null);CL.uid=null;CL.name='';CL.state='local';SO.ok=false;SO.me=null;SO.fol=[];SO.fan=[];SO.pf={};SO.nm={};SO.pubs=[];SO.folSaved=[];SB.ask=null}
+async function sbAuth(path,body,method){const h={apikey:SB.key,'Content-Type':'application/json'};if(SB.ses&&SB.ses.access_token&&!/^token/.test(path)&&path!='signup'&&path!='recover')h.Authorization='Bearer '+SB.ses.access_token;
+ const r=await fetch(SB.url+'/auth/v1/'+path,{method:method||'POST',headers:h,body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(sbErr(j,r.status));return j}
+async function sbTok(){const x=SB.ses;if(!x)return null;if(x.exp-60000>Date.now())return x.access_token;
+ try{const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:x.refresh_token});sbSet(j);return SB.ses.access_token}catch(e){sbClear();hdr();throw e}}
+async function sbq(path,o){o=o||{};const t=await sbTok();const h={apikey:SB.key,Authorization:'Bearer '+(t||SB.key),'Content-Type':'application/json'};if(o.prefer)h.Prefer=o.prefer;
+ const r=await fetch(SB.url+'/rest/v1/'+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined});
+ if(!r.ok){let j={};try{j=await r.json()}catch(e){}const er=new Error(sbErr(j,r.status));er.code=j.code;throw er}const tx=await r.text();return tx?JSON.parse(tx):null}
+const sbU=v=>String(v||'').trim().toLowerCase().replace(/^@/,'');
+const sbOkU=v=>/^[a-z0-9_]{3,20}$/.test(v);
+const sbImg=p=>typeof p=='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p)&&p.length<60000?p:'';
+const sbSafe=v=>String(v).replace(/[^a-z0-9_-]/gi,'');
+function localHas(){const j=getData();return Object.keys(j.marks).length>0||j.lists.length>0||j.custom.length>0||j.binders.some(b=>Object.keys(b.slots||{}).length>0)}
+async function sbBoot(){
+ const h=location.hash||'';
+ if(/access_token=/.test(h)){const q=new URLSearchParams(h.replace(/^#/,''));if(q.get('access_token')){const tp=q.get('type');
+   sbSet({access_token:q.get('access_token'),refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600,user:{}});
+   try{const u=await sbAuth('user',null,'GET');SB.ses.uid=u.id;SB.ses.em=u.email;SB.ses.un=(u.user_metadata||{}).username||'';SB.ses.nm=(u.user_metadata||{}).name||'';sbLS('cardshelf.ses',JSON.stringify(SB.ses))}catch(e){}
+   if(tp=='recovery')SB.mode='new';try{history.replaceState(null,'',location.pathname+'#dat');location.hash='dat'}catch(e){}}}
+ else{try{SB.ses=JSON.parse(sbLS('cardshelf.ses')||'null')}catch(e){SB.ses=null}}
+ if(!SB.ses||!SB.ses.uid){hdr();return}
+ try{await sbTok();if(SB.mode!='new')await sbStart();else{CL.uid=SB.ses.uid;hdr()}}catch(e){hdr()}
+ if(ui.tab=='dat'||ui.tab=='soc'||ui.tab=='pro')render()}
+async function sbEnsureProfile(){const uid=SB.ses.uid;let r=await sbq('profiles?id=eq.'+uid+'&select=id,username,display_name,photo,public');
+ if(r&&r[0]){SB.prof=r[0];return}
+ let un=sbU(SB.ses.un);if(!sbOkU(un))un='entrenador_'+uid.replace(/[^a-z0-9]/gi,'').slice(0,6).toLowerCase();
+ for(let k=0;k<4;k++){try{await sbq('profiles',{method:'POST',prefer:'return=minimal',body:{id:uid,username:un,display_name:SB.ses.nm||U.profile.name||un,photo:sbImg(U.profile.thumb)||null,public:!!U.profile.pub}});break}
+  catch(e){if(k==3)throw e;un=un.slice(0,16)+Math.floor(Math.random()*9000+1000)}}
+ r=await sbq('profiles?id=eq.'+uid+'&select=id,username,display_name,photo,public');SB.prof=r[0]}
+async function sbStart(){const uid=SB.ses.uid;CL.uid=uid;CL.state='saving';SO.me=uid;SO.sb=1;hdr();
+ await sbEnsureProfile();CL.name=SB.prof.display_name||SB.prof.username;if(!U.profile.name){U.profile.name=CL.name;save()}
+ await sbSync();SO.ok=true;await sbLoadFol();await sbFans();if(U.profile.pub)sbPush();else sbPush(1);CL.state=CL.state=='error'?'error':'sync';hdr()}
+async function sbSync(){const uid=SB.ses.uid;let cloud=null;
+ try{const r=await sbq('backups?user_id=eq.'+uid+'&select=data,updated_at');cloud=r&&r[0]}catch(e){CL.state='error';return}
+ const lastU=sbLS('cardshelf.sbuid'),lastC=sbLS('cardshelf.sbc'),has=localHas();
+ if(!cloud){if(has)await sbUp();else sbLS('cardshelf.sbuid',uid);return}
+ if(lastU==uid){if(cloud.updated_at!==lastC)sbApply(cloud);else await sbUp();return}
+ if(!has){sbApply(cloud);return}
+ SB.ask=cloud}
+function sbApply(c){try{setData(c.data);try{localStorage.setItem(K,JSON.stringify(getData()))}catch(e){}}catch(e){}sbLS('cardshelf.sbuid',SB.ses.uid);sbLS('cardshelf.sbc',c.updated_at);SB.ask=null;if(!U.profile.name&&CL.name)U.profile.name=CL.name}
+function sbMerge(c){const j=getData(),d=c.data||{},byId=(a,b)=>{const m=new Map();(a||[]).forEach(x=>m.set(x.id,x));(b||[]).forEach(x=>m.set(x.id,x));return[...m.values()]};
+ setData({marks:Object.assign({},j.marks,d.marks||{}),custom:byId(j.custom,d.custom),lists:byId(j.lists,d.lists),binders:byId(j.binders,d.binders),profile:Object.assign({},d.profile||{},j.profile&&j.profile.name?j.profile:{}),friends:j.friends||[]});
+ try{localStorage.setItem(K,JSON.stringify(getData()))}catch(e){}SB.ask=null}
+async function sbUp(){if(!SB.ses||!CL.uid)return;try{const t=new Date().toISOString();
+ await sbq('backups',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:CL.uid,data:getData(),updated_at:t}});
+ sbLS('cardshelf.sbuid',CL.uid);sbLS('cardshelf.sbc',t);CL.state='sync'}catch(e){CL.state='error'}hdr()}
+async function sbPush(quiet){if(!SB.ses||!SB.prof)return;const P=U.profile,pub=!!P.pub;
+ try{const name=(P.name||'').trim()||SB.prof.username;
+  await sbq('profiles',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{id:SB.ses.uid,username:SB.prof.username,display_name:name.slice(0,40),photo:sbImg(P.thumb)||null,public:pub,updated_at:new Date().toISOString()}});
+  SB.prof.display_name=name;CL.name=name;
+  if(pub){await sbq('snapshots',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:SB.ses.uid,data:socDoc(),updated_at:new Date().toISOString()}});if(!quiet)SO.st='Tu perfil público está al día.'}
+  else{await sbq('snapshots?user_id=eq.'+SB.ses.uid,{method:'DELETE',prefer:'return=minimal'});if(!quiet)SO.st='Has dejado de publicar tu perfil.'}
+ }catch(e){if(!quiet)SO.st='No he podido actualizar tu perfil: '+e.message}hdr();if(ui.tab=='soc'||ui.tab=='dat')render()}
+async function sbLoadFol(){try{const r=await sbq('follows?follower=eq.'+SB.ses.uid+'&select=followee');SO.fol=(r||[]).map(x=>x.followee);SO.folSaved=SO.fol.slice()}catch(e){}}
+async function sbFans(){if(!SB.ses)return;try{const r=await sbq('follows?followee=eq.'+SB.ses.uid+'&select=follower');SO.fan=(r||[]).map(x=>x.follower)}catch(e){}}
+async function sbFol(){const now=SO.fol.slice(),old=SO.folSaved||[],add=now.filter(x=>!old.includes(x)),del=old.filter(x=>!now.includes(x));
+ try{for(const id of add)await sbq('follows',{method:'POST',prefer:'resolution=ignore-duplicates,return=minimal',body:{follower:SB.ses.uid,followee:id}});
+  for(const id of del)await sbq('follows?follower=eq.'+SB.ses.uid+'&followee=eq.'+sbSafe(id),{method:'DELETE',prefer:'return=minimal'});SO.folSaved=now}
+ catch(e){SO.st='No he podido guardar a quién sigues: '+e.message;SO.fol=old.slice()}if(ui.tab=='soc')render()}
+async function sbProf(ids){ids=ids.filter(i=>i&&!SO.pf[i]).map(sbSafe);if(!ids.length)return;
+ try{const[ps,ss]=await Promise.all([sbq('profiles?id=in.('+ids.join(',')+')&select=id,username,display_name,photo,public'),sbq('snapshots?user_id=in.('+ids.join(',')+')&select=user_id,data')]);
+  const sn={};(ss||[]).forEach(x=>sn[x.user_id]=x.data);
+  ids.forEach(id=>{const p=(ps||[]).find(x=>x.id==id);if(p){SO.nm[id]=p.display_name||p.username;SO.un=SO.un||{};SO.un[id]=p.username}
+   const d=sn[id];if(d&&typeof d=='object'){d.ph=sbImg(d.ph);if(!d.n)d.n=SO.nm[id]||'';SO.pf[id]=d}else SO.pf[id]={none:1,ph:p?sbImg(p.photo):'',n:p?(p.display_name||p.username):''}})}
+ catch(e){ids.forEach(i=>SO.pf[i]={none:1})}}
+async function sbDisc(){try{const r=await sbq('profiles?public=eq.true&order=updated_at.desc&limit=40&select=id,username,display_name,photo');SO.pubs=(r||[]).map(x=>x.id).filter(x=>x!=SO.me);(r||[]).forEach(x=>{SO.nm[x.id]=x.display_name||x.username;SO.un=SO.un||{};SO.un[x.id]=x.username});await sbProf(SO.pubs)}catch(e){}}
+async function socSearch(q){if(!SB.on)return SO.usr.search(q);const t=sbSafe(q.replace(/\s+/g,'_')).slice(0,30);if(!t)return[];
+ const r=await sbq('profiles?or=(username.ilike.*'+t+'*,display_name.ilike.*'+t+'*)&limit=20&select=id,username,display_name');(r||[]).forEach(x=>{SO.nm[x.id]=x.display_name||x.username;SO.un=SO.un||{};SO.un[x.id]=x.username});return(r||[]).map(x=>({id:x.id,name:x.display_name||x.username}))}
+async function sbAdd(v){v=sbU(v);const O=ui.so;
+ if(!sbOkU(v)){SO.st='Escribe un nombre de usuario válido (3 a 20 letras, números o _).';render();return}
+ try{const r=await sbq('profiles?username=eq.'+v+'&select=id,username,display_name');const p=r&&r[0];
+  if(!p){SO.st='No existe ningún usuario @'+v+'.'}else if(p.id==SO.me){SO.st='Ese eres tú.'}else{SO.nm[p.id]=p.display_name||p.username;if(!SO.fol.includes(p.id)){SO.fol.push(p.id);await sbFol()}O.sub='fol';SO.st='Ahora sigues a @'+p.username+'.'}}
+ catch(e){SO.st=e.message}render()}
+function sbBan(){return`<div class="box accc"><b>Inicia sesión para tener amigos</b><p class="mut">Con una cuenta puedes seguir a otras personas, que te sigan, ver sus colecciones y guardar tu progreso en la nube.</p><button class="btn p" data-a="tab" data-v="dat">Entrar o crear cuenta</button></div>`}
+const sbVal=id=>{const e=$(id);return e?e.value:''};
+async function sbRun(fn){if(SB.busy)return;SB.busy=1;SB.msg='';const bt=document.querySelector('.sbf .btn.p');if(bt){bt.disabled=true;bt.textContent='Un momento…'}try{await fn()}catch(e){SB.msg=e.message||'Error inesperado.'}SB.busy=0;hdr();render()}
+const sbIn=()=>sbRun(async()=>{const em=sbVal('sb-em').trim(),pw=sbVal('sb-pw');if(!/^\S+@\S+\.\S+$/.test(em))throw new Error('Escribe un email válido.');if(!pw)throw new Error('Escribe tu contraseña.');
+ sbSet(await sbAuth('token?grant_type=password',{email:em,password:pw}));await sbStart();SB.f.em=''});
+const sbReg=()=>sbRun(async()=>{const em=sbVal('sb-em').trim(),pw=sbVal('sb-pw'),un=sbU(sbVal('sb-un')),nm=sbVal('sb-nm').trim().slice(0,40);
+ if(!/^\S+@\S+\.\S+$/.test(em))throw new Error('Escribe un email válido.');if(!sbOkU(un))throw new Error('El usuario debe tener de 3 a 20 letras minúsculas, números o guion bajo.');if(pw.length<6)throw new Error('La contraseña debe tener al menos 6 caracteres.');
+ const ex=await sbq('profiles?username=eq.'+un+'&select=id');if(ex&&ex.length)throw new Error('Ese usuario ya existe, prueba con otro.');
+ const j=await sbAuth('signup',{email:em,password:pw,data:{username:un,name:nm||un}});
+ if(j.access_token){sbSet(j);SB.ses.un=un;SB.ses.nm=nm||un;await sbStart()}else{SB.mode='in';SB.msg='Cuenta creada. Te hemos enviado un email para confirmarla; ábrelo y luego inicia sesión.'}});
+const sbRec=()=>sbRun(async()=>{const em=sbVal('sb-em').trim();if(!/^\S+@\S+\.\S+$/.test(em))throw new Error('Escribe tu email arriba.');await sbAuth('recover',{email:em});SB.msg='Si ese email tiene cuenta, te hemos enviado un enlace para cambiar la contraseña.'});
+const sbNew=()=>sbRun(async()=>{const pw=sbVal('sb-pw');if(pw.length<6)throw new Error('La contraseña debe tener al menos 6 caracteres.');await sbAuth('user',{password:pw},'PUT');SB.mode='in';SB.msg='Contraseña cambiada.';await sbStart()});
+async function sbOut(){try{await sbAuth('logout')}catch(e){}sbClear();ui.arm=null;SB.msg='Has cerrado la sesión.';hdr();render()}
+async function sbDel(){if(ui.arm!='SBX'){ui.arm='SBX';render();return}ui.arm=null;const u=SB.ses.uid;
+ try{await sbq('snapshots?user_id=eq.'+u,{method:'DELETE'});await sbq('backups?user_id=eq.'+u,{method:'DELETE'});await sbq('follows?follower=eq.'+u,{method:'DELETE'});await sbq('follows?followee=eq.'+u,{method:'DELETE'});await sbq('profiles?id=eq.'+u,{method:'DELETE'});sbLS('cardshelf.sbuid',null);sbLS('cardshelf.sbc',null);await sbOut();SB.msg='Tus datos online se han borrado. En este dispositivo se conservan los de siempre.'}catch(e){SB.msg=e.message}hdr();render()}
+function sbAcc(){const on=!!CL.uid,p=SB.prof||{},un=p.username||'';
+ const msg=SB.msg?`<p class="sbm" role="status">${esc(SB.msg)}</p>`:'';
+ if(on&&SB.mode=='new')return`<div class="accc"><h2>Nueva contraseña</h2>${msg}<div class="sbf"><input id="sb-pw" type="password" autocomplete="new-password" placeholder="Nueva contraseña (mín. 6)"><button class="btn p" data-a="y-abnew"${SB.busy?' disabled':''}>Guardar contraseña</button></div></div>`;
+ if(on){const ask=SB.ask?`<div class="yrow"><b>Hay datos en tu cuenta y en este dispositivo</b><p class="mut">¿Qué quieres hacer? Puedes combinarlos sin perder nada.</p><div class="f"><button class="btn p" data-a="y-abask" data-v="merge">Combinar</button><button class="btn" data-a="y-abask" data-v="cloud">Usar los de mi cuenta</button><button class="btn" data-a="y-abask" data-v="local">Subir los de este dispositivo</button></div></div>`:'';
+  return`<div class="accc"><div class="accl">${avtHTML({photo:U.profile.thumb||U.profile.photo,name:CL.name||un})}<div><h2>${esc(CL.name||un||'Tu cuenta')}</h2><div class="mut">@${esc(un)} · <i class="dot${CL.state=='error'?'':' on'}"></i>${esc(stTxt()||'Guardado en tu cuenta')}</div></div></div>${msg}${ask}
+  <div class="yrow"><b>Tu usuario</b><p class="mut">Otras personas te encuentran buscando @${esc(un)} en la pestaña Amigos. Solo ven tu colección si publicas tu perfil.</p><div class="f"><input readonly id="mycode" value="${esc(un)}" onclick="this.select()" aria-label="Tu usuario"><button class="btn" data-a="y-copycode">Copiar</button></div></div>
+  <div class="f"><button class="btn p" data-a="y-sync">Guardar ahora</button><button class="btn" data-a="tab" data-v="soc">Ir a Amigos</button><button class="btn" data-a="y-about">${ui.arm=='SBO'?'Pulsa otra vez para salir':'Cerrar sesión'}</button></div>
+  <details class="lmore"><summary>Privacidad y datos</summary><p class="mut">Tu progreso se guarda en tu cuenta y en este navegador. Puedes borrar tus datos online cuando quieras; en este dispositivo se conservan.</p><button class="btn" data-a="y-abdel">${ui.arm=='SBX'?'Pulsa otra vez para borrar':'Borrar mis datos online'}</button></details></div>`}
+ const up=SB.mode=='up';
+ return`<div class="accc"><h2>${up?'Crear cuenta':'Iniciar sesión'}</h2><p class="mut">Guarda tu progreso, entra desde cualquier dispositivo y sigue a otros coleccionistas.</p>
+ <div class="seg sm" style="margin-bottom:12px"><button class="${up?'':'on'}" data-a="y-abmode" data-v="in">Entrar</button><button class="${up?'on':''}" data-a="y-abmode" data-v="up">Crear cuenta</button></div>${msg}
+ <form class="sbf" onsubmit="return false">${up?`<input id="sb-un" data-sbf="un" value="${esc(SB.f.un)}" autocomplete="username" autocapitalize="none" maxlength="20" placeholder="Usuario (ej. ash_ketchum)" aria-label="Usuario"><input id="sb-nm" data-sbf="nm" value="${esc(SB.f.nm)}" autocomplete="nickname" maxlength="40" placeholder="Tu nombre (opcional)" aria-label="Nombre">`:''}
+ <input id="sb-em" data-sbf="em" type="email" value="${esc(SB.f.em)}" autocomplete="email" placeholder="Email" aria-label="Email"><input id="sb-pw" type="password" autocomplete="${up?'new-password':'current-password'}" placeholder="Contraseña${up?' (mín. 6)':''}" aria-label="Contraseña">
+ <button class="btn p" data-a="${up?'y-abup':'y-abin'}"${SB.busy?' disabled':''}>${SB.busy?'Un momento…':up?'Crear cuenta':'Entrar'}</button>${up?'':'<button type="button" class="btn lk2" data-a="y-abrec">He olvidado mi contraseña</button>'}</form>
+ <p class="mut" style="font-size:12.5px;margin-top:10px">Sin cuenta, CardShelf sigue funcionando y guarda todo en este navegador.</p></div>`}
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.sbf)SB.f[t.dataset.sbf]=t.value});
+document.addEventListener('keydown',e=>{if(e.key!='Enter'||!e.target||!/^sb-/.test(e.target.id||''))return;e.preventDefault();if(SB.mode=='new')sbNew();else if(SB.mode=='up')sbReg();else sbIn()});
+
 const pName=(id,p)=>(p&&p.n)||SO.nm[id]||'Entrenador';
 const pSub=p=>p&&!p.none?((p.st||{}).own||0)+' cartas · '+((p.st||{}).dex||0)+' Pokémon':'Sin perfil público';
 function pCard(id){const p=SO.pf[id]||{},f=SO.fol.includes(id),amg=f&&SO.fan.includes(id);
@@ -1975,7 +2099,7 @@ function socView(id){const O=ui.so,p=SO.pf[id],back='<button class="btn" data-a=
  return`<div class="box"><div class="f" style="margin-bottom:10px">${back}</div><div class="sethead">${R.head}</div>
  <div class="f" style="margin:6px 0 12px"><button class="btn${f?'':' p'}" data-a="y-sfol" data-v="${esc(id)}">${f?'Siguiendo':'Seguir'}</button>${f&&SO.fan.includes(id)?'<span class="bdg">Amigos</span>':''}</div>
  <div class="seg sm" style="max-width:420px;margin-bottom:12px">${[['cards','Colección'],['bind','Binders'],['ach','Destacadas y logros']].map(([k,l])=>`<button class="${vt==k?'on':''}" data-a="y-svt" data-v="${k}">${l}</button>`).join('')}</div>${body}</div>`}
-function rSoc(){const O=ui.so;if(!SO.ok)return socLocal();
+function rSoc(){const O=ui.so;if(!SO.ok)return(SB.on?sbBan():'')+socLocal();
  if(Date.now()-O.t>20000){O.t=Date.now();socFans().then(()=>{if(ui.tab=='soc')render()})}
  if(O.who){const id=O.who;if(!SO.pf[id])socProf([id]).then(()=>{if(ui.tab=='soc')render()});return socView(id)}
  if(O.sub=='dis'&&!O.dl){O.dl=1;socDisc().then(()=>{if(ui.tab=='soc')render()})}
@@ -1984,7 +2108,7 @@ function rSoc(){const O=ui.so;if(!SO.ok)return socLocal();
  const em={fol:'Todavía no sigues a nadie. Busca a alguien en «Descubrir» o por su nombre.',fan:'Aún no te sigue nadie. Publica tu perfil para que te encuentren.',amg:'Los amigos son las personas a las que sigues y que también te siguen.',dis:'No hay perfiles publicados todavía.'};
  return`<div class="box"><div class="sethead"><div class="shl">${avtHTML(P)}<div class="sht"><div class="eyb">Amigos</div><h2>Amigos, seguidores y seguidos</h2><div class="mut">Mira lo que guardan otras personas y deja que vean lo tuyo.</div></div></div><div class="shs"><div class="chips"><span><b>${SO.fol.length}</b> siguiendo</span><span><b>${SO.fan.length}</b> seguidores</span><span><b>${amg}</b> amigos</span></div></div></div>
  <div class="pubbox"><div><b>${P.pub?'Tu perfil es público':'Tu perfil es privado'}</b><div class="mut">${P.pub?'Quien te siga puede ver tu colección, tus cartas destacadas, tus logros y los binders que marques como visibles.':'Nadie puede ver tu colección. Publícalo si quieres aparecer en Descubrir y que te puedan seguir.'}</div>${SO.st?`<div class="mut" style="margin-top:4px">${esc(SO.st)}</div>`:''}</div><button class="btn${P.pub?'':' p'}" data-a="y-spub">${P.pub?'Dejar de publicar':'Publicar mi perfil'}</button></div>
- <div class="f" style="margin-top:12px"><input id="so-code" placeholder="Código de amigo de otra persona" aria-label="Código de amigo" style="flex:1;min-width:180px"><button class="btn" data-a="y-sadd">Seguir</button></div>
+ <div class="f" style="margin-top:12px"><input id="so-code" placeholder="${SB.on?'Usuario de otra persona (ej. ash_ketchum)':'Código de amigo de otra persona'}" aria-label="Código de amigo" style="flex:1;min-width:180px"><button class="btn" data-a="y-sadd">Seguir</button></div>
  <div class="seg sm" style="margin:14px 0 10px">${tabs.map(([k,l,n])=>`<button class="${O.sub==k?'on':''}" data-a="y-sub" data-v="${k}">${l}${n?' <small>'+n+'</small>':''}</button>`).join('')}</div>
  ${O.sub=='dis'?`<input id="so-q" type="search" placeholder="Buscar personas por nombre" value="${esc(O.q)}" autocomplete="off" style="width:100%;margin-bottom:10px"><div id="so-hits">${socHits()}</div>`:''}
  <div class="pls">${O.sub=='dis'&&O.q.trim()&&O.hits.length?'':(ids.length?ids.map(pCard).join(''):`<div class="empty-s">${em[O.sub]}</div>`)}</div></div>`}
@@ -1997,14 +2121,14 @@ function socLocal(){const O=ui.so,L=U.friends=U.friends||[];
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a^="y-s"]');if(!t)return;const d=t.dataset,a=d.a,O=ui.so;
  switch(a){
   case 'y-sub':O.sub=d.v;O.who=null;break;
-  case 'y-sadd':{const v=(($('so-code')||{}).value||'').trim();if(!/^[A-Za-z0-9_-]{8,60}$/.test(v)||v==SO.me){SO.st='Ese código no es válido.';break}if(!SO.fol.includes(v)){SO.fol.push(v);socSetFol()}O.sub='fol';SO.st='Ahora sigues a esa persona.';break}
+  case 'y-sadd':{const v=(($('so-code')||{}).value||'').trim();if(SB.on){sbAdd(v);return}if(!/^[A-Za-z0-9_-]{8,60}$/.test(v)||v==SO.me){SO.st='Ese código no es válido.';break}if(!SO.fol.includes(v)){SO.fol.push(v);socSetFol()}O.sub='fol';SO.st='Ahora sigues a esa persona.';break}
   case 'y-sview':O.who=d.v;O.vt='cards';O.bn=-1;O.cn=72;ui.sp=0;break;
   case 'y-sback':O.who=null;break;
   case 'y-svt':O.vt=d.v;O.bn=-1;ui.sp=0;break;
   case 'y-sbn':O.bn=+d.v;ui.sp=0;break;
   case 'y-smore':O.cn+=96;break;
   case 'y-sfol':{if(!SO.ok||d.v==SO.me)return;const i=SO.fol.indexOf(d.v);if(i<0)SO.fol.push(d.v);else SO.fol.splice(i,1);SO.st='';socSetFol();break}
-  case 'y-spub':{U.profile.pub=!U.profile.pub;save();if(U.profile.pub){SO.st='Publicando…';socPush()}else{SO.st='Has dejado de publicar tu perfil.';try{SO.db&&SO.db.doc('profiles/'+SO.me).delete()}catch(x){}}break}
+  case 'y-spub':{U.profile.pub=!U.profile.pub;save();if(SB.on){SO.st=U.profile.pub?'Publicando…':'Dejando de publicar…';sbPush();break}if(U.profile.pub){SO.st='Publicando…';socPush()}else{SO.st='Has dejado de publicar tu perfil.';try{SO.db&&SO.db.doc('profiles/'+SO.me).delete()}catch(x){}}break}
   case 'y-sfadd':{const v=($('sfl')||{}).value||'',i=v.indexOf('share=');let o=null;try{o=b64d(v.slice(i+6).trim())}catch(x){}
    if(i<0||!o||o.t!='p'){O.lmsg='Ese enlace no es de un perfil. Debe ser el que se copia en la pestaña Perfil.';break}
    o.t0=1;o.t=Date.now();o.id=(o.n||'')+'|'+(o.b||'').slice(0,12);const L=U.friends=U.friends||[],j=L.findIndex(x=>x.id==o.id);if(j>=0)L[j]=o;else L.push(o);save();O.lmsg='Guardado: '+(o.n||'Entrenador')+'.';break}
@@ -2013,13 +2137,21 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a^="y-s"]'
   default:return}
  render()});
 {let tm=0;document.addEventListener('input',e=>{if(e.target.id!='so-q'||!SO.ok)return;const O=ui.so;O.q=e.target.value;clearTimeout(tm);tm=setTimeout(async()=>{const q=O.q.trim();if(!q){O.hits=[];O.qd=0;const h=$('so-hits');if(h)h.innerHTML='';render();return}
-  try{O.hits=(await SO.usr.search(q)).filter(x=>x.id&&x.id!=SO.me).slice(0,20);await socProf(O.hits.map(x=>x.id))}catch(x){O.hits=[]}O.qd=1;const h=$('so-hits');if(h)h.innerHTML=socHits()},300)})}
+  try{O.hits=(await socSearch(q)).filter(x=>x.id&&x.id!=SO.me).slice(0,20);await socProf(O.hits.map(x=>x.id))}catch(x){O.hits=[]}O.qd=1;const h=$('so-hits');if(h)h.innerHTML=socHits()},300)})}
 
 /* --- eventos y- --- */
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a^="y-"]');if(!t)return;const d=t.dataset,a=d.a;
  switch(a){
   case 'y-one':ui.one=!ui.one;break;
-  case 'y-sync':if(CL.uid&&typeof pushAll=='function'){pushAll();ui.msg='Guardando en tu cuenta…'}break;
+  case 'y-abin':sbIn();return;
+  case 'y-abup':sbReg();return;
+  case 'y-abrec':sbRec();return;
+  case 'y-abnew':sbNew();return;
+  case 'y-abmode':SB.mode=d.v;SB.msg='';break;
+  case 'y-about':if(ui.arm=='SBO'){sbOut();return}ui.arm='SBO';break;
+  case 'y-abdel':sbDel();return;
+  case 'y-abask':{const c=SB.ask;if(!c)break;if(d.v=='cloud')sbApply(c);else if(d.v=='merge'){sbMerge(c);sbUp()}else{sbUp();SB.ask=null}render();return}
+  case 'y-sync':if(CL.uid){if(SB.on){clearTimeout(T.sb);sbUp()}else if(typeof pushAll=='function')pushAll();ui.msg='Guardando en tu cuenta…'}break;
   case 'y-copycode':{const v=($('mycode')||{}).value||'';try{navigator.clipboard.writeText(v)}catch(x){}ui.msg='Código copiado.';break}
   case 'y-bpub':S.b.pub=!S.b.pub;if(S.b.pub)fl('bpub');save('b');break;
   case 'y-pc':S.b.col=d.v;if(d.v)fl('color');save('b');break;
