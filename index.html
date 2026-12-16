@@ -1959,7 +1959,7 @@ async function socProf(ids){ids=ids.filter(i=>i&&!SO.pf[i]);if(SB.on)return sbPr
 async function socDisc(){if(SB.on)return sbDisc();try{const q=await SO.db.collection('profiles').limit(40).get();SO.pubs=[];q.docs.forEach(x=>{if(x.id!=SO.me){SO.pf[x.id]=x.data();SO.pubs.push(x.id)}});const m=await SO.usr.profiles(SO.pubs);for(const k in m)SO.nm[k]=m[k].name||''}catch(e){}}
 
 /* ===== Cuentas, perfiles y amigos (Supabase) ===== */
-const SB_CFG={url:'',key:'',google:false};
+const SB_CFG={url:'https://zglzwjqhzrolblpgesrv.supabase.co',key:'sb_publishable_BaGS5L-LnmHdIokLBTthgw_h_8HfKkN',google:false};
 const SB=(()=>{let c=SB_CFG;try{const o=JSON.parse(localStorage.getItem('cardshelf.sb')||'null');if(o&&o.url&&o.key)c=o}catch(e){}
  return{google:!!c.google,on:!!(c.url&&c.key),url:String(c.url||'').replace(/\/+$/,''),key:c.key||'',ses:null,prof:null,msg:'',busy:0,mode:'in',f:{em:'',un:'',nm:''},ask:null}})();
 const sbLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
@@ -1974,7 +1974,7 @@ async function sbAuth(path,body,method){const h={apikey:SB.key,'Content-Type':'a
  const r=await fetch(SB.url+'/auth/v1/'+path,{method:method||'POST',headers:h,body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(sbErr(j,r.status));return j}
 async function sbTok(){const x=SB.ses;if(!x)return null;if(x.exp-60000>Date.now())return x.access_token;
  try{const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:x.refresh_token});sbSet(j);return SB.ses.access_token}catch(e){sbClear();hdr();throw e}}
-async function sbq(path,o){o=o||{};const t=await sbTok();const h={apikey:SB.key,Authorization:'Bearer '+(t||SB.key),'Content-Type':'application/json'};if(o.prefer)h.Prefer=o.prefer;
+async function sbq(path,o){o=o||{};const t=await sbTok();const h={apikey:SB.key,'Content-Type':'application/json'};if(t)h.Authorization='Bearer '+t;if(o.prefer)h.Prefer=o.prefer;
  const r=await fetch(SB.url+'/rest/v1/'+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined});
  if(!r.ok){let j={};try{j=await r.json()}catch(e){}const er=new Error(sbErr(j,r.status));er.code=j.code;throw er}const tx=await r.text();return tx?JSON.parse(tx):null}
 const sbU=v=>String(v||'').trim().toLowerCase().replace(/^@/,'');
