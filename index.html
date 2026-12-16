@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a0f22"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="toadil’s vault"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="claude:search" content="Biblioteca con estado de carta (perfecta, usada…), binders, listas, Pokédex, logros, amigos y sesión para guardar progreso. toadil’s vault es un gestor de colección de cartas Pokémon TCG: catálogo completo, marcar cartas que tienes o deseas, listas, binder amplio con sugerencias, Pokédex con renders 3D, perfil con logros y avatares, y una sección de amigos para seguir a otras personas y ver lo que guardan. Parecido a un álbum virtual o a un gestor de colección con simulador de binder.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --gold:#f5c453;--gold2:#c98a17;--vio:#8b7bff;--teal:#4fd1c5;--ease:cubic-bezier(.2,.8,.2,1);
@@ -17,13 +17,13 @@
 :root[data-theme="dark"]{--bg:#0a0f22;--sf:rgba(255,255,255,.055);--ink:#eef1ff;--mut:#9aa3c7;--ln:rgba(255,255,255,.13);--own:#4fd1a5;--want:#f5b73d;--acc:#9b8cff;--leak:#c4a2ff;--own-t:#062a20;--want-t:#2a1c00;--acc-t:#14103a;--pop:#10163a;--glass:rgba(16,21,46,.58);--glass2:rgba(14,19,42,.78);--inp:rgba(6,9,19,.55);--au1:#070a16;--au2:#0a1024;--auv:rgba(139,123,255,.30);--aut:rgba(79,209,197,.18);--aug:rgba(245,196,83,.18);--shd:6,9,19;--cardop:1;--h1a:#fff;--h1b:#c5ccff;--h1c:#8b7bff;--shadow:0 30px 90px rgba(0,0,0,.6);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 "DM Sans",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15.5px/1.5 "Nunito",ui-rounded,system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .w{max-width:1100px;margin:0 auto;padding:16px}
 header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
-h1{font:800 34px/1 "Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+h1{font:800 34px/1 "Outfit",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
 header p{margin:4px 0 0;color:var(--mut)}
 nav{display:flex;flex-wrap:wrap;gap:4px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:4px}
 nav button{border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:700;color:var(--mut)}
@@ -38,8 +38,8 @@ nav button.on{background:var(--acc);color:#fff}
 .bar{height:5px;background:var(--ln);border-radius:3px;overflow:hidden}
 .bar u{display:block;height:100%;background:var(--own)}
 .leak{font-style:normal;font-size:12px;font-weight:700;color:var(--leak);border:1px solid var(--leak);border-radius:6px;padding:0 6px;justify-self:start}
-h2{font:700 22px/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px}
-h3{font:700 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px}
+h2{font:700 22px/1.1 "Outfit",system-ui,sans-serif;margin:0 0 4px}
+h3{font:700 16px/1.2 "Outfit",system-ui,sans-serif;margin:0 0 8px}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .tools button,.btn{border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:6px 12px}
 .tools button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -122,15 +122,15 @@ summary{cursor:pointer;font-weight:700}
 .cvs{width:34px;height:48px;border-radius:5px}
 .cvl{width:96px;height:134px;border-radius:8px}
 .cvs img,.cvl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.none span{font:800 22px "Bricolage Grotesque",system-ui,sans-serif}
+.none span{font:800 22px "Outfit",system-ui,sans-serif}
 .lb{display:flex!important;gap:10px;align-items:center}
 .lb .lt{display:grid;gap:2px}
 .lh{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px}
 
 /* ===== Rediseño v3: sistema de diseño ===== */
 :root{--bg-primary:var(--bg);--bg-secondary:var(--sf);--text-primary:var(--ink);--text-muted:var(--mut);--border-color:var(--ln);--accent-color:var(--acc);--r:14px;--sh:0 1px 2px rgba(16,24,40,.06),0 2px 8px rgba(16,24,40,.08);--sh2:0 12px 28px rgba(16,24,40,.22);--t:all .2s ease}
-body{font-family:"Plus Jakarta Sans","DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.025em}
+body{font-family:"Nunito",ui-rounded,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Outfit",system-ui,sans-serif;letter-spacing:-.01em}
 h1{font-size:32px;font-weight:800}h2{font-size:22px;font-weight:700}
 .w{max-width:1180px;padding:24px 16px 56px}
 header{margin-bottom:20px}
@@ -395,7 +395,7 @@ body:not(.home) .shade{background:rgba(var(--shd),.62)}
 header{align-items:center;margin-bottom:22px}
 h1{margin:0;font-size:inherit}
 .brandb{display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:4px 8px;margin:-4px -8px;border-radius:12px;
-  font:800 32px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.035em;color:var(--ink);transition:transform .3s var(--ease)}
+  font:700 32px/1 "Outfit",system-ui,sans-serif;letter-spacing:-.035em;color:var(--ink);transition:transform .3s var(--ease)}
 .brandb:hover{transform:translateY(-1px)}
 .brandb .mk{width:22px;aspect-ratio:5/7;border-radius:4px;background:linear-gradient(135deg,#ffe29a,var(--gold2));transform:rotate(-10deg);
   box-shadow:0 0 16px rgba(245,196,83,.5);transition:transform .4s var(--ease)}
