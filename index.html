@@ -825,6 +825,36 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .opg{display:none}
 @media(max-width:900px){.opg{display:inline-flex}}
 .brandb{cursor:pointer}
+
+.accrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bellb{position:relative;width:38px;height:36px;display:inline-grid;place-items:center;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:inherit;cursor:pointer}
+.bellb[hidden]{display:none}
+.bellb i{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#f43f5e;color:#fff;font:700 10.5px/17px inherit;font-style:normal;text-align:center;display:none}
+.bellb.has i{display:block}.bellb.has svg{animation:bring 1.6s ease 1}
+@keyframes bring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(9deg)}40%{transform:rotate(-6deg)}}
+#bellp{position:fixed;top:64px;right:14px;z-index:80;width:min(380px,calc(100vw - 28px));max-height:72vh;overflow:auto;border-radius:18px;border:1px solid var(--ln);background:linear-gradient(var(--glass2),var(--glass2)),var(--bg,#0b0d1c);box-shadow:0 20px 50px rgba(0,0,0,.55);padding:6px 6px 10px}
+#bellp[hidden]{display:none}
+.nth{display:flex;justify-content:space-between;align-items:center;padding:8px 10px}
+.ntr{display:flex;gap:10px;padding:10px;border-radius:12px;margin:2px 0}.ntr.nw{background:rgba(129,140,248,.16)}
+.ntr p{margin:2px 0;font-size:13px}.ntr small{color:var(--mut)}.nti{font-size:20px;line-height:1.2}
+.ntf{padding:8px 12px}.btn.sm{padding:5px 10px;min-height:32px;font-size:13px}
+.bxs{max-width:360px;margin-bottom:6px}
+.bxq{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.bxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.bxc{border-radius:18px;border:1px solid var(--ln);background:rgba(255,255,255,.04);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.bxt{display:block;width:100%;padding:10px;background:none;border:0;cursor:pointer;color:inherit}
+.bxm{display:grid;gap:4px;aspect-ratio:1/1.05}
+.bxe{position:relative;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden;font-size:9px;display:grid;place-items:center;text-align:center}
+.bxe img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.bxi{padding:4px 12px 12px;display:grid;gap:4px}.bxi b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bxtg{font-size:12px;color:var(--gold,#f5c453)}
+.bxf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.lkb{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:inherit;cursor:pointer;font:inherit}
+.lkb.on{background:rgba(244,63,94,.18);border-color:rgba(244,63,94,.55);color:#fb7185}.lkb:disabled{opacity:.6;cursor:default}
+.bxh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.bxh h2{margin:0}
+.pubb.on{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.5)}
+@media(max-width:760px){#bellp{top:56px;right:8px;left:8px;width:auto}.bxg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bxi{padding:4px 8px 10px}.bxm{gap:3px}}
+@media(max-width:380px){.bxg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -910,7 +940,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 <div class="w" id="appw" hidden>
 <header>
-<div><h1><button class="brandb" data-a="home" aria-label="Volver al menú principal" title="Volver al menú principal"><span class="mk"></span>CardShelf</button></h1><p>Tu colección, tus deseadas y tu binder en un solo sitio.</p><button id="acc" class="accb" data-a="tab" data-v="dat"></button></div>
+<div><h1><button class="brandb" data-a="home" aria-label="Volver al menú principal" title="Volver al menú principal"><span class="mk"></span>CardShelf</button></h1><p>Tu colección, tus deseadas y tu binder en un solo sitio.</p><div class="accrow"><button id="acc" class="accb" data-a="tab" data-v="dat"></button><button id="bell" class="bellb" type="button" data-a="y-bell" hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Notificaciones"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg><i></i></button></div></div>
 <nav id="nav"></nav>
 </header>
 <main id="app"></main>
@@ -1112,6 +1142,7 @@ function pickHTML(){
  return l.length?l.slice(0,60).map(x=>`<button data-a="put" data-s="${x.s.id}" data-c="${x.c.id}"><span>${esc(x.c.name)} <span class="mut">${esc(x.s.code)} #${esc(x.c.n)}</span></span><span style="color:var(${x.c.st=='own'?'--own':x.c.st?'--want':'--mut'})">${x.c.st=='own'?'Tengo':x.c.st=='want'?'Quiero':'Sin marcar'}</span></button>`).join(''):'<div class="empty-s">No quedan cartas marcadas sin colocar. Márcalas en Colección como Tengo o Quiero.</div>'}
 
 function rBin(){
+ if(ui.bx.on&&SB.on)return rBx();
  if(!ui.px.scSet&&ui.px.sc=='mine'&&!S.sets.some(s=>s.cards.some(c=>c.st)))ui.px.sc='all';
  const b=S.b,one=innerWidth<700||!!ui.one,step=one?1:2,pg=Math.min(ui.pg,Math.max(0,b.pages-1));ui.pg=one?pg:pg-pg%2;
  const pages=(one?[ui.pg]:[ui.pg,ui.pg+1]).filter(p=>p<b.pages).map(p=>{const sl=Array.from({length:per()},(_,i)=>b.slots[p+','+i]).filter(Boolean),n=sl.length,ms=sl.filter(v=>{const r=ref(v);return r&&r.c.st!='own'}).length;
@@ -1121,7 +1152,7 @@ function rBin(){
  const sk=ui.sel&&b.slots[ui.sel]&&ref(b.slots[ui.sel]);
  const bar=sk?`<div class="sbar" role="toolbar" aria-label="Carta seleccionada"><span class="sbn"><b>${esc(sk.c.name)}</b><small class="mut">${esc(sk.s.code)} #${esc(sk.c.n)}</small></span><button class="btn" data-a="x-vslot">Ver</button><button class="btn" data-a="x-dro">Cambiar</button><button class="btn" data-a="mvs">Mover</button><button class="btn" data-a="clear">Quitar</button></div>`:'';
  return`<div class="bwrap${ui.dr?' dr':''}"><div class="bmain">
- <div class="btop"><select id="bsel" aria-label="Binder">${U.binders.map(x=>`<option value="${esc(x.id)}"${x.id==b.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="btn" data-a="bnew">＋ Nuevo</button>
+ ${bxSeg()}<div class="btop"><select id="bsel" aria-label="Binder">${U.binders.map(x=>`<option value="${esc(x.id)}"${x.id==b.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="btn" data-a="bnew">＋ Nuevo</button>${SB.on?`<button class="btn pubb${b.pub?' on':''}" data-a="y-bpub" title="${b.pub?'Este binder es público. Pulsa para ocultarlo.':'Publica este binder para que otras personas lo vean y le den me gusta.'}">${b.pub?'🌐 Publicado'+(SB.ml&&SB.ml[b.id]!=null?' · ♥ '+SB.ml[b.id]:''):'🌐 Publicar'}</button>`:''}
  <div class="bpn"><button class="btn" data-a="pg" data-v="${-step}" ${ui.pg<1?'disabled':''} aria-label="Página anterior">‹</button>${jump}<button class="btn" data-a="pg" data-v="${step}" ${ui.pg+step>=b.pages?'disabled':''} aria-label="Página siguiente">›</button></div>
  <button class="btn dsk" data-a="y-one">${ui.one?'Ver doble página':'Ver una página'}</button><button class="btn p" data-a="x-dr" id="bopen">${ui.dr?'Cerrar panel':'＋ Añadir cartas'}</button></div>
  <div class="spread${one?' one':''}${MIS?' mis':''}" style="--c:${b.cols};--r:${b.rows}">${pages}</div>
@@ -1132,7 +1163,7 @@ function rBin(){
  <details class="box bmore"${ui.more?' open':''}><summary>Más opciones del binder <small class="mut">nombre, formato, orden, exportar, compartir…</small></summary>
  <div class="cfg"><input id="bnm" value="${esc(b.name)}" size="14" aria-label="Nombre del binder"><button class="btn" data-a="bren">Renombrar</button><button class="btn" data-a="bdel">${ui.arm=='B'+b.id?'Pulsa otra vez para borrar':'Borrar binder'}</button></div>
  <div class="cfg" style="margin-top:8px"><label>Formato <select id="lay">${['2x2','3x2','3x3','4x3'].map(x=>`<option ${x==lay?'selected':''}>${x}</option>`).join('')}</select></label><label>Páginas <input id="pgs" type="number" min="2" max="60" step="2" value="${b.pages}" style="width:70px"></label>
- <label class="mut yck"><input type="checkbox" data-a="y-bpub" ${b.pub?'checked':''}> Visible para quien me siga (sección Amigos)</label></div>
+ <label class="mut yck"><input type="checkbox" data-a="y-bpub" ${b.pub?'checked':''}> Publicar este binder: visible para todo el mundo y en Explorar</label></div>${SB.on&&b.pub?`<div class="cfg" style="margin-top:8px"><label class="mut" style="flex:1">Etiquetas para que te encuentren <input id="bx-tags" value="${esc(b.tg||'')}" maxlength="120" placeholder="ej. agua, vintage, shiny" style="width:100%;box-sizing:border-box"></label></div>`:''}
  ${toolsHTML()}${yTools()}</details></div>
  <aside class="box bside${ui.dr?' open':''}" id="bside" aria-label="Añadir cartas al binder">${bsideHTML()}</aside></div>`}
 
@@ -1147,7 +1178,7 @@ const CL={db:null,uid:null,name:'',state:'local'},T={};
 const inLists=k=>U.lists.filter(l=>l.cards.includes(k)).length;
 const lbl=n=>'+ Lista'+(n?' ('+n+')':'');
 const stTxt=()=>({sync:'Guardado en tu cuenta',saving:'Guardando…',error:'No se pudo guardar en la nube; sigue guardado en este navegador',local:''}[CL.state]);
-function hdr(){const a=$('acc');if(a)a.innerHTML=`<i class="dot${CL.uid?' on':''}"></i>`+esc(CL.uid?(CL.name||'Cuenta')+' · '+(stTxt()||'Guardado'):'Iniciar sesión para guardar tu progreso')}
+function hdr(){try{bellUp()}catch(e){}const a=$('acc');if(a)a.innerHTML=`<i class="dot${CL.uid?' on':''}"></i>`+esc(CL.uid?(CL.name||'Cuenta')+' · '+(stTxt()||'Guardado'):'Iniciar sesión para guardar tu progreso')}
 function wr(key,fn){if(!CL.uid)return;if(SB.on){clearTimeout(T.sb);CL.state='saving';hdr();T.sb=setTimeout(sbUp,2500);return}clearTimeout(T[key]);CL.state='saving';hdr();T[key]=setTimeout(async()=>{try{await fn();CL.state='sync'}catch(e){CL.state='error'}hdr()},700)}
 const col=p=>CL.db.collection('data/users/'+CL.uid+p);
 const wMarks=sid=>wr('m'+sid,()=>{const s=setBy(sid),m={};if(s)s.cards.forEach(c=>{if(c.st)m[c.id]=mv(c)});const d=col('/marks/s').doc(sid);return Object.keys(m).length?d.set({j:JSON.stringify(m)}):d.delete()});
@@ -1171,7 +1202,7 @@ async function pull(u,d){
   bd.docs.forEach(x=>{try{j.binders.push(JSON.parse(x.data().j))}catch(e){}});if(!j.binders.length)delete j.binders;
   setData(j);save();CL.state='sync'}
  render()}
-function remoteInit(){if(SB.on){sbBoot();return}const c=window.claude;if(!c||!c.use)return;
+function remoteInit(){if(SB.on){ntLoad();sbBoot();return}const c=window.claude;if(!c||!c.use)return;
  Promise.race([Promise.all([c.use('user'),c.use('db')]).then(([u,d])=>u&&d?pull(u,d):0),new Promise((_,r)=>setTimeout(r,10000))]).catch(()=>{}).then(hdr);
  Promise.all([c.use('user'),c.use('db')]).then(([u,d])=>{if(u&&d)socInit(u,d)}).catch(()=>{})}
 function popHTML(){const s=setBy(ui.lp.s),c=s&&s.cards.find(x=>x.id==ui.lp.id);if(!c)return'';const k=s.id+'|'+c.id;
@@ -1949,7 +1980,7 @@ function socDoc(){const P=U.profile,st=yStats(),A=ach(st),own={};
  const bn=U.binders.filter(b=>b.pub).slice(0,6).map(b=>({n:b.name,c:b.cols,r:b.rows,p:b.pages,s:Object.fromEntries(Object.entries(b.slots).filter(([k,v])=>v)),th:b.th||{},pc:b.col||''}));
  const d={v:1,n:P.name||'',e:P.emoji||'🎴',ph:P.thumb||'',b:P.bio||'',f:(P.feat||[]).slice(0,6),st:{own:st.own,dex:st.dex,done:st.done,want:st.want,cp:st.cp},a:A.filter(a=>a[4]>=a[5]).map(a=>a[0]),bn,o:own,t:Date.now()};
  if(JSON.stringify(d).length>235000)d.bn=d.bn.slice(0,2);if(JSON.stringify(d).length>235000)d.bn=[];if(JSON.stringify(d).length>235000)d.o={};return d}
-function socDirty(){if(!SO.ok||!U.profile.pub)return;clearTimeout(SO.tm);SO.tm=setTimeout(socPush,4000)}
+function socDirty(){if(SB.on)bxPubDirty();if(!SO.ok||!U.profile.pub)return;clearTimeout(SO.tm);SO.tm=setTimeout(socPush,4000)}
 async function socPush(){if(SB.on)return sbPush();if(!SO.ok||!U.profile.pub)return;try{await SO.db.doc('profiles/'+SO.me).set(socDoc());SO.st='Tu perfil público está al día.'}catch(e){SO.st='No he podido publicar tu perfil: '+((e&&e.message)||'necesitas permiso de colaborador')}if(ui.tab=='soc')render()}
 async function socSetFol(){if(SB.on)return sbFol();try{await SO.db.doc('following/'+SO.me).set({ids:SO.fol})}catch(e){SO.st='No he podido guardar a quién sigues: '+((e&&e.message)||'sin permiso')}}
 async function socProf(ids){ids=ids.filter(i=>i&&!SO.pf[i]);if(SB.on)return sbProf(ids);
@@ -1999,7 +2030,7 @@ async function sbEnsureProfile(){const uid=SB.ses.uid;let r=await sbq('profiles?
  r=await sbq('profiles?id=eq.'+uid+'&select=id,username,display_name,photo,public');SB.prof=r[0]}
 async function sbStart(){const uid=SB.ses.uid;CL.uid=uid;CL.state='saving';SO.me=uid;SO.sb=1;hdr();
  await sbEnsureProfile();CL.name=SB.prof.display_name||SB.prof.username;if(!U.profile.name){U.profile.name=CL.name;save()}
- await sbSync();SO.ok=true;await sbLoadFol();await sbFans();if(U.profile.pub)sbPush();else sbPush(1);CL.state=CL.state=='error'?'error':'sync';hdr()}
+ await sbSync();SO.ok=true;await sbLoadFol();await sbFans();if(U.profile.pub)sbPush();else sbPush(1);sbPubB();ntLoad();CL.state=CL.state=='error'?'error':'sync';hdr()}
 async function sbSync(){const uid=SB.ses.uid;let cloud=null;
  try{const r=await sbq('backups?user_id=eq.'+uid+'&select=data,updated_at');cloud=r&&r[0]}catch(e){CL.state='error';return}
  const lastU=sbLS('cardshelf.sbuid'),lastC=sbLS('cardshelf.sbc'),has=localHas();
@@ -2074,6 +2105,95 @@ function sbAcc(){const on=!!CL.uid,p=SB.prof||{},un=p.username||'';
  <p class="mut" style="font-size:12.5px;margin-top:10px">Sin cuenta, CardShelf sigue funcionando y guarda todo en este navegador.</p></div>`}
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.sbf)SB.f[t.dataset.sbf]=t.value});
 document.addEventListener('keydown',e=>{if(e.key!='Enter'||!e.target||!/^sb-/.test(e.target.id||''))return;e.preventDefault();if(SB.mode=='new')sbNew();else if(SB.mode=='up')sbReg();else sbIn()});
+
+
+/* ===== Campanita, binders públicos, likes y Explorar ===== */
+const NT=SB.nt={items:[],ann:[],open:0,pf:{},bn:{},seen:+(sbLS('cardshelf.annseen')||0),seenOpen:0,newIds:[]};
+const ago=t=>{const x=(Date.now()-Date.parse(t))/1000;return x<60?'ahora':'hace '+(x<3600?Math.floor(x/60)+' min':x<86400?Math.floor(x/3600)+' h':Math.floor(x/86400)+' d')};
+const ntNew=()=>NT.items.filter(x=>!x.read).length+NT.ann.filter(a=>Date.parse(a.created_at)>NT.seen).length;
+function bellUp(){const b=$('bell');if(!b)return;b.hidden=!SB.on;const n=ntNew();b.classList.toggle('has',n>0);const i=b.querySelector('i');if(i)i.textContent=n>9?'9+':(n||'');b.setAttribute('aria-label',n?'Notificaciones: '+n+' sin leer':'Notificaciones')}
+async function ntLoad(){if(!SB.on)return;
+ try{NT.ann=(await sbq('announcements?order=created_at.desc&limit=10&select=id,title,body,created_at'))||[]}catch(e){}
+ if(SB.ses&&SB.ses.uid){try{NT.items=(await sbq('notifications?user_id=eq.'+SB.ses.uid+'&order=created_at.desc&limit=30&select=id,kind,actor,ref,created_at,read'))||[];
+  const ids=[...new Set(NT.items.map(x=>x.actor).filter(Boolean))].map(sbSafe).filter(i=>!NT.pf[i]);
+  if(ids.length)((await sbq('profiles?id=in.('+ids.join(',')+')&select=id,username,display_name'))||[]).forEach(p=>NT.pf[p.id]=p);
+  const bs=[...new Set(NT.items.filter(x=>x.kind=='like'&&x.ref).map(x=>sbSafe(x.ref)))].filter(i=>!NT.bn[i]);
+  if(bs.length)((await sbq('binders_pub?id=in.('+bs.join(',')+')&select=id,name'))||[]).forEach(b=>NT.bn[b.id]=b.name);
+  const mine=await sbq('binders_pub?owner=eq.'+SB.ses.uid+'&select=key,likes');SB.ml={};(mine||[]).forEach(m=>SB.ml[m.key]=m.likes)}catch(e){}}
+ else NT.items=[];
+ bellUp();if(NT.open)ntPanel()}
+function ntRow(x){const p=NT.pf[x.actor],n=p?'@'+p.username:'Alguien',nw=NT.newIds.includes(x.id)?' nw':'';
+ if(x.kind=='follow')return`<div class="ntr${nw}"><span class="nti">👤</span><div><div><b>${esc(n)}</b> ha empezado a seguirte</div><small>${ago(x.created_at)}</small><div><button class="btn sm" data-a="y-ntgo" data-k="u" data-v="${esc(x.actor||'')}">Ver perfil</button></div></div></div>`;
+ return`<div class="ntr${nw}"><span class="nti">❤️</span><div><div>A <b>${esc(n)}</b> le gusta tu binder <b>${esc(NT.bn[x.ref]||'')}</b></div><small>${ago(x.created_at)}</small><div><button class="btn sm" data-a="y-ntgo" data-k="b" data-v="${esc(x.ref||'')}">Ver binder</button></div></div></div>`}
+function ntPanel(){let p=$('bellp');if(!p){p=document.createElement('div');p.id='bellp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Notificaciones');document.body.appendChild(p)}
+ p.hidden=!NT.open;const b=$('bell');if(b)b.setAttribute('aria-expanded',NT.open?'true':'false');if(!NT.open)return;
+ const rows=[...NT.ann.map(a=>({d:a.created_at,h:`<div class="ntr ann${Date.parse(a.created_at)>NT.seenOpen?' nw':''}"><span class="nti">📣</span><div><b>${esc(a.title)}</b>${a.body?`<p>${esc(a.body)}</p>`:''}<small>${ago(a.created_at)}</small></div></div>`})),...NT.items.map(x=>({d:x.created_at,h:ntRow(x)}))].sort((a,b)=>Date.parse(b.d)-Date.parse(a.d));
+ p.innerHTML=`<div class="nth"><b>Notificaciones</b><button class="btn sm" data-a="y-bell" aria-label="Cerrar">✕</button></div>`+(rows.length?rows.map(r=>r.h).join(''):`<div class="empty-s">Todavía no tienes avisos.<br><small class="mut">Aquí verás quién te sigue, a quién le gusta tu binder y las novedades de CardShelf.</small></div>`)+(SB.ses?'':`<div class="ntf"><small class="mut">Inicia sesión para recibir avisos de seguidores y likes.</small></div>`)}
+function ntToggle(){NT.open=NT.open?0:1;if(NT.open){NT.seenOpen=NT.seen;NT.newIds=NT.items.filter(x=>!x.read).map(x=>x.id);NT.seen=Date.now();sbLS('cardshelf.annseen',String(NT.seen));ntPanel();
+  const un=NT.items.some(x=>!x.read);if(un&&SB.ses){NT.items.forEach(x=>x.read=true);sbq('notifications?user_id=eq.'+SB.ses.uid+'&read=eq.false',{method:'PATCH',prefer:'return=minimal',body:{read:true}}).catch(()=>{})}}
+ else ntPanel();bellUp()}
+document.addEventListener('click',e=>{if(NT.open&&!e.target.closest('#bellp,#bell')){NT.open=0;ntPanel()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&NT.open){NT.open=0;ntPanel();const b=$('bell');if(b)b.focus()}});
+if(SB.on)setInterval(()=>{if(!document.hidden)ntLoad()},60000);
+
+/* publicar binders */
+async function sbPubB(){if(!SB.ses||!SB.prof)return;const uid=SB.ses.uid,want=U.binders.filter(b=>b.pub);
+ try{if(want.length){const rows=want.map(b=>{const sl={},nm=new Set();for(const[k,v]of Object.entries(b.slots||{})){if(!v)continue;sl[k]=v;const r=ref(v);if(r&&r.c&&r.c.name)nm.add(r.c.name)}
+   return{owner:uid,key:String(b.id),name:String(b.name||'Binder').slice(0,60),cols:b.cols,rows:b.rows,pages:b.pages,data:{s:sl,th:b.th||{},pc:b.col||''},cards:[...nm].join(', ').slice(0,3000),tags:String(b.tg||'').slice(0,120),owner_username:SB.prof.username,owner_name:(SB.prof.display_name||'').slice(0,40),updated_at:new Date().toISOString()}});
+  await sbq('binders_pub?on_conflict=owner,key',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:rows})}
+  const mine=await sbq('binders_pub?owner=eq.'+uid+'&select=key,likes'),keep=new Set(want.map(b=>String(b.id)));
+  for(const m of mine||[])if(!keep.has(m.key))await sbq('binders_pub?owner=eq.'+uid+'&key=eq.'+sbSafe(m.key),{method:'DELETE',prefer:'return=minimal'});
+  SB.ml={};(mine||[]).forEach(m=>{if(keep.has(m.key))SB.ml[m.key]=m.likes});SB.hadPub=want.length>0}
+ catch(e){ui.bmsg='No se pudo actualizar el binder público: '+e.message}
+ if(ui.tab=='bin')render()}
+const bxPubDirty=()=>{if(!SB.on||!SB.ses||!(SB.hadPub||U.binders.some(b=>b.pub)))return;clearTimeout(SB.tb);SB.tb=setTimeout(sbPubB,4000)};
+
+/* Explorar */
+ui.bx={on:0,q:'',sort:'pop',rows:[],loading:0,v:null,likes:{},err:'',loaded:0};
+const BXC='id,owner,key,name,cols,rows,pages,cards,tags,owner_username,owner_name,likes,updated_at,data';
+const bxOk=r=>{if(!r||typeof r.data!='object'||!r.data)return null;const sl={};for(const[k,v]of Object.entries(r.data.s||{}))if(/^\d{1,3},\d{1,3}$/.test(k)&&typeof v=='string'&&/^[\w.\-]{1,40}\|[\w.\-]{1,40}$/.test(v))sl[k]=v;
+ r.data={s:sl,th:(r.data.th&&typeof r.data.th=='object')?r.data.th:{},pc:typeof r.data.pc=='string'?r.data.pc.slice(0,20):''};r.cols=Math.max(1,Math.min(6,+r.cols||3));r.rows=Math.max(1,Math.min(6,+r.rows||3));r.pages=Math.max(1,Math.min(100,+r.pages||2));return r};
+async function bxLoad(){const X=ui.bx;X.loading=1;X.err='';bxRes();
+ try{let q='binders_pub?select='+BXC+'&limit=24';const t=sbSafe(X.q.trim().replace(/\s+/g,'_')).slice(0,30);
+  if(t)q+='&or=(name.ilike.*'+t+'*,cards.ilike.*'+t+'*,tags.ilike.*'+t+'*,owner_username.ilike.*'+t+'*,owner_name.ilike.*'+t+'*)';
+  if(X.sort=='liked'&&SB.ses){const l=await sbq('binder_likes?user_id=eq.'+SB.ses.uid+'&select=binder_id&limit=100'),ids=(l||[]).map(x=>sbSafe(x.binder_id));q+='&id=in.('+(ids.join(',')||'00000000-0000-0000-0000-000000000000')+')&order=updated_at.desc'}
+  else q+=X.sort=='new'?'&order=updated_at.desc':'&order=likes.desc,updated_at.desc';
+  X.rows=((await sbq(q))||[]).map(bxOk).filter(Boolean);
+  if(SB.ses&&X.rows.length){const l=await sbq('binder_likes?user_id=eq.'+SB.ses.uid+'&binder_id=in.('+X.rows.map(r=>sbSafe(r.id)).join(',')+')&select=binder_id');(l||[]).forEach(x=>X.likes[x.binder_id]=1)}
+  X.loaded=1}catch(e){X.err=e.message;X.rows=[]}
+ X.loading=0;bxRes()}
+function bxRes(){const e=$('bx-res');if(e)e.innerHTML=bxGrid()}
+function bxThumb(r){const n=r.cols*r.rows,cells=[];for(let i=0;i<n;i++){const v=r.data.s['0,'+i],x=v&&ref(v);
+  cells.push(x&&x.s.img?`<span class="bxe"><img loading="lazy" draggable="false" alt="" src="${esc(IMG(x.s,x.c))}" data-alt="${esc(ALT(x.s,x.c))}"></span>`:`<span class="bxe${x?' nm':''}">${x?esc(x.c.name):''}</span>`)}
+ return`<div class="bxm" style="grid-template-columns:repeat(${r.cols},1fr)">${cells.join('')}</div>`}
+const bxHeart=(r,mine)=>`<button class="lkb${ui.bx.likes[r.id]?' on':''}" data-a="y-bxlike" data-v="${esc(r.id)}" aria-pressed="${ui.bx.likes[r.id]?'true':'false'}" aria-label="${ui.bx.likes[r.id]?'Quitar me gusta':'Me gusta'}"${mine?' disabled':''}>${ui.bx.likes[r.id]?'♥':'♡'} <span>${r.likes||0}</span></button>`;
+function bxGrid(){const X=ui.bx;
+ if(X.loading&&!X.rows.length)return'<div class="empty-s">Buscando binders…</div>';
+ if(X.err)return`<div class="empty-s">No se pudieron cargar los binders.<br><small class="mut">${esc(X.err)}</small><div><button class="btn" data-a="y-bxq" data-v="${esc(X.q)}">Reintentar</button></div></div>`;
+ if(!X.rows.length)return X.q.trim()?`<div class="empty-s"><h3>Sin resultados para «${esc(X.q)}»</h3><p>Prueba con el nombre de un Pokémon, un tipo o un tema.</p></div>`:X.sort=='liked'?'<div class="empty-s"><h3>Aún no has dado me gusta a ningún binder</h3><p>Pulsa el corazón en los que te inspiren.</p></div>':'<div class="empty-s"><h3>Todavía no hay binders publicados</h3><p>Sé la primera persona: en «Mis binders» pulsa <b>Publicar</b> y aparecerá aquí.</p></div>';
+ return`<div class="bxg">${X.rows.map(r=>{const mine=SB.ses&&r.owner==SB.ses.uid,n=Object.keys(r.data.s).length;
+  return`<article class="bxc"><button class="bxt" data-a="y-bxv" data-v="${esc(r.id)}" aria-label="Abrir ${esc(r.name)}">${bxThumb(r)}</button><div class="bxi"><b>${esc(r.name)}</b><small class="mut">por @${esc(r.owner_username||'usuario')} · ${n} cartas</small>${r.tags?`<small class="bxtg">${esc(r.tags)}</small>`:''}<div class="bxf">${bxHeart(r,mine)}<button class="btn sm" data-a="y-bxv" data-v="${esc(r.id)}">Ver</button></div></div></article>`}).join('')}</div>`}
+function bxSeg(){return SB.on?`<div class="seg sm bxs"><button class="${ui.bx.on?'':'on'}" data-a="y-bxm" data-v="0">Mis binders</button><button class="${ui.bx.on?'on':''}" data-a="y-bxm" data-v="1">Explorar</button></div>`:''}
+function rBx(){const X=ui.bx;if(!X.loaded&&!X.loading)bxLoad();
+ if(X.v){const r=X.rows.find(x=>x.id==X.v)||X.one;if(!r)return`<div class="box">${bxSeg()}<div class="empty-s">Cargando binder…</div></div>`;
+  const mine=SB.ses&&r.owner==SB.ses.uid,sh={n:r.name,c:r.cols,r:r.rows,p:r.pages,s:r.data.s,th:r.data.th,pc:r.data.pc};
+  return`<div class="box">${bxSeg()}<div class="f" style="margin:12px 0"><button class="btn" data-a="y-bxback">← Explorar</button></div>
+  <div class="bxh"><div><h2>${esc(r.name)}</h2><div class="mut">por <button class="lk2" data-a="y-bxuser" data-v="${esc(r.owner)}">@${esc(r.owner_username||'usuario')}</button> · ${Object.keys(r.data.s).length} cartas · ${r.pages} páginas</div>${r.tags?`<div class="bxtg">${esc(r.tags)}</div>`:''}</div>
+  <div class="f">${bxHeart(r,mine)}${mine?'':`<button class="btn p" data-a="y-bxcopy" data-v="${esc(r.id)}">Copiar a mis binders</button>`}</div></div>${X.msg?`<p class="sbm" role="status">${esc(X.msg)}</p>`:''}${roSpread(sh)}</div>`}
+ const chips=['Pikachu','Charizard','Eevee','Fuego','Agua','Vintage','Shiny'];
+ return`<div class="box">${bxSeg()}<h2 style="margin-top:14px">Explora binders de otras personas</h2><p class="mut">Busca inspiración: por Pokémon, tipo, tema o usuario. Dale al corazón a los que te gusten.</p>
+ <input id="bx-q" type="search" placeholder="Busca «Pikachu», «agua», «vintage»…" value="${esc(X.q)}" autocomplete="off" aria-label="Buscar binders" style="width:100%;box-sizing:border-box;min-height:44px">
+ <div class="tools bxch" style="position:static;margin:10px 0"><span class="mut">Ordenar:</span>${[['pop','Populares'],['new','Recientes']].concat(SB.ses?[['liked','Mis me gusta']]:[]).map(([k,l])=>`<button class="${X.sort==k?'on':''}" data-a="y-bxs" data-v="${k}">${l}</button>`).join('')}</div>
+ <div class="bxq">${chips.map(c=>`<button class="btn sm" data-a="y-bxq" data-v="${c}">${c}</button>`).join('')}</div><div id="bx-res">${bxGrid()}</div></div>`}
+async function bxOpen(id){const X=ui.bx;X.on=1;X.v=id;X.msg='';ui.tab='bin';if(!X.rows.find(r=>r.id==id)){try{const r=await sbq('binders_pub?id=eq.'+sbSafe(id)+'&select='+BXC);X.one=bxOk(r&&r[0])}catch(e){X.one=null}}render()}
+async function bxLike(id){const X=ui.bx,r=X.rows.find(x=>x.id==id)||X.one;if(!r)return;
+ if(!SB.ses){X.msg='Inicia sesión para dar me gusta.';render();return}if(r.owner==SB.ses.uid)return;
+ const on=!X.likes[id];X.likes[id]=on?1:0;r.likes=Math.max(0,(r.likes||0)+(on?1:-1));render();
+ try{if(on)await sbq('binder_likes',{method:'POST',prefer:'resolution=ignore-duplicates,return=minimal',body:{binder_id:id,user_id:SB.ses.uid}});else await sbq('binder_likes?binder_id=eq.'+sbSafe(id)+'&user_id=eq.'+SB.ses.uid,{method:'DELETE',prefer:'return=minimal'})}
+ catch(e){X.likes[id]=on?0:1;r.likes=Math.max(0,(r.likes||0)+(on?-1:1));X.msg='No se pudo guardar tu me gusta: '+e.message;render()}}
+function bxCopy(id){const X=ui.bx,r=X.rows.find(x=>x.id==id)||X.one;if(!r)return;const b=nb(r.name+' (copia)');Object.assign(b,{cols:r.cols,rows:r.rows,pages:r.pages,slots:Object.assign({},r.data.s),th:Object.assign({},r.data.th),col:r.data.pc||''});U.binders.push(b);S.b=b;ui.pg=0;ui.sel=null;X.on=0;X.v=null;save('b'+b.id);ui.bmsg='Binder copiado a «Mis binders». Ahora es tuyo y puedes cambiarlo.';render()}
+{let tm=0;document.addEventListener('input',e=>{const t=e.target;if(t.id=='bx-q'){ui.bx.q=t.value;clearTimeout(tm);tm=setTimeout(bxLoad,350)}
+ else if(t.id=='bx-tags'){S.b.tg=t.value.slice(0,120);save('b');bxPubDirty()}})}
 
 const pName=(id,p)=>(p&&p.n)||SO.nm[id]||'Entrenador';
 const pSub=p=>p&&!p.none?((p.st||{}).own||0)+' cartas · '+((p.st||{}).dex||0)+' Pokémon':'Sin perfil público';
@@ -2156,7 +2276,17 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a^="y-"]')
   case 'y-abask':{const c=SB.ask;if(!c)break;if(d.v=='cloud')sbApply(c);else if(d.v=='merge'){sbMerge(c);sbUp()}else{sbUp();SB.ask=null}render();return}
   case 'y-sync':if(CL.uid){if(SB.on){clearTimeout(T.sb);sbUp()}else if(typeof pushAll=='function')pushAll();ui.msg='Guardando en tu cuenta…'}break;
   case 'y-copycode':{const v=($('mycode')||{}).value||'';try{navigator.clipboard.writeText(v)}catch(x){}ui.msg='Código copiado.';break}
-  case 'y-bpub':S.b.pub=!S.b.pub;if(S.b.pub)fl('bpub');save('b');break;
+  case 'y-bpub':if(SB.on&&!CL.uid&&!S.b.pub){ui.bmsg='Inicia sesión (pestaña Cuenta) para publicar tus binders.';ui.undo=0;break}S.b.pub=!S.b.pub;if(S.b.pub)fl('bpub');save('b');if(SB.on&&CL.uid){SB.hadPub=1;clearTimeout(SB.tb);ui.bmsg=S.b.pub?'Publicando binder…':'Ocultando binder…';ui.undo=0;sbPubB().then(()=>{ui.bmsg=S.b.pub?'Binder publicado: ya aparece en Explorar.':'Binder oculto: ya no aparece en Explorar.';if(ui.tab=='bin')render()})}break;
+  case 'y-bell':ntToggle();return;
+  case 'y-ntgo':{NT.open=0;ntPanel();if(d.k=='u'&&d.v){if(!SO.ok)return;ui.tab='soc';ui.so.who=d.v;ui.so.vt='cards';ui.so.bn=-1;ui.sp=0;try{history.replaceState(null,'','#soc')}catch(x){}render()}else if(d.k=='b'&&d.v){if(window.csGo&&document.body.classList.contains('home'))csGo('bin');bxOpen(d.v)}return}
+  case 'y-bxm':ui.bx.on=+d.v;ui.bx.v=null;if(ui.bx.on&&!ui.bx.loaded)ui.bx.loaded=0;break;
+  case 'y-bxs':ui.bx.sort=d.v;bxLoad();return;
+  case 'y-bxq':ui.bx.q=d.v||'';bxLoad();render();return;
+  case 'y-bxv':ui.bx.v=d.v;ui.bx.msg='';ui.sp=0;break;
+  case 'y-bxback':ui.bx.v=null;break;
+  case 'y-bxlike':bxLike(d.v);return;
+  case 'y-bxcopy':bxCopy(d.v);return;
+  case 'y-bxuser':if(SO.ok&&d.v){ui.tab='soc';ui.so.who=d.v;ui.so.vt='cards';ui.so.bn=-1;ui.sp=0;render()}else{ui.bx.msg='Inicia sesión para ver perfiles.';render()}return;
   case 'y-pc':S.b.col=d.v;if(d.v)fl('color');save('b');break;
   case 'y-mis':MIS=!MIS;LSS('cs.mis',MIS?'1':'0');break;
   case 'y-dim':MIS=MIS;DIM=!DIM;LSS('cs.dim',DIM?'1':'0');break;
