@@ -1,6 +1,6 @@
 {
- "name": "toadil’s vault",
- "short_name": "toadil’s vault",
+ "name": "holonook",
+ "short_name": "holonook",
  "description": "Tu colección de cartas Pokémon TCG",
  "start_url": "./",
  "scope": "./",
