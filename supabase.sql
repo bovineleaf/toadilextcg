@@ -45,12 +45,16 @@ create table if not exists public.binders_pub (
   data jsonb not null,
   cards text not null default '',
   tags text not null default '',
+  description text not null default '',
+  owner_photo text,
   owner_username text,
   owner_name text,
   likes int not null default 0,
   updated_at timestamptz not null default now(),
   unique (owner, key)
 );
+alter table public.binders_pub add column if not exists description text not null default '';
+alter table public.binders_pub add column if not exists owner_photo text;
 create index if not exists binders_pub_likes_idx on public.binders_pub(likes desc, updated_at desc);
 create index if not exists binders_pub_new_idx on public.binders_pub(updated_at desc);
 
@@ -189,8 +193,8 @@ grant insert, delete on public.follows to authenticated;
 grant all on public.backups to authenticated;
 -- binders_pub: nadie puede tocar la columna likes desde el navegador
 revoke insert, update on public.binders_pub from authenticated;
-grant insert (owner, key, name, cols, rows, pages, data, cards, tags, owner_username, owner_name, updated_at) on public.binders_pub to authenticated;
-grant update (name, cols, rows, pages, data, cards, tags, owner_username, owner_name, updated_at) on public.binders_pub to authenticated;
+grant insert (owner, key, name, cols, rows, pages, data, cards, tags, description, owner_photo, owner_username, owner_name, updated_at) on public.binders_pub to authenticated;
+grant update (name, cols, rows, pages, data, cards, tags, description, owner_photo, owner_username, owner_name, updated_at) on public.binders_pub to authenticated;
 grant delete on public.binders_pub to authenticated;
 grant select, insert, delete on public.binder_likes to authenticated;
 grant select, delete on public.notifications to authenticated;

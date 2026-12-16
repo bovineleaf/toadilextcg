@@ -722,6 +722,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .avt .avp{object-fit:contain;padding:5px}
 
 /* ===== v9: amigos ===== */
+.bdsc{margin-top:12px;padding:14px 16px;display:grid;gap:8px}.bdsc.hl{border-color:var(--gold,#f5c453);box-shadow:0 0 0 2px rgba(245,196,83,.25)}.bdh{display:flex;justify-content:space-between;align-items:center;gap:8px}.bdsc textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:70px;font:inherit}.bdsc label input{width:100%;box-sizing:border-box;margin-top:4px}.bdn{font-size:12.5px}.bdsc .f{margin-top:2px}
+.bxo{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}.bxo .avt{width:20px;height:20px;border-radius:50%;font-size:11px}.bxo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bxo.lg .avt{width:30px;height:30px;font-size:15px}.bxd{font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut,#9aa3b5)}.bxdl{white-space:pre-line;margin:8px 0 0;max-width:70ch}
 .sosr{margin:12px 0 4px}.sosr input{width:100%}.pls[hidden]{display:none}.pubbox .seg{flex:none}.evo{scroll-margin-top:150px;margin-top:20px;padding-top:16px;border-top:1px solid var(--ln)}.evo h3{margin:0 0 4px}.evt{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:12px}.evc{display:flex;flex-direction:column;gap:8px}.evl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.evl>.ar{opacity:.5;font-size:18px}.evb.lf{flex-direction:row;flex-wrap:wrap;max-width:420px;border-left:0;padding-left:0}.evb{display:flex;flex-direction:column;gap:8px;padding-left:10px;border-left:2px solid var(--ln)}.evn{display:flex;flex-direction:column;align-items:center;gap:2px;width:92px;padding:8px 4px;border:1px solid var(--ln);border-radius:14px;background:var(--bg2,transparent);cursor:pointer;color:inherit;font:inherit}.evn img{width:64px;height:64px;object-fit:contain}.evn b{font-size:12.5px;text-align:center;line-height:1.15}.evn small{font-size:11px;opacity:.7}.evn.cur{border-color:var(--ac,#e8b84a);box-shadow:0 0 0 2px var(--ac,#e8b84a) inset}.evn:disabled{cursor:default}
 .pubbox{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border-radius:16px;border:1px solid var(--ln);background:linear-gradient(135deg,rgba(155,140,255,.14),rgba(245,196,83,.07))}
 .pubbox>div{min-width:220px;flex:1}
@@ -1067,6 +1069,12 @@ const $=id=>document.getElementById(id);
 const setBy=id=>S.sets.find(s=>s.id==id);
 const mk=(n,name,r,st)=>({id:uid(),n,name,r,st});
 const nb=n=>({id:uid(),name:n,cols:3,rows:3,pages:6,slots:{}});
+const bDesc=b=>{const d=b.ds||'',op=ui.bpd&&!b.pub;
+ return`<div class="box bdsc${op?' hl':''}" id="bdsc"><div class="bdh"><b>Sobre este binder</b>${SB.on&&b.pub?'<span class="bdg">🌐 Público</span>':''}</div>
+ <textarea id="bx-desc" rows="3" maxlength="300" placeholder="¿De qué trata? Ej. Mis Eeveelutions en holo, ordenadas por colores…" aria-label="Descripción del binder">${esc(d)}</textarea>
+ <div class="mut bdn"><span id="bx-dn">${d.length}/300</span> · ${SB.on?(b.pub?'Se muestra a quien explore tu binder.':'Solo la ves tú hasta que publiques el binder.'):'Solo la ves tú.'}</div>
+ ${SB.on?`<label class="mut">Etiquetas para que te encuentren <input id="bx-tags" value="${esc(b.tg||'')}" maxlength="120" placeholder="ej. agua, vintage, shiny"></label>
+ <div class="f"><button class="btn${b.pub?'':' p'}" data-a="y-bpub2">${b.pub?'Dejar de publicar':'🌐 Publicar binder'}</button>${op?'<button class="btn" data-a="y-bpc">Cancelar</button>':''}</div>`:''}</div>`};
 const pm=v=>{const[a,d]=(v||'').split('~'),p=a.split(':');return[p[0],+p[1]||1,d?d.split(',').map(x=>x.split('.')):[]]};
 const dts=c=>{const d=(c.dt||[]).slice(0,c.q||1);return d.some(x=>x&&(x[0]||x[1]))?d.map(x=>x?x.join('.'):'.').join(','):''};
 const mv=c=>{if(c.st!='own')return c.st;const d=dts(c);return'own'+(c.q>1||d?':'+(c.q||1):'')+(d?'~'+d:'')};
@@ -1158,13 +1166,14 @@ function rBin(){
  <button class="btn dsk" data-a="y-one">${ui.one?'Ver doble página':'Ver una página'}</button><button class="btn p" data-a="x-dr" id="bopen">${ui.dr?'Cerrar panel':'＋ Añadir cartas'}</button></div>
  <div class="spread${one?' one':''}${MIS?' mis':''}" style="--c:${b.cols};--r:${b.rows}">${pages}</div>
  ${bar}
+ ${bDesc(b)}
  ${tot?'':'<div class="bhint"><b>Tu binder está vacío.</b> Toca un hueco para elegir la carta que quieres poner, o pulsa «Añadir cartas».</div>'}
  ${ui.bmsg?`<div class="mut xmsg">${esc(ui.bmsg)}${ui.undo?' <button class="btn" data-a="x-undo">Deshacer</button>':''}</div>`:''}
  <p class="mut bhelp">${one?'Desliza para pasar de página · ':''}Toca un hueco para añadir o elegir una carta · arrastra para mover</p>
  <details class="box bmore"${ui.more?' open':''}><summary>Más opciones del binder <small class="mut">nombre, formato, orden, exportar, compartir…</small></summary>
  <div class="cfg"><input id="bnm" value="${esc(b.name)}" size="14" aria-label="Nombre del binder"><button class="btn" data-a="bren">Renombrar</button><button class="btn" data-a="bdel">${ui.arm=='B'+b.id?'Pulsa otra vez para borrar':'Borrar binder'}</button></div>
  <div class="cfg" style="margin-top:8px"><label>Formato <select id="lay">${['2x2','3x2','3x3','4x3'].map(x=>`<option ${x==lay?'selected':''}>${x}</option>`).join('')}</select></label><label>Páginas <input id="pgs" type="number" min="2" max="60" step="2" value="${b.pages}" style="width:70px"></label>
- <label class="mut yck"><input type="checkbox" data-a="y-bpub" ${b.pub?'checked':''}> Publicar este binder: visible para todo el mundo y en Explorar</label></div>${SB.on&&b.pub?`<div class="cfg" style="margin-top:8px"><label class="mut" style="flex:1">Etiquetas para que te encuentren <input id="bx-tags" value="${esc(b.tg||'')}" maxlength="120" placeholder="ej. agua, vintage, shiny" style="width:100%;box-sizing:border-box"></label></div>`:''}
+</div>
  ${toolsHTML()}${yTools()}</details></div>
  <aside class="box bside${ui.dr?' open':''}" id="bside" aria-label="Añadir cartas al binder">${bsideHTML()}</aside></div>`}
 
@@ -2150,8 +2159,10 @@ if(SB.on)setInterval(()=>{if(!document.hidden)ntLoad()},60000);
 /* publicar binders */
 async function sbPubB(){if(!SB.ses||!SB.prof)return;const uid=SB.ses.uid,want=U.binders.filter(b=>b.pub);
  try{if(want.length){const rows=want.map(b=>{const sl={},nm=new Set();for(const[k,v]of Object.entries(b.slots||{})){if(!v)continue;sl[k]=v;const r=ref(v);if(r&&r.c&&r.c.name)nm.add(r.c.name)}
-   return{owner:uid,key:String(b.id),name:String(b.name||'Binder').slice(0,60),cols:b.cols,rows:b.rows,pages:b.pages,data:{s:sl,th:b.th||{},pc:b.col||''},cards:[...nm].join(', ').slice(0,3000),tags:String(b.tg||'').slice(0,120),owner_username:SB.prof.username,owner_name:(SB.prof.display_name||'').slice(0,40),updated_at:new Date().toISOString()}});
-  await sbq('binders_pub?on_conflict=owner,key',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:rows})}
+   return{owner:uid,key:String(b.id),name:String(b.name||'Binder').slice(0,60),cols:b.cols,rows:b.rows,pages:b.pages,data:{s:sl,th:b.th||{},pc:b.col||''},cards:[...nm].join(', ').slice(0,3000),tags:String(b.tg||'').slice(0,120),description:String(b.ds||'').slice(0,300),owner_photo:sbImg(U.profile.thumb)||null,owner_username:SB.prof.username,owner_name:(SB.prof.display_name||'').slice(0,40),updated_at:new Date().toISOString()}});
+  const up=b=>sbq('binders_pub?on_conflict=owner,key',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:b});
+  try{await up(SB.ncol?rows.map(r=>{const o=Object.assign({},r);delete o.description;delete o.owner_photo;return o}):rows)}
+  catch(e){if(!SB.ncol&&/description|owner_photo|column|schema/i.test(e.message||'')){SB.ncol=1;await up(rows.map(r=>{const o=Object.assign({},r);delete o.description;delete o.owner_photo;return o}));ui.bmsg='Publicado, pero falta ejecutar la versión nueva de supabase.sql para guardar la descripción y la foto.'}else throw e}}
   const mine=await sbq('binders_pub?owner=eq.'+uid+'&select=key,likes'),keep=new Set(want.map(b=>String(b.id)));
   for(const m of mine||[])if(!keep.has(m.key))await sbq('binders_pub?owner=eq.'+uid+'&key=eq.'+sbSafe(m.key),{method:'DELETE',prefer:'return=minimal'});
   SB.ml={};(mine||[]).forEach(m=>{if(keep.has(m.key))SB.ml[m.key]=m.likes});SB.hadPub=want.length>0}
@@ -2161,15 +2172,17 @@ const bxPubDirty=()=>{if(!SB.on||!SB.ses||!(SB.hadPub||U.binders.some(b=>b.pub))
 
 /* Explorar */
 ui.bx={on:0,q:'',sort:'pop',rows:[],loading:0,v:null,likes:{},err:'',loaded:0};
-const BXC='id,owner,key,name,cols,rows,pages,cards,tags,owner_username,owner_name,likes,updated_at,data';
+let BXC='id,owner,key,name,cols,rows,pages,cards,tags,owner_username,owner_name,owner_photo,description,likes,updated_at,data';
+async function bxQ(q){const mk=x=>x.replace('@C',BXC).replace(BXC.includes('description')?/$^/:/,description\.ilike\.\*[^*]*\*/,'');
+ try{return await sbq(mk(q))}catch(e){if(BXC.includes('description')&&/description|owner_photo|column|schema/i.test(e.message||'')){BXC=BXC.replace(',owner_photo,description','');return sbq(mk(q))}throw e}}
 const bxOk=r=>{if(!r||typeof r.data!='object'||!r.data)return null;const sl={};for(const[k,v]of Object.entries(r.data.s||{}))if(/^\d{1,3},\d{1,3}$/.test(k)&&typeof v=='string'&&/^[\w.\-]{1,40}\|[\w.\-]{1,40}$/.test(v))sl[k]=v;
  r.data={s:sl,th:(r.data.th&&typeof r.data.th=='object')?r.data.th:{},pc:typeof r.data.pc=='string'?r.data.pc.slice(0,20):''};r.cols=Math.max(1,Math.min(6,+r.cols||3));r.rows=Math.max(1,Math.min(6,+r.rows||3));r.pages=Math.max(1,Math.min(100,+r.pages||2));return r};
 async function bxLoad(){const X=ui.bx;X.loading=1;X.err='';bxRes();
- try{let q='binders_pub?select='+BXC+'&limit=24';const t=sbSafe(X.q.trim().replace(/\s+/g,'_')).slice(0,30);
-  if(t)q+='&or=(name.ilike.*'+t+'*,cards.ilike.*'+t+'*,tags.ilike.*'+t+'*,owner_username.ilike.*'+t+'*,owner_name.ilike.*'+t+'*)';
+ try{let q='binders_pub?select=@C&limit=24';const t=sbSafe(X.q.trim().replace(/\s+/g,'_')).slice(0,30);
+  if(t)q+='&or=(name.ilike.*'+t+'*,cards.ilike.*'+t+'*,tags.ilike.*'+t+'*,owner_username.ilike.*'+t+'*,owner_name.ilike.*'+t+'*,description.ilike.*'+t+'*)';
   if(X.sort=='liked'&&SB.ses){const l=await sbq('binder_likes?user_id=eq.'+SB.ses.uid+'&select=binder_id&limit=100'),ids=(l||[]).map(x=>sbSafe(x.binder_id));q+='&id=in.('+(ids.join(',')||'00000000-0000-0000-0000-000000000000')+')&order=updated_at.desc'}
   else q+=X.sort=='new'?'&order=updated_at.desc':'&order=likes.desc,updated_at.desc';
-  X.rows=((await sbq(q))||[]).map(bxOk).filter(Boolean);
+  X.rows=((await bxQ(q))||[]).map(bxOk).filter(Boolean);
   if(SB.ses&&X.rows.length){const l=await sbq('binder_likes?user_id=eq.'+SB.ses.uid+'&binder_id=in.('+X.rows.map(r=>sbSafe(r.id)).join(',')+')&select=binder_id');(l||[]).forEach(x=>X.likes[x.binder_id]=1)}
   X.loaded=1}catch(e){X.err=e.message;X.rows=[]}
  X.loading=0;bxRes()}
@@ -2178,32 +2191,34 @@ function bxThumb(r){const n=r.cols*r.rows,cells=[];for(let i=0;i<n;i++){const v=
   cells.push(x&&x.s.img?`<span class="bxe"><img loading="lazy" draggable="false" alt="" src="${esc(IMG(x.s,x.c))}" data-alt="${esc(ALT(x.s,x.c))}"></span>`:`<span class="bxe${x?' nm':''}">${x?esc(x.c.name):''}</span>`)}
  return`<div class="bxm" style="grid-template-columns:repeat(${r.cols},1fr)">${cells.join('')}</div>`}
 const bxHeart=(r,mine)=>`<button class="lkb${ui.bx.likes[r.id]?' on':''}" data-a="y-bxlike" data-v="${esc(r.id)}" aria-pressed="${ui.bx.likes[r.id]?'true':'false'}" aria-label="${ui.bx.likes[r.id]?'Quitar me gusta':'Me gusta'}"${mine?' disabled':''}>${ui.bx.likes[r.id]?'♥':'♡'} <span>${r.likes||0}</span></button>`;
+const bxOwn=(r,cls)=>`<span class="bxo${cls?' '+cls:''}">${avtHTML({photo:sbImg(r.owner_photo),name:r.owner_name||r.owner_username})}<span>@${esc(r.owner_username||'usuario')}</span></span>`;
 function bxGrid(){const X=ui.bx;
  if(X.loading&&!X.rows.length)return'<div class="empty-s">Buscando binders…</div>';
  if(X.err)return`<div class="empty-s">No se pudieron cargar los binders.<br><small class="mut">${esc(X.err)}</small><div><button class="btn" data-a="y-bxq" data-v="${esc(X.q)}">Reintentar</button></div></div>`;
  if(!X.rows.length)return X.q.trim()?`<div class="empty-s"><h3>Sin resultados para «${esc(X.q)}»</h3><p>Prueba con el nombre de un Pokémon, un tipo o un tema.</p></div>`:X.sort=='liked'?'<div class="empty-s"><h3>Aún no has dado me gusta a ningún binder</h3><p>Pulsa el corazón en los que te inspiren.</p></div>':'<div class="empty-s"><h3>Todavía no hay binders publicados</h3><p>Sé la primera persona: en «Mis binders» pulsa <b>Publicar</b> y aparecerá aquí.</p></div>';
  return`<div class="bxg">${X.rows.map(r=>{const mine=SB.ses&&r.owner==SB.ses.uid,n=Object.keys(r.data.s).length;
-  return`<article class="bxc"><button class="bxt" data-a="y-bxv" data-v="${esc(r.id)}" aria-label="Abrir ${esc(r.name)}">${bxThumb(r)}</button><div class="bxi"><b>${esc(r.name)}</b><small class="mut">por @${esc(r.owner_username||'usuario')} · ${n} cartas</small>${r.tags?`<small class="bxtg">${esc(r.tags)}</small>`:''}<div class="bxf">${bxHeart(r,mine)}<button class="btn sm" data-a="y-bxv" data-v="${esc(r.id)}">Ver</button></div></div></article>`}).join('')}</div>`}
+  return`<article class="bxc"><button class="bxt" data-a="y-bxv" data-v="${esc(r.id)}" aria-label="Abrir ${esc(r.name)}">${bxThumb(r)}</button><div class="bxi"><b>${esc(r.name)}</b><small class="mut">${bxOwn(r)} · ${n} cartas</small>${r.description?`<div class="bxd">${esc(r.description)}</div>`:''}${r.tags?`<small class="bxtg">${esc(r.tags)}</small>`:''}<div class="bxf">${bxHeart(r,mine)}<button class="btn sm" data-a="y-bxv" data-v="${esc(r.id)}">Ver</button></div></div></article>`}).join('')}</div>`}
 function bxSeg(){return SB.on?`<div class="seg sm bxs"><button class="${ui.bx.on?'':'on'}" data-a="y-bxm" data-v="0">Mis binders</button><button class="${ui.bx.on?'on':''}" data-a="y-bxm" data-v="1">Explorar</button></div>`:''}
 function rBx(){const X=ui.bx;if(!X.loaded&&!X.loading)bxLoad();
  if(X.v){const r=X.rows.find(x=>x.id==X.v)||X.one;if(!r)return`<div class="box">${bxSeg()}<div class="empty-s">Cargando binder…</div></div>`;
   const mine=SB.ses&&r.owner==SB.ses.uid,sh={n:r.name,c:r.cols,r:r.rows,p:r.pages,s:r.data.s,th:r.data.th,pc:r.data.pc};
   return`<div class="box">${bxSeg()}<div class="f" style="margin:12px 0"><button class="btn" data-a="y-bxback">← Explorar</button></div>
-  <div class="bxh"><div><h2>${esc(r.name)}</h2><div class="mut">por <button class="lk2" data-a="y-bxuser" data-v="${esc(r.owner)}">@${esc(r.owner_username||'usuario')}</button> · ${Object.keys(r.data.s).length} cartas · ${r.pages} páginas</div>${r.tags?`<div class="bxtg">${esc(r.tags)}</div>`:''}</div>
+  <div class="bxh"><div><h2>${esc(r.name)}</h2><div class="mut" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">por <button class="lk2" data-a="y-bxuser" data-v="${esc(r.owner)}">${bxOwn(r,'lg')}</button> · ${Object.keys(r.data.s).length} cartas · ${r.pages} páginas</div>${r.description?`<p class="bxdl">${esc(r.description)}</p>`:''}${r.tags?`<div class="bxtg">${esc(r.tags)}</div>`:''}</div>
   <div class="f">${bxHeart(r,mine)}${mine?'':`<button class="btn p" data-a="y-bxcopy" data-v="${esc(r.id)}">Copiar a mis binders</button>`}</div></div>${X.msg?`<p class="sbm" role="status">${esc(X.msg)}</p>`:''}${roSpread(sh)}</div>`}
  const chips=['Pikachu','Charizard','Eevee','Fuego','Agua','Vintage','Shiny'];
  return`<div class="box">${bxSeg()}<h2 style="margin-top:14px">Explora binders de otras personas</h2><p class="mut">Busca inspiración: por Pokémon, tipo, tema o usuario. Dale al corazón a los que te gusten.</p>
  <input id="bx-q" type="search" placeholder="Busca «Pikachu», «agua», «vintage»…" value="${esc(X.q)}" autocomplete="off" aria-label="Buscar binders" style="width:100%;box-sizing:border-box;min-height:44px">
  <div class="tools bxch" style="position:static;margin:10px 0"><span class="mut">Ordenar:</span>${[['pop','Populares'],['new','Recientes']].concat(SB.ses?[['liked','Mis me gusta']]:[]).map(([k,l])=>`<button class="${X.sort==k?'on':''}" data-a="y-bxs" data-v="${k}">${l}</button>`).join('')}</div>
  <div class="bxq">${chips.map(c=>`<button class="btn sm" data-a="y-bxq" data-v="${c}">${c}</button>`).join('')}</div><div id="bx-res">${bxGrid()}</div></div>`}
-async function bxOpen(id){const X=ui.bx;X.on=1;X.v=id;X.msg='';ui.tab='bin';if(!X.rows.find(r=>r.id==id)){try{const r=await sbq('binders_pub?id=eq.'+sbSafe(id)+'&select='+BXC);X.one=bxOk(r&&r[0])}catch(e){X.one=null}}render()}
+async function bxOpen(id){const X=ui.bx;X.on=1;X.v=id;X.msg='';ui.tab='bin';if(!X.rows.find(r=>r.id==id)){try{const r=await bxQ('binders_pub?id=eq.'+sbSafe(id)+'&select=@C');X.one=bxOk(r&&r[0])}catch(e){X.one=null}}render()}
 async function bxLike(id){const X=ui.bx,r=X.rows.find(x=>x.id==id)||X.one;if(!r)return;
  if(!SB.ses){X.msg='Inicia sesión para dar me gusta.';render();return}if(r.owner==SB.ses.uid)return;
  const on=!X.likes[id];X.likes[id]=on?1:0;r.likes=Math.max(0,(r.likes||0)+(on?1:-1));render();
  try{if(on)await sbq('binder_likes',{method:'POST',prefer:'resolution=ignore-duplicates,return=minimal',body:{binder_id:id,user_id:SB.ses.uid}});else await sbq('binder_likes?binder_id=eq.'+sbSafe(id)+'&user_id=eq.'+SB.ses.uid,{method:'DELETE',prefer:'return=minimal'})}
  catch(e){X.likes[id]=on?0:1;r.likes=Math.max(0,(r.likes||0)+(on?-1:1));X.msg='No se pudo guardar tu me gusta: '+e.message;render()}}
-function bxCopy(id){const X=ui.bx,r=X.rows.find(x=>x.id==id)||X.one;if(!r)return;const b=nb(r.name+' (copia)');Object.assign(b,{cols:r.cols,rows:r.rows,pages:r.pages,slots:Object.assign({},r.data.s),th:Object.assign({},r.data.th),col:r.data.pc||''});U.binders.push(b);S.b=b;ui.pg=0;ui.sel=null;X.on=0;X.v=null;save('b'+b.id);ui.bmsg='Binder copiado a «Mis binders». Ahora es tuyo y puedes cambiarlo.';render()}
+function bxCopy(id){const X=ui.bx,r=X.rows.find(x=>x.id==id)||X.one;if(!r)return;const b=nb(r.name+' (copia)');Object.assign(b,{ds:String(r.description||'').slice(0,300),cols:r.cols,rows:r.rows,pages:r.pages,slots:Object.assign({},r.data.s),th:Object.assign({},r.data.th),col:r.data.pc||''});U.binders.push(b);S.b=b;ui.pg=0;ui.sel=null;X.on=0;X.v=null;save('b'+b.id);ui.bmsg='Binder copiado a «Mis binders». Ahora es tuyo y puedes cambiarlo.';render()}
 {let tm=0;document.addEventListener('input',e=>{const t=e.target;if(t.id=='bx-q'){ui.bx.q=t.value;clearTimeout(tm);tm=setTimeout(bxLoad,350)}
+ else if(t.id=='bx-desc'){S.b.ds=t.value.slice(0,300);save('b');const n=$('bx-dn');if(n)n.textContent=S.b.ds.length+'/300';bxPubDirty()}
  else if(t.id=='bx-tags'){S.b.tg=t.value.slice(0,120);save('b');bxPubDirty()}})}
 
 const pName=(id,p)=>(p&&p.n)||SO.nm[id]||'Entrenador';
@@ -2286,7 +2301,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a^="y-"]')
   case 'y-abask':{const c=SB.ask;if(!c)break;if(d.v=='cloud')sbApply(c);else if(d.v=='merge'){sbMerge(c);sbUp()}else{sbUp();SB.ask=null}render();return}
   case 'y-sync':if(CL.uid){if(SB.on){clearTimeout(T.sb);sbUp()}else if(typeof pushAll=='function')pushAll();ui.msg='Guardando en tu cuenta…'}break;
   case 'y-copycode':{const v=($('mycode')||{}).value||'';try{navigator.clipboard.writeText(v)}catch(x){}ui.msg='Código copiado.';break}
-  case 'y-bpub':if(SB.on&&!CL.uid&&!S.b.pub){ui.bmsg='Inicia sesión (pestaña Cuenta) para publicar tus binders.';ui.undo=0;break}S.b.pub=!S.b.pub;if(S.b.pub)fl('bpub');save('b');if(SB.on&&CL.uid){SB.hadPub=1;clearTimeout(SB.tb);ui.bmsg=S.b.pub?'Publicando binder…':'Ocultando binder…';ui.undo=0;sbPubB().then(()=>{ui.bmsg=S.b.pub?'Binder publicado: ya aparece en Explorar.':'Binder oculto: ya no aparece en Explorar.';if(ui.tab=='bin')render()})}break;
+  case 'y-bpc':ui.bpd=0;break;case 'y-bpub':case 'y-bpub2':if(SB.on&&!CL.uid&&!S.b.pub){ui.bmsg='Inicia sesión (pestaña Cuenta) para publicar tus binders.';ui.undo=0;break}if(a=='y-bpub'&&!S.b.pub){ui.bpd=1;ui.undo=0;ui.bmsg='';setTimeout(()=>{const t=$('bx-desc');if(t){t.scrollIntoView({block:'center'});t.focus({preventScroll:true})}},80);break}ui.bpd=0;S.b.pub=!S.b.pub;if(S.b.pub)fl('bpub');save('b');if(SB.on&&CL.uid){SB.hadPub=1;clearTimeout(SB.tb);ui.bmsg=S.b.pub?'Publicando binder…':'Ocultando binder…';ui.undo=0;sbPubB().then(()=>{ui.bmsg=S.b.pub?'Binder publicado: ya aparece en Explorar.':'Binder oculto: ya no aparece en Explorar.';if(ui.tab=='bin')render()})}break;
   case 'y-bell':ntToggle();return;
   case 'y-ntgo':{NT.open=0;ntPanel();if(d.k=='u'&&d.v){if(!SO.ok)return;ui.tab='soc';ui.so.who=d.v;ui.so.vt='cards';ui.so.bn=-1;ui.sp=0;try{history.replaceState(null,'','#soc')}catch(x){}render()}else if(d.k=='b'&&d.v){if(window.csGo&&document.body.classList.contains('home'))csGo('bin');bxOpen(d.v)}return}
   case 'y-bxm':ui.bx.on=+d.v;ui.bx.v=null;if(ui.bx.on&&!ui.bx.loaded)ui.bx.loaded=0;break;
