@@ -971,6 +971,7 @@ img{image-rendering:auto}
 
 .ptys{display:flex;gap:6px;margin:6px 0 4px}.pty{font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:3px 10px;border-radius:99px;color:#fff;background:#6b7280;text-shadow:0 1px 1px rgba(0,0,0,.35)}
 .pty-a{background:#9a9a78}.pty-b{background:#c03028}.pty-c{background:#8f7fe0}.pty-d{background:#a040a0}.pty-e{background:#c9a343;color:#2a1e00;text-shadow:none}.pty-f{background:#b8a038}.pty-g{background:#8aa01c}.pty-h{background:#705898}.pty-i{background:#8a8aa8}.pty-j{background:#e8601c}.pty-k{background:#3d7be0}.pty-l{background:#4da83a}.pty-m{background:#f5c518;color:#2a2000;text-shadow:none}.pty-n{background:#e84a80}.pty-o{background:#5cc4c4;color:#04282a;text-shadow:none}.pty-p{background:#6030e0}.pty-q{background:#5a4838}.pty-r{background:#e87ab0}
+.d3{touch-action:auto}.d3m{transform:translateZ(24px)!important}
 </style>
 <link rel="preconnect" href="https://images.scrydex.com" crossorigin><link rel="dns-prefetch" href="https://images.scrydex.com">
 </head>
@@ -2478,7 +2479,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a^="y-s"]'
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
 
 (()=>{let el=null;const set=(t,e)=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty('--ry',(x*52).toFixed(1)+'deg');t.style.setProperty('--rx',(-y*38).toFixed(1)+'deg');t.style.setProperty('--tx',(x*-14).toFixed(1)+'px')},rs=()=>{if(el){el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg');el.style.setProperty('--tx','0px');el=null}};
- document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.d3');if(!t){rs();return}el=t;set(t,e)});document.addEventListener('pointerleave',rs,true)})();
+ })();
 
 /* --- escáner de cartas (lectura de texto gratuita en el propio navegador) --- */
 const SC={stream:null,busy:0,added:[],cands:[],dl:'',db:'',msg:'',ix:null};
