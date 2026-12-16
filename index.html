@@ -820,6 +820,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;margin:4px 0 10px;background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0}
 .sbor{display:flex;align-items:center;gap:10px;margin:12px 0 4px;color:var(--mut);font-size:12.5px}.sbor:before,.sbor:after{content:'';flex:1;height:1px;background:var(--ln)}
 .lk2{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;min-height:36px}
+
+.sall{width:100%;margin:0 0 8px;font-size:13px}
+.opg{display:none}
+@media(max-width:900px){.opg{display:inline-flex}}
+.brandb{cursor:pointer}
 </style>
 </head>
 <body>
@@ -895,12 +900,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
         </a>
         <a class="mt sm" style="--i:6" href="#dat" data-t="dat" data-k="7">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></span>
-          <h3>Cuenta y datos</h3><p>Copias de seguridad y CSV.</p>
-          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="mt sm" style="--i:7" href="#set" data-t="set" data-k="8">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></span>
-          <h3>Ajustes</h3><p>Apariencia y preferencias.</p>
+          <h3>Cuenta y ajustes</h3><p>Sesión, copias y apariencia.</p>
           <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </nav>
@@ -1069,7 +1069,7 @@ const per=()=>S.b.cols*S.b.rows;
 const used=()=>{const m={};Object.values(S.b.slots).forEach(v=>m[v]=(m[v]||0)+1);return{has:k=>{const r=ref(k);return(m[k]||0)>=(r&&r.c.st=='own'?(r.c.q||1):1)}}};
 function parse(t){return t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split(/\s+/),n=p.shift();let r='';if(p.length&&RS.includes(p[p.length-1].toUpperCase()))r=p.pop().toUpperCase();return mk(n,p.join(' ')||'Sin nombre',r,'')})}
 
-function nav(){$('nav').innerHTML='<button class="hm" data-a="home" title="Volver al menú principal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>Menú</button>'+[['col','Colección'],['dex','Pokédex'],['lis','Listas'],['bin','Binder'],['pro','Perfil'],['soc','Amigos'],['dat','Cuenta'],['set','Ajustes']].map(([k,l])=>`<button class="${ui.tab==k?'on':''}" data-a="tab" data-v="${k}">${l}</button>`).join('')}
+function nav(){$('nav').innerHTML=''+[['col','Colección'],['dex','Pokédex'],['lis','Listas'],['bin','Binder'],['pro','Perfil'],['soc','Amigos'],['dat','Cuenta']].map(([k,l])=>`<button class="${ui.tab==k?'on':''}" data-a="tab" data-v="${k}">${l}</button>`).join('')}
 
 const SV=d=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC={ok:SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),heart:SV('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),list:SV('<path d="M4 7h11M4 12h11M4 17h7M18 14v6M15 17h6"/>'),gear:SV('<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>')};
@@ -1088,19 +1088,18 @@ const headStats=s=>{const g=prog(s),w=s.cards.filter(c=>c.st=='want').length,cp=
 const CU='Mis expansiones y filtraciones';
 function groups(){const g=[],ix={},cu=S.sets.filter(s=>s.custom);if(cu.length)g.push([CU,cu]);S.sets.filter(s=>!s.custom).forEach(s=>{let e=ix[s.series];if(!e){e=ix[s.series]=[s.series,[]];g.push(e)}e[1].push(s)});return g}
 const setBtn=x=>{const g=prog(x);return`<button class="set ${x.id==ui.set?'on':''}" data-a="set" data-id="${esc(x.id)}"><b>${x.img?`<img class="sy" loading="lazy" alt="" src="${esc(SYM(x))}">`:''}<small class="ym">${ym(x)}</small> ${esc(x.name)}</b>${x.leak?'<i class="leak">Filtración</i>':''}<span>${esc(x.code)}: ${g.o} de ${g.t} (${g.p}%)</span><div class="bar"><u style="width:${g.p}%"></u></div></button>`};
-function sideHTML(){return groups().map(([n,l])=>{const o=l.reduce((a,s)=>a+prog(s).o,0),t=l.reduce((a,s)=>a+prog(s).t,0),op=ui.ser==n;return`<button class="sr" data-a="ser" data-v="${esc(n)}"><span>${esc(n)}</span><small>${o} de ${t}</small></button>${op?`<div class="sets">${l.map(setBtn).join('')}</div>`:''}`}).join('')}
+function sideHTML(){return groups().map(([n,l])=>{const o=l.reduce((a,s)=>a+prog(s).o,0),t=l.reduce((a,s)=>a+prog(s).t,0),op=ui.ser==n||ui.ser=='*';return`<button class="sr" data-a="ser" data-v="${esc(n)}"><span>${esc(n)}</span><small>${o} de ${t}</small></button>${op?`<div class="sets">${l.map(setBtn).join('')}</div>`:''}`}).join('')}
 function mainHTML(){
  if(ui.gq){const q=ui.gq.toLowerCase(),r=[];for(const s of S.sets){for(const c of s.cards)if(mt(c,{...ui.x,q:ui.gq})){r.push(tile(s,c,1));if(r.length>=80)break}if(r.length>=80)break}return`<h2>Resultados</h2><div class="mut">${r.length>=80?'Primeros 80 resultados. Afina la búsqueda.':r.length+' cartas'}</div><div class="gr" style="margin-top:10px">${r.join('')||'<div class="empty-s">Sin resultados.</div>'}</div>`}
- const s=setBy(ui.set);if(!s)return'<div class="empty-s">Elige una expansión.</div>';
+ const s=setBy(ui.set);if(!s)return'<div class="empty-s"><h3>Elige una expansión</h3><p>Abre una serie en la lista de expansiones y toca una, o busca una carta por su nombre.</p><button class="btn p opg" data-a="opengs">Ver expansiones</button></div>';
  return`<div class="sethead"><div class="shl">${s.img?`<img class="lg" loading="lazy" alt="" src="${esc(LOGO(s))}">`:''}<div class="sht"><div class="eyb">${esc(s.series||'')}${s.code?' · '+esc(s.code):''}</div><h2><small class="ym">${ym(s)}</small> ${esc(s.name)} ${s.leak?'<i class="leak">Filtración</i>':''}</h2><div class="mut" id="hc">${headText(s)}</div></div></div><div class="shs" id="hs">${headStats(s)}</div></div>
  <div class="tools">${[['all','Todas'],['own','Tengo'],['miss','Me faltan'],['want','Deseadas'],['dup','Repetidas']].map(([k,l])=>`<button class="${ui.f==k?'on':''}" data-a="f" data-v="${k}">${l}</button>`).join('')}<input id="q" type="search" placeholder="Buscar nombre o número" value="${esc(ui.q)}"></div>${fxHTML()}
  <div id="cl" class="gr">${cardsHTML(s)}</div>
  ${s.custom?`<details><summary>Añadir cartas</summary><p class="mut">Una por línea: número, nombre y rareza opcional. Ejemplo: 012 Pikachu ex SAR</p><textarea id="bulk"></textarea><div class="f"><button class="btn p" data-a="addc">Añadir a esta expansión</button></div></details><div class="f" style="margin-top:12px"><button class="btn" data-a="leaktog">${s.leak?'Quitar marca de filtración':'Marcar como filtración'}</button><button class="btn" data-a="delset" data-id="${s.id}">${ui.arm==s.id?'Pulsa otra vez para borrar':'Borrar expansión'}</button></div>`:''}`}
 function rCol(){
  if(ui.lang!='en')return langBar()+`<div class="box empty-s"><h2>${ui.lang=='es'?'Catálogo en español':'日本語カタログ'}</h2><p>En desarrollo. Por ahora CardShelf incluye el catálogo completo en inglés. Tus listas, tu binder y tu cuenta servirán para todos los idiomas.</p></div>`;
- if(!setBy(ui.set))ui.set=(S.sets.find(x=>!x.custom)||S.sets[0]||{}).id;
- const cs=setBy(ui.set);if(ui.ser===undefined&&cs)ui.ser=cs.custom?CU:cs.series;
- return langBar()+`<div class="g"><details class="gs"${innerWidth>900||ui.gso?' open':''}><summary>Expansión: <b>${esc(cs?cs.name:'elegir')}</b></summary><label class="mut" style="display:block;margin-bottom:6px"><input type="checkbox" data-a="mst" ${PR.mst?'checked':''}> Mostrar variantes (secretas, promos y galería)</label><input id="gq" type="search" placeholder="Buscar carta en todas las expansiones" value="${esc(ui.gq)}" style="width:100%;margin-bottom:8px"><div id="sb" class="sets">${sideHTML()}</div><details><summary>Nueva expansión o filtración</summary><div class="f"><input id="sn" placeholder="Nombre"><input id="sc" placeholder="Código" size="6"></div><label class="mut"><input type="checkbox" id="sl"> Es una filtración</label><div class="f"><button class="btn p" data-a="adds">Crear expansión</button></div></details></details><div class="box" id="mb">${mainHTML()}</div></div>`}
+ const cs=setBy(ui.set);if(ui.ser===undefined)ui.ser='';
+ return langBar()+`<div class="g"><details class="gs"${innerWidth>900||ui.gso?' open':''}><summary>Expansión: <b>${esc(cs?cs.name:'elegir')}</b></summary><label class="mut" style="display:block;margin-bottom:6px"><input type="checkbox" data-a="mst" ${PR.mst?'checked':''}> Mostrar variantes (secretas, promos y galería)</label><input id="gq" type="search" placeholder="Buscar carta en todas las expansiones" value="${esc(ui.gq)}" style="width:100%;margin-bottom:8px"><button class="btn sall" data-a="serall">${ui.ser=='*'?'Contraer todas las series':'Ver todas las expansiones'}</button><div id="sb" class="sets">${sideHTML()}</div><details><summary>Nueva expansión o filtración</summary><div class="f"><input id="sn" placeholder="Nombre"><input id="sc" placeholder="Código" size="6"></div><label class="mut"><input type="checkbox" id="sl"> Es una filtración</label><div class="f"><button class="btn p" data-a="adds">Crear expansión</button></div></details></details><div class="box" id="mb">${mainHTML()}</div></div>`}
 
 function slotHTML(p,i){
  const k=p+','+i,v=S.b.slots[k],r=v&&ref(v),sel=ui.sel==k?' sel':'',mv=ui.mv==k?' mv':'';
@@ -1137,9 +1136,9 @@ function rBin(){
  ${toolsHTML()}${yTools()}</details></div>
  <aside class="box bside${ui.dr?' open':''}" id="bside" aria-label="Añadir cartas al binder">${bsideHTML()}</aside></div>`}
 
-function rDat(){return`<div class="box">${accHTML()}</div><div class="box" style="margin-top:16px"><h2>Copia de seguridad</h2><p class="mut">CardShelf guarda todo en este navegador. Copia el texto de abajo para hacer una copia de seguridad, o pega uno y pulsa Cargar para restaurarla.</p><textarea id="js" style="min-height:200px">${esc(JSON.stringify(getData()))}</textarea><div class="f"><button class="btn p" data-a="xjson">Descargar copia (JSON)</button><input type="file" id="jsf" accept=".json,application/json"><button class="btn" data-a="load">Cargar datos pegados</button><button class="btn" data-a="reset">${ui.arm=='reset'?'Pulsa otra vez para borrar':'Borrar mis datos'}</button></div><div class="mut">${esc(ui.msg)}</div></div><div class="box" style="margin-top:16px"><h2>Colección en CSV</h2><p class="mut">Se exportan las cartas que has marcado, con sus copias y listas. Puedes editar el archivo y volver a importarlo.</p><div class="f"><button class="btn p" data-a="xcsv">Exportar CSV</button><input type="file" id="csvf" accept=".csv,text/csv"></div><textarea id="csv" placeholder="Pega aquí un CSV exportado de CardShelf"></textarea><div class="f"><button class="btn" data-a="icsv">Importar CSV</button></div></div>`}
+function rDat(){return`<div class="box">${accHTML()}</div>${rSet()}<div class="box" style="margin-top:16px"><h2>Copia de seguridad</h2><p class="mut">CardShelf guarda todo en este navegador. Copia el texto de abajo para hacer una copia de seguridad, o pega uno y pulsa Cargar para restaurarla.</p><textarea id="js" style="min-height:200px">${esc(JSON.stringify(getData()))}</textarea><div class="f"><button class="btn p" data-a="xjson">Descargar copia (JSON)</button><input type="file" id="jsf" accept=".json,application/json"><button class="btn" data-a="load">Cargar datos pegados</button><button class="btn" data-a="reset">${ui.arm=='reset'?'Pulsa otra vez para borrar':'Borrar mis datos'}</button></div><div class="mut">${esc(ui.msg)}</div></div><div class="box" style="margin-top:16px"><h2>Colección en CSV</h2><p class="mut">Se exportan las cartas que has marcado, con sus copias y listas. Puedes editar el archivo y volver a importarlo.</p><div class="f"><button class="btn p" data-a="xcsv">Exportar CSV</button><input type="file" id="csvf" accept=".csv,text/csv"></div><textarea id="csv" placeholder="Pega aquí un CSV exportado de CardShelf"></textarea><div class="f"><button class="btn" data-a="icsv">Importar CSV</button></div></div>`}
 
-function render(){const bs0=$('bside'),bst=bs0?bs0.scrollTop:0;nav();requestAnimationFrame(()=>{const lb=document.querySelector('.tools.lbar');document.documentElement.style.setProperty('--lbh',lb?(lb.offsetHeight-1)+'px':'0px')});{const n=$('nav'),o=n&&n.querySelector('.on');if(o&&n.scrollWidth>n.clientWidth)n.scrollLeft=o.offsetLeft-(n.clientWidth-o.offsetWidth)/2}$('appw').classList.toggle('wide',ui.tab=='bin');$('app').innerHTML=ui.tab=='col'?rCol():ui.tab=='lis'?rLis():ui.tab=='bin'?rBin():ui.tab=='set'?rSet():ui.tab=='dex'?rDex():ui.tab=='pro'?rPro():ui.tab=='soc'?rSoc():ui.tab=='shr'?rShr():rDat();hdr();if(ui.tab=='bin'){const bs1=$('bside');if(bs1&&bst)bs1.scrollTop=bst;xAfter()}}
+function render(){const bs0=$('bside'),bst=bs0?bs0.scrollTop:0;nav();requestAnimationFrame(()=>{const lb=document.querySelector('.tools.lbar');document.documentElement.style.setProperty('--lbh',lb?(lb.offsetHeight-1)+'px':'0px')});{const n=$('nav'),o=n&&n.querySelector('.on');if(o&&n.scrollWidth>n.clientWidth)n.scrollLeft=o.offsetLeft-(n.clientWidth-o.offsetWidth)/2}$('appw').classList.toggle('wide',ui.tab=='bin');$('app').innerHTML=ui.tab=='col'?rCol():ui.tab=='lis'?rLis():ui.tab=='bin'?rBin():ui.tab=='set'?rDat():ui.tab=='dex'?rDex():ui.tab=='pro'?rPro():ui.tab=='soc'?rSoc():ui.tab=='shr'?rShr():rDat();hdr();if(ui.tab=='bin'){const bs1=$('bside');if(bs1&&bst)bs1.scrollTop=bst;xAfter()}}
 function firstEmpty(){for(let p=0;p<S.b.pages;p++)for(let i=0;i<per();i++)if(!S.b.slots[p+','+i])return p+','+i;return null}
 function put(k,s,c){if(k){const cc=(setBy(s)||{cards:[]}).cards.find(x=>x.id==c);ui.bmsg='';S.b.slots[k]=s+'|'+c;ui.sel=null;ui.pq='';save('b')}}
 
@@ -1254,7 +1253,7 @@ document.addEventListener('click',e=>{
  if(a=='ln'){const n=$('nl').value.trim();if(!n)return;const l={id:uid(),name:n,cards:[ui.lp.s+'|'+ui.lp.id]};U.lists.push(l);save('l'+l.id);showPop();updLst();return}
  if(a=='tab'){ui.tab=d.v;ui.sel=null;try{history.replaceState(null,'','#'+d.v)}catch(x){}}
  else if(a=='set'){ui.set=d.id;ui.f='all';ui.q='';ui.gq=''}
- else if(a=='ser')ui.ser=ui.ser==d.v?'':d.v;
+ else if(a=='ser')ui.ser=ui.ser==d.v?'':d.v;else if(a=='serall')ui.ser=ui.ser=='*'?'':'*';else if(a=='opengs'){ui.gso=true}
  else if(a=='lang')ui.lang=d.v;
  else if(a=='theme'){TH=d.v;try{localStorage.setItem('cardshelf.theme',TH)}catch(x){}applyTheme()}
  else if(a=='bgp'){if(window.csTogglePause)csTogglePause()}
@@ -1358,7 +1357,7 @@ function importCSV(){
 function fxSet(e){const t=e.target;if(t.dataset&&t.dataset.fx){ui.x[t.dataset.fx]=t.value;const s=setBy(ui.set);if($('cl')&&s)$('cl').innerHTML=cardsHTML(s);return 1}}
 const slug=t=>String(t).replace(/[^\w-]+/g,'_');
 const isDark=()=>TH=='dark'||(TH=='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
-const rSet=()=>{const d=isDark();return`<div class="box"><h2>Ajustes</h2><h3>Apariencia</h3><button class="sw" role="switch" aria-checked="${d}" data-a="theme" data-v="${d?'light':'dark'}"><span><b>Modo oscuro</b><br><span class="mut">${d?'Activado':'Desactivado'}. Tu elección se recuerda al recargar.</span></span><i></i></button>${TH=='auto'?'<p class="mut">Ahora sigue el tema de tu sistema.</p>':'<p><button class="btn" data-a="theme" data-v="auto">Usar el tema del sistema</button></p>'}<h3 style="margin-top:22px">Fondo</h3>${bgSw('bgp',window.csPaused?!csPaused():true,'Cartas flotando','Fondo animado con cartas. Desactívalo si prefieres una pantalla más tranquila o ahorrar batería.')}${bgSw('foil',window.csFoil?csFoil():true,'Brillo foil','Destello que cruza las cartas del fondo.')}</div>`}
+const rSet=()=>{const d=isDark();return`<div class="box" id="ajustes" style="margin-top:16px"><h2>Ajustes</h2><h3>Apariencia</h3><button class="sw" role="switch" aria-checked="${d}" data-a="theme" data-v="${d?'light':'dark'}"><span><b>Modo oscuro</b><br><span class="mut">${d?'Activado':'Desactivado'}. Tu elección se recuerda al recargar.</span></span><i></i></button>${TH=='auto'?'<p class="mut">Ahora sigue el tema de tu sistema.</p>':'<p><button class="btn" data-a="theme" data-v="auto">Usar el tema del sistema</button></p>'}<h3 style="margin-top:22px">Fondo</h3>${bgSw('bgp',window.csPaused?!csPaused():true,'Cartas flotando','Fondo animado con cartas. Desactívalo si prefieres una pantalla más tranquila o ahorrar batería.')}${bgSw('foil',window.csFoil?csFoil():true,'Brillo foil','Destello que cruza las cartas del fondo.')}</div>`}
 const bgSw=(a,on,t,d)=>`<button class="sw" role="switch" aria-checked="${on}" data-a="${a}"><span><b>${t}</b><br><span class="mut">${d}</span></span><i></i></button>`;
 function coverHTML(l,cls){const r=l.cv&&l.cv.t=='card'?ref(l.cv.k):null;
  if(r)return`<div class="${cls}"><span>${esc(r.c.name)}</span>${r.s.img?`<img loading="lazy" alt="" src="${esc(IMG(r.s,r.c))}" data-alt="${esc(ALT(r.s,r.c))}">`:''}</div>`;
