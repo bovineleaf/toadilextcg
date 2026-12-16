@@ -740,6 +740,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),
 .btn,.seg button,.tools button,.rch,.lbar button,header button,.xc button,.set,.sr{min-height:40px}.btn.sm{min-height:38px}select,input[type=search],input[type=text],input:not([type]),input[type=email],input[type=password]{min-height:44px}
 .ym,.ct small,.dxn,small{font-size:12px}.rch{padding:7px 12px}.pgr{gap:8px}#toast{bottom:92px}.cmf button,.lk2{padding:8px 4px}.bdsc textarea,.cmf0 textarea{min-height:84px}.qt .t{min-width:38px;min-height:38px;flex:0 0 38px}.qt .qn{min-height:38px}[data-a=y-dxn]{min-height:42px;min-width:42px}.btn.sm{padding:7px 12px}}
 .mvmore{grid-column:1/-1;display:flex;justify-content:center;padding:6px 0 14px}
+
+.dot.sv{background:#f59e0b}.dot.er{background:#ef4444}
+.chips.soc3{display:grid;grid-template-columns:repeat(3,minmax(84px,1fr));gap:8px}.chips.soc3 span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border-radius:16px;background:rgba(255,255,255,.06)}.chips.soc3 b{font-size:22px;line-height:1;font-weight:800}.chips.soc3 em{font-style:normal;font-size:12px;color:var(--mut)}
+.scsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}.scsteps li{display:flex;gap:10px;align-items:center;font-size:14px}.scsteps i{flex:none;width:26px;height:26px;border-radius:50%;background:#f5c453;color:#201400;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:14px}
+.scbig{width:100%;min-height:54px;font-size:17px;justify-content:center}.scbig2{display:flex;justify-content:center;margin:8px 0;width:100%;box-sizing:border-box}
+.scmore{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 12px}.scmore summary{cursor:pointer;font-size:13.5px;padding:6px 0}.scmore[open] summary{margin-bottom:6px}.scmore .f{margin:8px 0}
 .sosr{margin:12px 0 4px}.sosr input{width:100%}.pls[hidden]{display:none}.pubbox .seg{flex:none}.evo{scroll-margin-top:150px;margin-top:20px;padding-top:16px;border-top:1px solid var(--ln)}.evo h3{margin:0 0 4px}.evt{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:12px}.evc{display:flex;flex-direction:column;gap:8px}.evl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.evl>.ar{opacity:.5;font-size:18px}.evb.lf{flex-direction:row;flex-wrap:wrap;max-width:420px;border-left:0;padding-left:0}.evb{display:flex;flex-direction:column;gap:8px;padding-left:10px;border-left:2px solid var(--ln)}.evn{display:flex;flex-direction:column;align-items:center;gap:2px;width:92px;padding:8px 4px;border:1px solid var(--ln);border-radius:14px;background:var(--bg2,transparent);cursor:pointer;color:inherit;font:inherit}.evn img{width:64px;height:64px;object-fit:contain}.evn b{font-size:12.5px;text-align:center;line-height:1.15}.evn small{font-size:11px;opacity:.7}.evn.cur{border-color:var(--ac,#e8b84a);box-shadow:0 0 0 2px var(--ac,#e8b84a) inset}.evn:disabled{cursor:default}
 .pubbox{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border-radius:16px;border:1px solid var(--ln);background:linear-gradient(135deg,rgba(155,140,255,.14),rgba(245,196,83,.07))}
 .pubbox>div{min-width:220px;flex:1}
@@ -874,6 +880,21 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),
 .pubb.on{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.5)}
 @media(max-width:760px){#bellp{top:56px;right:8px;left:8px;width:auto}.bxg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bxi{padding:4px 8px 10px}.bxm{gap:3px}}
 @media(max-width:380px){.bxg{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .tools.lbar{position:static;margin:12px 0}
+ .tools{top:62px}
+ header{display:contents}html{scroll-padding-top:72px}
+ #nav{position:sticky;top:0;left:auto;right:auto;bottom:auto;z-index:35;margin:0 -2px 10px;padding:8px 6px;border:0;border-bottom:1px solid rgba(255,255,255,.14);border-radius:0 0 16px 16px;background:rgba(10,12,24,.94);backdrop-filter:blur(10px);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+ #nav button{min-height:44px;padding:8px 14px;font-size:15px}
+ .w{padding-bottom:24px}.w.wide{padding-bottom:96px}
+ .sbar{bottom:76px}
+ .chips.soc3{grid-template-columns:repeat(3,1fr);width:100%}.shs{width:100%}.sethead .avt{width:64px;height:64px;font-size:28px;border-radius:18px}
+ .btop{display:flex;flex-wrap:wrap;gap:8px}.btop #bsel{flex:1 1 100%}.btop>.btn:not(#bopen):not(.dsk){flex:1 1 auto;white-space:nowrap}
+ .btop .bpn{position:fixed;left:10px;right:164px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:32;padding:6px;border-radius:18px;background:rgba(14,18,40,.96);border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 20px rgba(0,0,0,.5)}
+ .btop .bpn .btn{flex:0 0 44px;min-height:44px;padding:0}.btop .bpn select{min-height:44px;flex:1;min-width:0}
+ .btop #bopen{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:32;width:146px;min-height:56px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.5);font-weight:800}
+ .scb{overflow:auto;grid-template-rows:minmax(200px,36vh) auto}.scp{overflow:visible}
+}
 </style>
 <link rel="preconnect" href="https://images.scrydex.com" crossorigin><link rel="dns-prefetch" href="https://images.scrydex.com">
 </head>
@@ -1122,7 +1143,7 @@ const chip=r=>r?`<em class="r" style="background:${rc(r)}">${esc(r)}</em>`:'';
 const ref=v=>{const[a,b]=v.split('|'),s=setBy(a);const c=s&&s.cards.find(x=>x.id==b);return c?{s,c}:null};
 const allCards=()=>S.sets.flatMap(s=>s.cards.filter(c=>c.st).map(c=>({s,c})));
 const per=()=>S.b.cols*S.b.rows;
-const used=()=>{const m={};Object.values(S.b.slots).forEach(v=>m[v]=(m[v]||0)+1);return{has:k=>{const r=ref(k);return(m[k]||0)>=(r&&r.c.st=='own'?(r.c.q||1):1)}}};
+const used=()=>({has:k=>false});
 function parse(t){return t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split(/\s+/),n=p.shift();let r='';if(p.length&&RS.includes(p[p.length-1].toUpperCase()))r=p.pop().toUpperCase();return mk(n,p.join(' ')||'Sin nombre',r,'')})}
 
 function nav(){$('nav').innerHTML=''+[['col','Colección'],['dex','Pokédex'],['lis','Listas'],['bin','Binder'],['pro','Perfil'],['soc','Amigos'],['dat','Cuenta']].map(([k,l])=>`<button class="${ui.tab==k?'on':''}" data-a="tab" data-v="${k}">${l}</button>`).join('')}
@@ -1208,7 +1229,7 @@ const CL={db:null,uid:null,name:'',state:'local'},T={};
 const inLists=k=>U.lists.filter(l=>l.cards.includes(k)).length;
 const lbl=n=>'+ Lista'+(n?' ('+n+')':'');
 const stTxt=()=>({sync:'Guardado en tu cuenta'+(CL.at?' · '+ago(new Date(CL.at).toISOString()):''),saving:'Guardando…',error:'No se pudo guardar en la nube; sigue guardado en este navegador',local:''}[CL.state]);
-function hdr(){try{bellUp()}catch(e){}const a=$('acc');if(a)a.innerHTML=`<i class="dot${CL.uid?' on':''}"></i>`+esc(CL.uid?(CL.name||'Cuenta')+' · '+(stTxt()||'Guardado'):'Iniciar sesión para guardar tu progreso')}
+function hdr(){try{bellUp()}catch(e){}const a=$('acc');if(a){const st=CL.state,tt=CL.uid?(stTxt()||'Guardado en tu cuenta'):'';a.innerHTML=`<i class="dot${CL.uid?(st=='error'?' er':st=='saving'?' sv':' on'):''}"></i>`+esc(CL.uid?(CL.name||'Cuenta'):'Iniciar sesión para guardar tu progreso');a.title=tt;a.setAttribute('aria-label',CL.uid?(CL.name||'Cuenta')+'. '+tt:'Iniciar sesión')}}
 function wr(key,fn){if(!CL.uid)return;if(SB.on){clearTimeout(T.sb);CL.state='saving';hdr();T.sb=setTimeout(sbUp,2500);return}clearTimeout(T[key]);CL.state='saving';hdr();T[key]=setTimeout(async()=>{try{await fn();CL.state='sync'}catch(e){CL.state='error'}hdr()},700)}
 const col=p=>CL.db.collection('data/users/'+CL.uid+p);
 const wMarks=sid=>wr('m'+sid,()=>{const s=setBy(sid),m={};if(s)s.cards.forEach(c=>{if(c.st)m[c.id]=mv(c)});const d=col('/marks/s').doc(sid);return Object.keys(m).length?d.set({j:JSON.stringify(m)}):d.delete()});
@@ -2341,7 +2362,7 @@ if(!SO.ok)return(SB.on?sbBan():'')+socLocal();
  const ids=socIds(),miss=ids.filter(i=>!SO.pf[i]);if(miss.length&&!O.busy){O.busy=1;socProf(miss).then(()=>{O.busy=0;if(ui.tab=='soc')render()})}
  const P=U.profile,amg=SO.fol.filter(i=>SO.fan.includes(i)).length,tabs=[['fol','Siguiendo',SO.fol.length],['fan','Seguidores',SO.fan.length],['amg','Amigos',amg],['dis','Descubrir',0]];
  const em={fol:'Todavía no sigues a nadie. Busca a alguien en «Descubrir» o por su nombre.',fan:'Aún no te sigue nadie. Publica tu perfil para que te encuentren.',amg:'Los amigos son las personas a las que sigues y que también te siguen.',dis:'No hay perfiles publicados todavía.'};
- return`<div class="box"><div class="sethead"><div class="shl">${avtHTML(P)}<div class="sht"><div class="eyb">Amigos</div><h2>Amigos, seguidores y seguidos</h2><div class="mut">Mira lo que guardan otras personas y deja que vean lo tuyo.</div></div></div><div class="shs"><div class="chips"><span><b>${SO.fol.length}</b> siguiendo</span><span><b>${SO.fan.length}</b> seguidores</span><span><b>${amg}</b> amigos</span></div></div></div>
+ return`<div class="box"><div class="sethead"><div class="shl">${avtHTML(P)}<div class="sht"><div class="eyb">Amigos</div><h2>Tu comunidad</h2><div class="mut">Mira lo que guardan otras personas y deja que vean lo tuyo.</div></div></div><div class="shs"><div class="chips soc3"><span><b>${SO.fol.length}</b><em>siguiendo</em></span><span><b>${SO.fan.length}</b><em>seguidores</em></span><span><b>${amg}</b><em>amigos</em></span></div></div></div>
  <div class="pubbox"><div><b>${P.pub?'Tu perfil es público':'Tu perfil es privado'}</b><div class="mut">${P.pub?'Quien te siga puede ver tu colección, tus cartas destacadas, tus logros y los binders que marques como visibles.':'Nadie puede ver tu colección. Sigues apareciendo en las búsquedas por nombre, pero solo con tu nombre.'}</div>${SO.st?`<div class="mut" style="margin-top:4px">${esc(SO.st)}</div>`:''}</div><div class="seg sm" role="group" aria-label="Privacidad del perfil"><button class="${P.pub?'':'on'}" data-a="y-spub" data-v="priv">🔒 Privado</button><button class="${P.pub?'on':''}" data-a="y-spub" data-v="pub">🌍 Público</button></div></div>
  ${SB.on?`<div class="sosr"><input id="so-q" type="search" placeholder="Buscar personas (ej. number → number564, number018939…)" value="${esc(O.q)}" autocomplete="off" autocapitalize="none" aria-label="Buscar personas"></div><div id="so-hits">${socHits()}</div>`:`<div class="f" style="margin-top:12px"><input id="so-code" placeholder="Código de amigo de otra persona" aria-label="Código de amigo" style="flex:1;min-width:180px"><button class="btn" data-a="y-sadd">Seguir</button></div>`}
  <div class="seg sm" style="margin:14px 0 10px">${tabs.map(([k,l,n])=>`<button class="${O.sub==k?'on':''}" data-a="y-sub" data-v="${k}">${l}${n?' <small>'+n+'</small>':''}</button>`).join('')}</div>
@@ -2431,12 +2452,17 @@ async function scOpen(){SC.ix=null;SC.cands=[];let o=$('scan');if(!o){o=document
  o.hidden=false;document.body.style.overflow='hidden';
  const ls=U.lists.filter(l=>!l.f);
  o.innerHTML=`<div class="sch"><b>📷 Escanear cartas</b><button class="btn sm" data-a="z-scx">Cerrar</button></div><div class="scb"><div class="scv"><video id="sc-v" playsinline muted autoplay></video><div class="scg" id="sc-g"></div><div class="scst" id="sc-st" hidden></div></div>
- <div class="scp"><div class="f"><button class="btn p" id="sc-cap" data-a="z-sccap">Capturar y leer</button><label class="btn" style="cursor:pointer">📁 Hacer o subir foto<input type="file" accept="image/*" capture="environment" id="sc-f" hidden></label></div>
- <p class="mut" style="margin:0;font-size:12.5px">Encaja la carta en el marco, con buena luz y sin reflejos. Se lee el nombre de arriba y el número de abajo (por ejemplo 006/142).</p>
- <div class="f"><input type="text" id="sc-q" placeholder="O escribe: 006/142 · Pikachu 25 · nombre" autocomplete="off"><button class="btn" data-a="z-scq">Buscar</button></div>
- <div class="f"><label class="mut">Guardar también en la lista <select id="sc-dl"><option value="">Ninguna</option>${ls.map(l=>`<option value="${esc(l.id)}"${SC.dl==l.id?' selected':''}>${esc(l.name)}</option>`).join('')}</select></label></div>
- <div class="f"><label class="mut">…y en el binder <select id="sc-db"><option value="">Ninguno</option>${U.binders.map(b=>`<option value="${esc(b.id)}"${SC.db==b.id?' selected':''}>${esc(b.name)}</option>`).join('')}</select></label></div>
- <div id="sc-res"></div><div id="sc-add"></div></div></div>`;
+ <div class="scp"><ol class="scsteps"><li><i>1</i><span><b>Coloca la carta</b> dentro del marco amarillo, con buena luz</span></li><li><i>2</i><span>Pulsa <b>Leer carta</b></span></li><li><i>3</i><span><b>Confirma</b> cuál es y se marca como «Tengo»</span></li></ol>
+ <button class="btn p scbig" id="sc-cap" data-a="z-sccap">📸 Leer carta</button>
+ <div id="sc-res"></div><div id="sc-add"></div>
+ <details class="scmore"><summary>¿No se lee bien? Prueba otra forma</summary>
+ <label class="btn scbig2" style="cursor:pointer">🖼️ Hacer o subir una foto de la carta<input type="file" accept="image/*" capture="environment" id="sc-f" hidden></label>
+ <div class="f"><input type="text" id="sc-q" placeholder="Escribe el número (006/142) o el nombre" autocomplete="off"><button class="btn" data-a="z-scq">Buscar</button></div>
+ <p class="mut" style="margin:0;font-size:12.5px">Consejos: sin reflejos, carta recta y bien enfocada. El número está abajo de la carta (por ejemplo 006/142).</p></details>
+ <details class="scmore"><summary>Guardar también en una lista o binder <small class="mut">(opcional)</small></summary>
+ <div class="f"><label class="mut">Lista <select id="sc-dl"><option value="">Ninguna</option>${ls.map(l=>`<option value="${esc(l.id)}"${SC.dl==l.id?' selected':''}>${esc(l.name)}</option>`).join('')}</select></label></div>
+ <div class="f"><label class="mut">Binder <select id="sc-db"><option value="">Ninguno</option>${U.binders.map(b=>`<option value="${esc(b.id)}"${SC.db==b.id?' selected':''}>${esc(b.name)}</option>`).join('')}</select></label></div></details>
+ </div></div>`;
  scAddedUp();scGuide();addEventListener('resize',scGuide);
  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('sin cámara');SC.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});const v=$('sc-v');v.srcObject=SC.stream;await v.play().catch(()=>{});v.addEventListener('loadedmetadata',scGuide)}
  catch(e){scSt('No se pudo abrir la cámara (permiso denegado o no disponible). Puedes hacer una foto con el botón 📁 o escribir el número.')}}
