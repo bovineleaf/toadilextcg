@@ -1,6 +1,6 @@
 {
- "name": "holonook",
- "short_name": "holonook",
+ "name": "HoloNook",
+ "short_name": "HoloNook",
  "description": "Tu colección de cartas Pokémon TCG",
  "start_url": "./",
  "scope": "./",
