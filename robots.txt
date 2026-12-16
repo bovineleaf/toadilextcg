@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bovineleaf.github.io/cardshelf.github.io/sitemap.xml
