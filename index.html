@@ -895,6 +895,13 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),
  .btop #bopen{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:32;width:146px;min-height:56px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.5);font-weight:800}
  .scb{overflow:auto;grid-template-rows:minmax(200px,36vh) auto}.scp{overflow:visible}
 }
+
+.chips.dxst{display:flex;flex-wrap:nowrap;gap:8px}.chips.dxst span{white-space:nowrap}
+@media(max-width:760px){
+ .lbar+.f{margin-top:22px!important}
+ .shs:has(.dxst){width:100%}.chips.dxst{width:100%;justify-content:space-between;gap:6px}.chips.dxst span{flex:1;text-align:center;padding:6px 4px;font-size:12px}.chips.dxst span b{font-size:15px}
+ #dxb .sethead{display:block;min-height:0;height:auto;padding:12px 14px}#dxb .shs{margin-top:10px}#dxb .sht .mut{display:none}#dxb .sht h2{font-size:19px}
+}
 </style>
 <link rel="preconnect" href="https://images.scrydex.com" crossorigin><link rel="dns-prefetch" href="https://images.scrydex.com">
 </head>
@@ -1229,7 +1236,7 @@ const CL={db:null,uid:null,name:'',state:'local'},T={};
 const inLists=k=>U.lists.filter(l=>l.cards.includes(k)).length;
 const lbl=n=>'+ Lista'+(n?' ('+n+')':'');
 const stTxt=()=>({sync:'Guardado en tu cuenta'+(CL.at?' · '+ago(new Date(CL.at).toISOString()):''),saving:'Guardando…',error:'No se pudo guardar en la nube; sigue guardado en este navegador',local:''}[CL.state]);
-function hdr(){try{bellUp()}catch(e){}const a=$('acc');if(a){const st=CL.state,tt=CL.uid?(stTxt()||'Guardado en tu cuenta'):'';a.innerHTML=`<i class="dot${CL.uid?(st=='error'?' er':st=='saving'?' sv':' on'):''}"></i>`+esc(CL.uid?(CL.name||'Cuenta'):'Iniciar sesión para guardar tu progreso');a.title=tt;a.setAttribute('aria-label',CL.uid?(CL.name||'Cuenta')+'. '+tt:'Iniciar sesión')}}
+function hdr(){try{bellUp()}catch(e){}const a=$('acc');if(a){const st=CL.state,tt=CL.uid?(stTxt()||'Guardado en tu cuenta'):'';a.style.display=CL.uid?'':'none';a.innerHTML=`<i class="dot${CL.uid?(st=='error'?' er':st=='saving'?' sv':' on'):''}"></i>`+esc(CL.uid?(CL.name||'Cuenta'):'');a.title=tt;a.setAttribute('aria-label',CL.uid?(CL.name||'Cuenta')+'. '+tt:'Iniciar sesión')}}
 function wr(key,fn){if(!CL.uid)return;if(SB.on){clearTimeout(T.sb);CL.state='saving';hdr();T.sb=setTimeout(sbUp,2500);return}clearTimeout(T[key]);CL.state='saving';hdr();T[key]=setTimeout(async()=>{try{await fn();CL.state='sync'}catch(e){CL.state='error'}hdr()},700)}
 const col=p=>CL.db.collection('data/users/'+CL.uid+p);
 const wMarks=sid=>wr('m'+sid,()=>{const s=setBy(sid),m={};if(s)s.cards.forEach(c=>{if(c.st)m[c.id]=mv(c)});const d=col('/marks/s').doc(sid);return Object.keys(m).length?d.set({j:JSON.stringify(m)}):d.delete()});
@@ -1985,7 +1992,7 @@ function dxRows(){const I=dxIndex(),X=ui.dx,g=X.gen?GEN[X.gen-1]:[1,1025],q=nz(X
 const dxGrid=()=>{const{rows}=dxRows();return rows.length?rows.map(r=>`<button class="dxc${r.own?' on':''}" data-a="y-dx" data-v="${r.n}" aria-label="${esc(r.name)}"><span class="dxn">${dxn(r.n)}</span>${(U.shiny||{})[r.n]?'<i class="dxsh" title="Shiny conseguido">✨</i>':''}<span class="dxs"><i class="dxf"></i><img loading="lazy" alt="" src="${SPR(r.n)}" data-alt="${SPR2(r.n)}"></span><b>${esc(r.name)}</b><small>${r.tot} ${r.tot==1?'carta':'cartas'}${r.own?' · tienes '+r.own:''}</small></button>`).join(''):'<div class="empty-s">Ningún Pokémon con ese filtro.</div>'};
 function rDex(){const X=ui.dx,I=dxIndex();if(X.n)return dxDetail(X.n,I);
  const{rows,cards}=dxRows();
- return`<div class="box" id="dxb"><div class="sethead"><div class="shl"><div class="sht"><div class="eyb">Pokédex</div><h2>Todos los Pokémon y sus cartas</h2><div class="mut">Elige un Pokémon para ver todas las cartas que se han publicado de él.</div></div></div><div class="shs"><div class="chips"><span id="dxc1"><b>${rows.length}</b> Pokémon</span><span id="dxc2"><b>${cards.toLocaleString('es-ES')}</b> cartas</span><span><b>${Object.keys(U.shiny||{}).length}</b> ✨ shiny</span></div></div></div>
+ return`<div class="box" id="dxb"><div class="sethead"><div class="shl"><div class="sht"><div class="eyb">Pokédex</div><h2>Todos los Pokémon y sus cartas</h2><div class="mut">Elige un Pokémon para ver todas las cartas que se han publicado de él.</div></div></div><div class="shs"><div class="chips dxst"><span id="dxc1"><b>${rows.length}</b> Pokémon</span><span id="dxc2"><b>${cards.toLocaleString('es-ES')}</b> cartas</span><span><b>${Object.keys(U.shiny||{}).length}</b> ✨ shiny</span></div></div></div>
  <div class="tools">${[['all','Todos'],['own','Con cartas mías'],['sh','✨ Shiny']].map(([k,l])=>`<button class="${X.f==k?'on':''}" data-a="y-dxf" data-v="${k}">${l}</button>`).join('')}<select id="dx-ty" class="dxt" aria-label="Filtrar por tipo"><option value="">Todos los tipos</option>${Object.entries(TL).map(([k,v])=>`<option value="${k}"${X.ty==k?' selected':''}>${v}</option>`).join('')}</select><input id="dx-q" type="search" placeholder="Buscar nombre o número" value="${esc(X.q)}"></div>
  <div class="xc dxg"><button class="${!X.gen?'on':''}" data-a="y-dxg" data-v="0">Todas</button>${GEN.map((g,i)=>`<button class="${X.gen==i+1?'on':''}" data-a="y-dxg" data-v="${i+1}">${g[2]}</button>`).join('')}</div>
  <div class="dxgrid" id="dxgrid">${dxGrid()}</div></div>`}
