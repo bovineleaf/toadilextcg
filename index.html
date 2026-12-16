@@ -972,6 +972,10 @@ img{image-rendering:auto}
 .ptys{display:flex;gap:6px;margin:6px 0 4px}.pty{font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:3px 10px;border-radius:99px;color:#fff;background:#6b7280;text-shadow:0 1px 1px rgba(0,0,0,.35)}
 .pty-a{background:#9a9a78}.pty-b{background:#c03028}.pty-c{background:#8f7fe0}.pty-d{background:#a040a0}.pty-e{background:#c9a343;color:#2a1e00;text-shadow:none}.pty-f{background:#b8a038}.pty-g{background:#8aa01c}.pty-h{background:#705898}.pty-i{background:#8a8aa8}.pty-j{background:#e8601c}.pty-k{background:#3d7be0}.pty-l{background:#4da83a}.pty-m{background:#f5c518;color:#2a2000;text-shadow:none}.pty-n{background:#e84a80}.pty-o{background:#5cc4c4;color:#04282a;text-shadow:none}.pty-p{background:#6030e0}.pty-q{background:#5a4838}.pty-r{background:#e87ab0}
 .d3{touch-action:auto}.d3m{transform:translateZ(24px)!important}
+
+:root{--lbh:0px!important}
+.tools{top:0!important}
+@media(max-width:760px){.tools:not(.lbar){padding:6px;gap:5px}.tools:not(.lbar) button{min-height:36px;padding:4px 10px;font-size:13px}.tools:not(.lbar) input[type=search]{min-height:38px;flex:1 1 100%}#nav{position:sticky}.tools:not(.lbar){top:calc(var(--nvh,62px) - 3px)!important}}
 </style>
 <link rel="preconnect" href="https://images.scrydex.com" crossorigin><link rel="dns-prefetch" href="https://images.scrydex.com">
 </head>
@@ -2785,6 +2789,10 @@ addEventListener('resize',()=>{try{place()}catch(e){}});
 document.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const t=e.target.closest&&e.target.closest('.slot:not(.empty),.ct .im');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--gx',((e.clientX-r.left)/r.width*100)+'%');t.style.setProperty('--gy',((e.clientY-r.top)/r.height*100)+'%')},{passive:true});
 setTimeout(()=>{try{place()}catch(e){}},50);
 })();
+</script>
+<script>
+(()=>{const f=()=>{const n=document.getElementById('nav');if(n&&getComputedStyle(n).position=='sticky')document.documentElement.style.setProperty('--nvh',n.offsetHeight+'px')};
+const r=window.render;window.render=render=function(){const o=r.apply(this,arguments);f();return o};addEventListener('resize',f);setTimeout(f,60)})();
 </script>
 </body>
 </html>
