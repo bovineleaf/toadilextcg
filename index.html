@@ -1333,7 +1333,7 @@ const AS=()=>S.sets.filter(x=>x.custom||(x.lang||'en')==ui.lang);
 const calcXm=m=>{const ids=new Set(S.sets.filter(x=>!x.custom).map(x=>x.id)),o={};Object.keys(m||{}).forEach(k=>{if(!ids.has(k.split('|')[0]))o[k]=m[k]});return o};
 U.xm=calcXm(U.marks);
 function loadCat(l){if(CATL[l])return Promise.resolve(true);if(CLP[l])return CLP[l];const px=l+':';
- return CLP[l]=(async()=>{let j=null;for(const u of['cat-'+l+'.json?v=20261217c','https://bovineleaf.github.io/toadilextcg/cat-'+l+'.json?v=20261217c']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){j=await r.json();break}}catch(e){}}
+ return CLP[l]=(async()=>{let j=null;for(const u of['cat-'+l+'.json?v=20261217d','https://bovineleaf.github.io/toadilextcg/cat-'+l+'.json?v=20261217d']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){j=await r.json();break}}catch(e){}}
   if(!j)throw new Error('No se pudo cargar el catálogo');
   const ix=(a,v)=>{if(a.indexOf(v)<0)a.push(v)};['r','t','k','s','a'].forEach(k=>(j[k]||[]).forEach(v=>ix(CAT[k],v)));
   j.series.forEach(se=>se.sets.forEach(x=>{const sid=x.id.startsWith(px)?x.id:px+x.id,seen={},en=l=='es'?x.id:'';
@@ -2200,10 +2200,10 @@ function evoSec(n,I){const r=evRoot(n);if(!EVP.kids.has(r))return'';
  return`<div class="evo" id="evo"><h3>Línea evolutiva</h3><div class="mut">Toca un Pokémon de la línea para ver sus cartas.</div><div class="evt">${evTree(r,n,I,0)}</div></div>`}
 let DXI=null;
 function dxIndex(){if(DXI)return DXI;const m=new Map();AS().forEach(s=>s.cards.forEach(c=>{if(!c.dx)return;let e=m.get(c.dx);if(!e)m.set(c.dx,e={n:c.dx,names:{},tc:{},cards:[]});const b=bn(c.name);e.names[b]=(e.names[b]||0)+1;if(c.ty&&c.ty[0])e.tc[c.ty[0]]=(e.tc[c.ty[0]]||0)+1;e.cards.push({s,c})}));
- m.forEach(e=>{e.name=Object.entries(e.names).sort((a,b)=>b[1]-a[1]||a[0].length-b[0].length)[0][0];const _l=DXNAME[ui.lang];if(_l&&_l[e.n])e.name=_l[e.n];const t=Object.entries(e.tc).sort((a,b)=>b[1]-a[1])[0];e.ty=t?t[0]:''});DXI=m;return m}
+ m.forEach(e=>{e.name=Object.entries(e.names).sort((a,b)=>b[1]-a[1]||a[0].length-b[0].length)[0][0];const _x=EVP.names[e.n-1];if(_x)e.name=_x;const t=Object.entries(e.tc).sort((a,b)=>b[1]-a[1])[0];e.ty=t?t[0]:''});DXI=m;return m}
 function dxRows(){const I=dxIndex(),X=ui.dx,g=X.gen?GEN[X.gen-1]:[1,1025],q=nz(X.q).trim(),o=[];let cards=0;
  for(let n=g[0];n<=g[1];n++){const e=I.get(n),own=e?e.cards.filter(x=>x.c.st=='own').length:0;
-  if(X.f=='own'&&!own)continue;if(X.f=='sh'&&!(U.shiny||{})[n])continue;if(X.ty&&!(PKT[n-1]||'').includes(X.ty))continue;const name=e?e.name:((DXNAME[ui.lang]&&DXNAME[ui.lang][n])||'Sin cartas');
+  if(X.f=='own'&&!own)continue;if(X.f=='sh'&&!(U.shiny||{})[n])continue;if(X.ty&&!(PKT[n-1]||'').includes(X.ty))continue;const name=e?e.name:(EVP.names[n-1]||'Sin cartas');
   if(q&&!(nz(name).includes(q)||String(n)==q.replace('#','')||dxn(n).includes(q)))continue;
   const tot=e?e.cards.length:0;cards+=tot;o.push({n,name,own,tot})}
  return{rows:o,cards}}
