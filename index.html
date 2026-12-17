@@ -1058,10 +1058,15 @@ header p{opacity:.92}
 @media(min-width:761px){
 .tools.lbar{top:calc(env(safe-area-inset-top,0px) + 22px)!important}
 .tools:not(.lbar){top:calc(env(safe-area-inset-top,0px) + var(--lbh,0px) + 22px)!important}
-.tools:not(.lbar)::before{top:-30px!important;height:30px!important}
+.tools:not(.lbar)::before{top:calc(-1*(env(safe-area-inset-top,0px) + var(--lbh,0px) + 22px))!important;height:calc(env(safe-area-inset-top,0px) + var(--lbh,0px) + 22px)!important}
+.tools.lbar::before{content:"";position:absolute;left:0;right:0;top:calc(-1*(env(safe-area-inset-top,0px) + 22px));height:calc(env(safe-area-inset-top,0px) + 22px);background:var(--bg,#0b0d1c)}
 .g>div:first-child,.g>.gs,.bside{top:calc(env(safe-area-inset-top,0px) + 26px)!important;max-height:calc(100vh - env(safe-area-inset-top,0px) - 40px)!important}
 }
 @media(max-width:760px){.tools:not(.lbar){margin-top:10px}}
+.tools:not(.lbar)::after{display:none!important}
+.tools:not(.lbar){box-shadow:none!important}
+.freec{margin:16px 0 34px!important}
+.free+.freec~*{margin-top:0}
 /* ===== fin v50 ===== */
 </style>
 <link rel="preconnect" href="https://images.scrydex.com" crossorigin><link rel="dns-prefetch" href="https://images.scrydex.com">
