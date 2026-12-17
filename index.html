@@ -1053,6 +1053,16 @@ header p{opacity:.92}
 .d3w{background:radial-gradient(70% 90% at 50% 20%,rgba(45,212,160,.18),transparent 70%),rgba(255,255,255,.03)}
 .dxc,.dxc:hover{transition:border-color .2s}
 /* ===== fin v48 ===== */
+
+/* ===== v50: barras fijas más abajo (tablet/escritorio) ===== */
+@media(min-width:761px){
+.tools.lbar{top:calc(env(safe-area-inset-top,0px) + 22px)!important}
+.tools:not(.lbar){top:calc(env(safe-area-inset-top,0px) + var(--lbh,0px) + 22px)!important}
+.tools:not(.lbar)::before{top:-30px!important;height:30px!important}
+.g>div:first-child,.g>.gs,.bside{top:calc(env(safe-area-inset-top,0px) + 26px)!important;max-height:calc(100vh - env(safe-area-inset-top,0px) - 40px)!important}
+}
+@media(max-width:760px){.tools:not(.lbar){margin-top:10px}}
+/* ===== fin v50 ===== */
 </style>
 <link rel="preconnect" href="https://images.scrydex.com" crossorigin><link rel="dns-prefetch" href="https://images.scrydex.com">
 </head>
