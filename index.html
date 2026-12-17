@@ -1063,8 +1063,8 @@ header p{opacity:.92}
 .g>div:first-child,.g>.gs,.bside{top:calc(env(safe-area-inset-top,0px) + 26px)!important;max-height:calc(100vh - env(safe-area-inset-top,0px) - 40px)!important}
 }
 @media(max-width:760px){.tools:not(.lbar){margin-top:10px}}
-.tools:not(.lbar)::after{display:none!important}
-.tools:not(.lbar){box-shadow:none!important}
+.tools:not(.lbar){box-shadow:none!important;background:linear-gradient(rgba(125,150,190,.1),rgba(125,150,190,.1)),var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.tools:not(.lbar)::after{display:block!important;content:"";position:absolute;left:0;right:0;top:100%;bottom:auto;height:16px;background:var(--bg);opacity:1!important;pointer-events:none;z-index:-1}
 .freec{margin:16px 0 34px!important}
 .free+.freec~*{margin-top:0}
 /* ===== fin v50 ===== */
