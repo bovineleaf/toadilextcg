@@ -1058,15 +1058,17 @@ header p{opacity:.92}
 @media(min-width:761px){
 .tools.lbar{top:calc(env(safe-area-inset-top,0px) + 22px)!important}
 .tools:not(.lbar){top:calc(env(safe-area-inset-top,0px) + var(--lbh,0px) + 22px)!important}
-.tools:not(.lbar)::before{top:calc(-1*(env(safe-area-inset-top,0px) + var(--lbh,0px) + 22px))!important;height:calc(env(safe-area-inset-top,0px) + var(--lbh,0px) + 22px)!important}
-.tools.lbar::before{content:"";position:absolute;left:0;right:0;top:calc(-1*(env(safe-area-inset-top,0px) + 22px));height:calc(env(safe-area-inset-top,0px) + 22px);background:var(--bg,#0b0d1c)}
 .g>div:first-child,.g>.gs,.bside{top:calc(env(safe-area-inset-top,0px) + 26px)!important;max-height:calc(100vh - env(safe-area-inset-top,0px) - 40px)!important}
+.tools.stk:not(.lbar)::before{display:block!important;content:"";position:absolute;left:0;right:0;top:calc(-1*(env(safe-area-inset-top,0px) + var(--lbh,0px) + 22px))!important;height:calc(env(safe-area-inset-top,0px) + var(--lbh,0px) + 22px)!important;background:var(--bg)}
+.tools.lbar.stk::before{content:"";position:absolute;left:0;right:0;top:calc(-1*(env(safe-area-inset-top,0px) + 22px));height:calc(env(safe-area-inset-top,0px) + 22px);background:var(--bg)}
 }
 @media(max-width:760px){.tools:not(.lbar){margin-top:10px}}
 .tools:not(.lbar){box-shadow:none!important;background:linear-gradient(rgba(125,150,190,.1),rgba(125,150,190,.1)),var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.tools:not(.lbar)::after{display:block!important;content:"";position:absolute;left:0;right:0;top:100%;bottom:auto;height:16px;background:var(--bg);opacity:1!important;pointer-events:none;z-index:-1}
+.tools:not(.lbar)::before{display:none!important}
+.tools.stk:not(.lbar)::before{display:block!important}
+.tools:not(.lbar)::after{display:none!important}
+.tools.stk:not(.lbar)::after{display:block!important;content:"";position:absolute;left:0;right:0;top:100%;bottom:auto;height:14px;background:var(--bg);opacity:1!important;pointer-events:none;z-index:-1}
 .freec{margin:16px 0 34px!important}
-.free+.freec~*{margin-top:0}
 /* ===== fin v50 ===== */
 </style>
 <link rel="preconnect" href="https://images.scrydex.com" crossorigin><link rel="dns-prefetch" href="https://images.scrydex.com">
@@ -2992,5 +2994,7 @@ const mo=new MutationObserver(ms=>{for(const m of ms){
 node(document.body);mo.observe(document.body,cfg);
 })();
 </script>
+
+<script>(()=>{let q=0;const f=()=>{q=0;document.querySelectorAll('.tools').forEach(e=>{const t=parseFloat(getComputedStyle(e).top)||0,r=e.getBoundingClientRect().top;e.classList.toggle('stk',scrollY>2&&r<=t+1)})};const k=()=>{if(!q)q=requestAnimationFrame(f)};addEventListener('scroll',k,{passive:true});addEventListener('resize',k);document.addEventListener('click',()=>setTimeout(k,120))})()</script>
 </body>
 </html>
