@@ -1,5 +1,5 @@
 /* ToadilTCG: caché para que la web y las imágenes de cartas carguen más rápido */
-const V='tt-v2',IMG='tt-img-v1',LIB='tt-lib-v1',MAX=900;
+const V='tt-v3',IMG='tt-img-v1',LIB='tt-lib-v1',MAX=900;
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==V&&k!==IMG&&k!==LIB)await caches.delete(k);await self.clients.claim()})())});
 const isImg=r=>r.destination==='image'||/\.(png|jpe?g|webp|gif|avif)(\?|$)/i.test(r.url);

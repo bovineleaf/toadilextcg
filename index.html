@@ -1333,7 +1333,7 @@ const AS=()=>S.sets.filter(x=>x.custom||(x.lang||'en')==ui.lang);
 const calcXm=m=>{const ids=new Set(S.sets.filter(x=>!x.custom).map(x=>x.id)),o={};Object.keys(m||{}).forEach(k=>{if(!ids.has(k.split('|')[0]))o[k]=m[k]});return o};
 U.xm=calcXm(U.marks);
 function loadCat(l){if(CATL[l])return Promise.resolve(true);if(CLP[l])return CLP[l];const px=l+':';
- return CLP[l]=(async()=>{let j=null;for(const u of['cat-'+l+'.json','https://bovineleaf.github.io/toadilextcg/cat-'+l+'.json']){try{const r=await fetch(u);if(r.ok){j=await r.json();break}}catch(e){}}
+ return CLP[l]=(async()=>{let j=null;for(const u of['cat-'+l+'.json?v=20261217c','https://bovineleaf.github.io/toadilextcg/cat-'+l+'.json?v=20261217c']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){j=await r.json();break}}catch(e){}}
   if(!j)throw new Error('No se pudo cargar el catálogo');
   const ix=(a,v)=>{if(a.indexOf(v)<0)a.push(v)};['r','t','k','s','a'].forEach(k=>(j[k]||[]).forEach(v=>ix(CAT[k],v)));
   j.series.forEach(se=>se.sets.forEach(x=>{const sid=x.id.startsWith(px)?x.id:px+x.id,seen={},en=l=='es'?x.id:'';
