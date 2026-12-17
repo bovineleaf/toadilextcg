@@ -2151,9 +2151,9 @@ function dxRows(){const I=dxIndex(),X=ui.dx,g=X.gen?GEN[X.gen-1]:[1,1025],q=nz(X
   const tot=e?e.cards.length:0;cards+=tot;o.push({n,name,own,tot})}
  return{rows:o,cards}}
 const dxCell=r=>`<button class="dxc${r.own?' on':''}" data-a="y-dx" data-v="${r.n}" aria-label="${esc(r.name)}"><span class="dxn">${dxn(r.n)}</span>${(U.shiny||{})[r.n]?'<i class="dxsh" title="Shiny conseguido">✨</i>':''}<span class="dxs"><i class="dxf"></i><img loading="lazy" decoding="async" crossorigin="anonymous" alt="" src="${WS(SPR(r.n),140)}" data-alt="${JD(SPR(r.n))}|${SPR(r.n)}|${SPR2(r.n)}"></span><b>${esc(r.name)}</b><small>${r.tot} ${r.tot==1?'carta':'cartas'}${r.own?' · tienes '+r.own:''}</small></button>`;
-const dxGrid=()=>{const{rows}=dxRows(),X=ui.dx;X._rows=rows;const li=X.last?rows.findIndex(r=>r.n==X.last):-1;X.lim=Math.max(60,li>=0?Math.ceil((li+1)/60)*60+60:0);
+let DXR=[];const dxGrid=()=>{const{rows}=dxRows(),X=ui.dx;DXR=rows;const li=X.last?rows.findIndex(r=>r.n==X.last):-1;X.lim=Math.max(60,li>=0?Math.ceil((li+1)/60)*60+60:0);
  setTimeout(dxMore,400);return rows.length?rows.slice(0,X.lim).map(dxCell).join('')+(rows.length>X.lim?'<div id="dxmore" class="dxmore" aria-hidden="true"></div>':''):'<div class="empty-s">Ningún Pokémon con ese filtro.</div>'};
-function dxMore(){const m=$('dxmore'),X=ui.dx,g=$('dxgrid');if(!m||!g||!X._rows)return;if(m.getBoundingClientRect().top>innerHeight+1300)return;const a=X.lim,b=Math.min(X._rows.length,a+60);m.insertAdjacentHTML('beforebegin',X._rows.slice(a,b).map(dxCell).join(''));X.lim=b;if(b>=X._rows.length)m.remove();else requestAnimationFrame(dxMore)}
+function dxMore(){const m=$('dxmore'),X=ui.dx,g=$('dxgrid');if(!m||!g||!m.offsetParent)return;if(m.getBoundingClientRect().top>innerHeight+1300)return;const a=X.lim,b=Math.min(DXR.length,a+60);m.insertAdjacentHTML('beforebegin',DXR.slice(a,b).map(dxCell).join(''));X.lim=b;if(b>=DXR.length)m.remove();else requestAnimationFrame(dxMore)}
 addEventListener('scroll',dxMore,{passive:true});
 function rDex(){const X=ui.dx,I=dxIndex();if(X.n)return dxDetail(X.n,I);
  const{rows,cards}=dxRows();
