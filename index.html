@@ -578,7 +578,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0
   background:radial-gradient(120% 140% at 0% 0%,rgba(45,212,160,.2),transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(245,196,83,.12),transparent 60%),var(--sf)}
 .shl{display:flex;align-items:center;gap:16px;min-width:0;flex:1 1 320px}
 .shl .lgt{display:none;flex-direction:column;justify-content:center;gap:2px;min-width:110px;max-width:170px;padding:10px 14px;border-radius:12px;border:1px solid var(--acc);background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));text-align:center}.shl.nolg .lgt{display:flex}.lgt b{font-size:20px;letter-spacing:.06em;color:var(--acc)}.lgt i{font-style:normal;font-size:11px;opacity:.85;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.shl .lg{max-height:64px;max-width:150px;margin:0;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.shl .lg{width:150px;height:64px;margin:0;object-fit:contain;object-position:left center;flex:none;opacity:0;transition:opacity .25s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}.shl .lg.ok{opacity:1}
 .sht{min-width:0}
 .sht h2{margin:2px 0 4px;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
 .eyb{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
@@ -1333,7 +1333,7 @@ const AS=()=>S.sets.filter(x=>x.custom||(x.lang||'en')==ui.lang);
 const calcXm=m=>{const ids=new Set(S.sets.filter(x=>!x.custom).map(x=>x.id)),o={};Object.keys(m||{}).forEach(k=>{if(!ids.has(k.split('|')[0]))o[k]=m[k]});return o};
 U.xm=calcXm(U.marks);
 function loadCat(l){if(CATL[l])return Promise.resolve(true);if(CLP[l])return CLP[l];const px=l+':';
- return CLP[l]=(async()=>{let j=null;for(const u of['cat-'+l+'.json?v=20261218b','https://bovineleaf.github.io/toadilextcg/cat-'+l+'.json?v=20261218b']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){j=await r.json();break}}catch(e){}}
+ return CLP[l]=(async()=>{let j=null;for(const u of['cat-'+l+'.json?v=20261218c','https://bovineleaf.github.io/toadilextcg/cat-'+l+'.json?v=20261218c']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){j=await r.json();break}}catch(e){}}
   if(!j)throw new Error('No se pudo cargar el catálogo');
   const ix=(a,v)=>{if(a.indexOf(v)<0)a.push(v)};['r','t','k','s','a'].forEach(k=>(j[k]||[]).forEach(v=>ix(CAT[k],v)));
   j.series.forEach(se=>se.sets.forEach(x=>{const sid=x.id.startsWith(px)?x.id:px+x.id,seen={},en=l=='es'?x.id:'';
@@ -1388,7 +1388,7 @@ function sideHTML(){return groups().map(([n,l])=>{const o=l.reduce((a,s)=>a+prog
 function mainHTML(){
  if(ui.gq){const q=ui.gq.toLowerCase(),r=[];for(const s of AS()){for(const c of s.cards)if(mt(c,{...ui.x,q:ui.gq})){r.push(tile(s,c,1));if(r.length>=80)break}if(r.length>=80)break}return`<h2>Resultados</h2><div class="mut">${r.length>=80?'Primeros 80 resultados. Afina la búsqueda.':r.length+' cartas'}</div><div class="gr" style="margin-top:10px">${r.join('')||'<div class="empty-s">Sin resultados.</div>'}</div>`}
  const s=setBy(ui.set);if(!s)return'<div class="empty-s"><h3>Elige una expansión</h3><p>Abre una serie en la lista de expansiones y toca una, o busca una carta por su nombre.</p><button class="btn p opg" data-a="opengs">Ver expansiones</button></div>';
- return`<div class="sethead"><div class="shl">${s.img?`<img class="lg" loading="lazy" alt="" src="${esc(LOGO(s))}" data-alt="${esc(LGALT(s))}">${s.lang&&s.lang!="en"?LGT(s):""}`:''}<div class="sht"><div class="eyb">${esc(s.series||'')}${s.code?' · '+esc(s.code):''}</div><h2><small class="ym">${ym(s)}</small> ${esc(s.name)} ${s.leak?'<i class="leak">Filtración</i>':''}</h2><div class="mut" id="hc">${headText(s)}</div></div></div><div class="shs" id="hs">${headStats(s)}</div></div>
+ return`<div class="sethead"><div class="shl">${s.img?`<img class="lg" alt="" src="${esc(LOGO(s))}" data-alt="${esc(LGALT(s))}">${s.lang&&s.lang!="en"?LGT(s):""}`:''}<div class="sht"><div class="eyb">${esc(s.series||'')}${s.code?' · '+esc(s.code):''}</div><h2><small class="ym">${ym(s)}</small> ${esc(s.name)} ${s.leak?'<i class="leak">Filtración</i>':''}</h2><div class="mut" id="hc">${headText(s)}</div></div></div><div class="shs" id="hs">${headStats(s)}</div></div>
  ${progBlock(s)}<div class="tools">${[['all','All'],['own','Owned'],['miss','Missing'],['want','Wishlist'],['dup','Duplicates']].map(([k,l])=>`<button class="${ui.f==k?'on':''}" data-a="f" data-v="${k}">${l}</button>`).join('')}<input id="q" type="search" placeholder="Buscar nombre o número" value="${esc(ui.q)}"></div>${fxHTML()}
  <div id="cl" class="gr">${cardsHTML(s)}</div>
  ${s.custom?`<details><summary>Añadir cartas</summary><p class="mut">Una por línea: número, nombre y rareza opcional. Ejemplo: 012 Pikachu ex SAR</p><textarea id="bulk"></textarea><div class="f"><button class="btn p" data-a="addc">Añadir a esta expansión</button></div></details><div class="f" style="margin-top:12px"><button class="btn" data-a="leaktog">${s.leak?'Quitar marca de filtración':'Marcar como filtración'}</button><button class="btn" data-a="delset" data-id="${s.id}">${ui.arm==s.id?'Pulsa otra vez para borrar':'Borrar expansión'}</button></div>`:''}`}
@@ -3067,7 +3067,7 @@ show(fromHash());
 (()=>{const R=matchMedia('(prefers-reduced-motion:reduce)').matches;document.documentElement.classList.add('mo');
 const clr=(el,c,ms)=>{if(!el)return;el.classList.add(c);setTimeout(()=>el.classList.remove(c),ms)};
 const sweep=()=>document.querySelectorAll('.ct .im img:not(.ld)').forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add('ld')});
-document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName=='IMG'&&t.closest&&t.closest('.ct'))t.classList.add('ld')},true);
+document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName=='IMG'&&t.closest&&t.closest('.ct'))t.classList.add('ld');if(t&&t.tagName=='IMG'&&t.classList.contains('lg')&&t.closest('.shl')){if(/images\.scrydex/.test(t.src)&&t.naturalWidth==273&&t.naturalHeight==140){if(!nextImg(t))noImg(t)}else t.classList.add('ok')}},true);
 if(typeof render=='function'){const r0=render;let lt=ui.tab,ls=ui.set;window.render=render=function(){const tc=ui.tab!==lt,sc=ui.set!==ls;lt=ui.tab;ls=ui.set;const y=scrollY;r0.apply(this,arguments);
  if(!R){const a=document.getElementById('app');if(tc){clr(a,'pgin',900)}else if(sc){clr(a,'swin',1100);clr(document.getElementById('cl'),'stg',1200)}
  if(tc&&ui.tab=='col'){const g=document.getElementById('cl');if(g)clr(g,'stg',1200)}}
