@@ -1311,8 +1311,8 @@ const isMain=(s,c)=>!s.pt||(/^\d+$/.test(c.n)&&+c.n<=s.pt);
 function prog(s){let o=0,t=0;for(const c of s.cards){if(!PR.mst&&!isMain(s,c))continue;t++;if(c.st=='own')o++}return{o,t,p:t?Math.round(o/t*100):0}}
 const ALT=(s,c)=>c.alt!=null?c.alt:IMG(s,c).includes('scrydex')?'https://images.pokemontcg.io/'+s.id+'/'+c.n+'.png|https://images.pokemontcg.io/'+s.id+'/'+c.n+'_hires.png':'https://images.scrydex.com/pokemon/'+s.id+'-'+c.n+'/small|https://images.scrydex.com/pokemon/'+s.id+'-'+c.n+'/large';
 const SYM=s=>s.sy||'https://images.pokemontcg.io/'+s.id+'/symbol.png',LOGO=s=>s.lg||'https://images.pokemontcg.io/'+s.id+'/logo.png';
-const LGALT=s=>{if(!s.ip||s.lang!='ja')return '';const sc=jaSc(s.id.replace(/^ja:/,'')),r=[];sc.forEach(z=>r.push('https://images.scrydex.com/pokemon/'+z+'_ja/logo'));const q=s.en&&setBy(s.en);if(q)r.push(LOGO(q));return r.join('|')};
-const SYALT=s=>{if(!s.ip||s.lang!='ja')return '';const sc=jaSc(s.id.replace(/^ja:/,'')),r=[];sc.forEach(z=>r.push('https://images.scrydex.com/pokemon/'+z+'_ja/symbol'));const q=s.en&&setBy(s.en);if(q)r.push(SYM(q));return r.join('|')};
+const LGALT=s=>{if(!s.ip||s.lang!='ja')return '';const sc=jaSc(s.id.replace(/^ja:/,'')),r=[];sc.forEach((z,i)=>{if(i)r.push('https://images.scrydex.com/pokemon/'+z+'_ja-logo/logo');r.push('https://images.scrydex.com/pokemon/'+z+'_ja/logo')});const q=s.en&&setBy(s.en);if(q)r.push(LOGO(q));return r.join('|')};
+const SYALT=s=>{if(!s.ip||s.lang!='ja')return '';const sc=jaSc(s.id.replace(/^ja:/,'')),r=[];sc.forEach((z,i)=>{if(i)r.push('https://images.scrydex.com/pokemon/'+z+'_ja-symbol/symbol');r.push('https://images.scrydex.com/pokemon/'+z+'_ja/symbol')});const q=s.en&&setBy(s.en);if(q)r.push(SYM(q));return r.join('|')};
 const LGT=s=>{const w=(s.name||'').replace(/^\d+(th|st|nd|rd)\s/i,'');return `<span class="lgt" translate="no"><b>${esc(s.code||'')}</b><i>${esc(s.name||'')}</i></span>`};
 const ym=s=>s.date?s.date.slice(0,7).replace('/','-'):'';
 const shn=c=>{const r=c.r||'';return/Illustration|^AR$/.test(r)?2:/Holo|Ultra|Secret|Hyper|Rainbow|Gold|Double|ACE|Amazing|Radiant|Shiny|Prism|LEGEND|BREAK|Prime|Star|Black White|Classic|Trainer Gallery|^(SAR|SIR|UR|HR|MA|SR|RR|RRR)$/.test(r)?1:0};
@@ -1326,14 +1326,14 @@ const S={sets:[],b:U.binders[0]};
 const SERST=CAT.series.filter(x=>!/^(Other|POP|NP)$/.test(x.name)).map(x=>[x.sets.map(y=>y.date||'9').sort()[0],x.name]).sort((a,b)=>a[0]<b[0]?-1:1),serFor=(se,d)=>{if(se!='Other'||!d)return se;let r=SERST[0][1];for(const [t,n] of SERST){if(t<=d)r=n;else break}return r};
 CAT.series.forEach(se=>se.sets.forEach(s=>{const seen={};S.sets.push({id:s.id,name:s.name,code:s.code,series:serFor(se.name,s.date),date:s.date,pt:s.pt||0,lg:s.lg,sy:s.sy,img:1,leak:false,lang:'en',so:0,cards:s.cards.map((a,i)=>{const o=typeof a[8]=='string'?a[8]:'';let id=a[0];if(seen[id])id+='#'+i;seen[id]=1;return{id,n:a[0],name:a[1],r:CAT.r[a[2]],ty:a[3].map(x=>CAT.t[x]),ca:CAT.k[a[4]],ar:CAT.a[a[5]],dx:a[6],sb:a[7].map(x=>CAT.s[x]),img:o,st:pm(U.marks[s.id+'|'+id])[0],q:pm(U.marks[s.id+'|'+id])[1],dt:pm(U.marks[s.id+'|'+id])[2]}})})}));
 (U.custom||[]).forEach(s=>S.sets.push(s));
-const jaSc=id=>{const a=id.toLowerCase(),r=[];const m=/^e(\d)$/.exec(a);r.push(m?'ecard'+m[1]:a);if(a.includes('-'))r.push(a.replace(/-/g,''));return r};
+const jaSc=id=>{const a=id.toLowerCase(),r=[];const m=/^e(\d)$/.exec(a);r.push(m?'ecard'+m[1]:a);if(a.includes('-'))r.push(a.replace(/-/g,''));let q;if(q=/^s(\d+)([a-z]?)$/.exec(a))r.push('swsh'+q[1]+q[2]);else if(a=='s-p')r.push('swshp');else if(q=/^pmcg([1-4])$/.exec(a))r.push('base'+q[1]);else if(a=='pmcg5')r.push('gym1');else if(a=='pmcg6')r.push('gym2');return r};
 const snm=c=>{if(c.sn===undefined)return '';const d=Array.isArray(c.dx)?c.dx[0]:c.dx;return c.sn+' '+((d&&typeof EVP!='undefined'&&EVP.names&&EVP.names[d-1])||'')};
 const CATL={en:1},CLP={},DXNAME={};let SOC=0;
 const AS=()=>S.sets.filter(x=>x.custom||(x.lang||'en')==ui.lang);
 const calcXm=m=>{const ids=new Set(S.sets.filter(x=>!x.custom).map(x=>x.id)),o={};Object.keys(m||{}).forEach(k=>{if(!ids.has(k.split('|')[0]))o[k]=m[k]});return o};
 U.xm=calcXm(U.marks);
 function loadCat(l){if(CATL[l])return Promise.resolve(true);if(CLP[l])return CLP[l];const px=l+':';
- return CLP[l]=(async()=>{let j=null;for(const u of['cat-'+l+'.json?v=20261217e','https://bovineleaf.github.io/toadilextcg/cat-'+l+'.json?v=20261217e']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){j=await r.json();break}}catch(e){}}
+ return CLP[l]=(async()=>{let j=null;for(const u of['cat-'+l+'.json?v=20261218a','https://bovineleaf.github.io/toadilextcg/cat-'+l+'.json?v=20261218a']){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){j=await r.json();break}}catch(e){}}
   if(!j)throw new Error('No se pudo cargar el catálogo');
   const ix=(a,v)=>{if(a.indexOf(v)<0)a.push(v)};['r','t','k','s','a'].forEach(k=>(j[k]||[]).forEach(v=>ix(CAT[k],v)));
   j.series.forEach(se=>se.sets.forEach(x=>{const sid=x.id.startsWith(px)?x.id:px+x.id,seen={},en=l=='es'?x.id:'';
